@@ -46,7 +46,7 @@ def format_names(names: set[str], max_width: int = 30) -> str:
 
 
 def main() -> None:
-    csv_path = "relevant_pathways_combined.csv"
+    csv_path = "output/relevant_pathways_combined.csv"
     sets = load_pathway_sets(csv_path)
 
     label_order = ["ny_np_loose", "ny_np_strict", "ny_paired_strict"]
@@ -92,7 +92,7 @@ def main() -> None:
         pad=28,
     )
     fig.tight_layout()
-    output = "relevant_pathways_venn.png"
+    output = "output/relevant_pathways_venn.png"
     fig.savefig(output, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Venn diagram saved to {output}")

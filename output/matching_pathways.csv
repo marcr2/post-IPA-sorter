@@ -1,0 +1,337 @@
+pathway,activation_z_score,absolute_z_score,source,p_value
+Acetylcholine Receptor Signaling Pathway,3.43,3.43,dmp_ny_np_loose,1.04e-07
+Acetylcholine Receptor Signaling Pathway,2.52,2.52,dmp_ny_np_strict,1.69e-05
+Acetylcholine Receptor Signaling Pathway,3.21,3.21,dmp_ny_paired_strict,0.000388
+Actin Cytoskeleton Signaling,2.19,2.19,dmp_ny_np_loose,0.00387
+Actin Cytoskeleton Signaling,2.71,2.71,dmp_ny_np_strict,0.02
+Actin Cytoskeleton Signaling,1.67,1.67,dmp_ny_paired_strict,0.04
+Adrenergic Receptor Signaling Pathway (Enhanced),1.34,1.34,dmp_ny_np_loose,2.78e-07
+Adrenergic Receptor Signaling Pathway (Enhanced),1.96,1.96,dmp_ny_np_strict,4.92e-06
+Adrenergic Receptor Signaling Pathway (Enhanced),3.05,3.05,dmp_ny_paired_strict,0.00123
+Amyotrophic Lateral Sclerosis Signaling,1.29,1.29,dmp_ny_np_loose,0.000126
+Amyotrophic Lateral Sclerosis Signaling,1.34,1.34,dmp_ny_np_strict,0.00231
+Amyotrophic Lateral Sclerosis Signaling,1.0,1.0,dmp_ny_paired_strict,0.00233
+Androgen Signaling,1.09,1.09,dmp_ny_np_loose,0.00704
+Androgen Signaling,1.26,1.26,dmp_ny_np_strict,0.00106
+Androgen Signaling,1.41,1.41,dmp_ny_paired_strict,0.00395
+Apelin Endothelial Signaling Pathway,2.27,2.27,dmp_ny_np_loose,6.52e-05
+Apelin Endothelial Signaling Pathway,2.53,2.53,dmp_ny_np_strict,0.01
+Apelin Endothelial Signaling Pathway,2.53,2.53,dmp_ny_paired_strict,0.00305
+Axonal Guidance Signaling,,,dmp_ny_np_loose,8.41e-08
+Axonal Guidance Signaling,,,dmp_ny_np_strict,0.01
+Axonal Guidance Signaling,,,dmp_ny_paired_strict,0.0011
+Breast Cancer Regulation by Stathmin1,2.8,2.8,dmp_ny_np_loose,4.36e-07
+Breast Cancer Regulation by Stathmin1,4.13,4.13,dmp_ny_np_strict,0.02
+Breast Cancer Regulation by Stathmin1,3.71,3.71,dmp_ny_paired_strict,0.04
+CCR3 Signaling in Eosinophils,1.5,1.5,dmp_ny_np_loose,0.00178
+CCR3 Signaling in Eosinophils,2.45,2.45,dmp_ny_np_strict,0.00287
+CCR3 Signaling in Eosinophils,2.45,2.45,dmp_ny_paired_strict,0.00691
+CGRP in Inflammation and Nociception Signaling Pathway,2.4,2.4,dmp_ny_np_loose,5.04e-06
+CGRP in Inflammation and Nociception Signaling Pathway,2.11,2.11,dmp_ny_np_strict,0.01
+CGRP in Inflammation and Nociception Signaling Pathway,2.71,2.71,dmp_ny_paired_strict,0.001
+CREB Signaling in Neurons,4.43,4.43,dmp_ny_np_loose,2e-12
+CREB Signaling in Neurons,4.64,4.64,dmp_ny_np_strict,4.43e-05
+CREB Signaling in Neurons,4.2,4.2,dmp_ny_paired_strict,0.00266
+CXCR4 Signaling,1.89,1.89,dmp_ny_np_loose,9.48e-05
+CXCR4 Signaling,2.71,2.71,dmp_ny_np_strict,0.01
+CXCR4 Signaling,2.53,2.53,dmp_ny_paired_strict,0.00848
+Calcium Signaling,3.54,3.54,dmp_ny_np_loose,6.1e-09
+Calcium Signaling,2.14,2.14,dmp_ny_np_strict,0.000198
+Calcium Signaling,2.11,2.11,dmp_ny_paired_strict,0.00287
+Cardiac Hypertrophy Signaling,3.33,3.33,dmp_ny_np_loose,0.000214
+Cardiac Hypertrophy Signaling,2.84,2.84,dmp_ny_np_strict,0.00408
+Cardiac Hypertrophy Signaling,2.53,2.53,dmp_ny_paired_strict,0.03
+Cardiac Hypertrophy Signaling (Enhanced),5.19,5.19,dmp_ny_np_loose,8.35e-10
+Cardiac Hypertrophy Signaling (Enhanced),4.8,4.8,dmp_ny_np_strict,1.02e-05
+Cardiac Hypertrophy Signaling (Enhanced),4.6,4.6,dmp_ny_paired_strict,0.000368
+Cardiac conduction,4.11,4.11,dmp_ny_np_loose,6.4e-09
+Cardiac conduction,2.67,2.67,dmp_ny_np_strict,0.000154
+Cardiac conduction,3.0,3.0,dmp_ny_paired_strict,0.00471
+Cardiac β-adrenergic Signaling,1.88,1.88,dmp_ny_np_loose,1.31e-06
+Cardiac β-adrenergic Signaling,1.41,1.41,dmp_ny_np_strict,0.000789
+Cardiac β-adrenergic Signaling,0.82,0.82,dmp_ny_paired_strict,0.00918
+Cell junction organization,0.76,0.76,dmp_ny_np_loose,9.04e-08
+Cell junction organization,1.26,1.26,dmp_ny_np_strict,0.00121
+Cell junction organization,1.89,1.89,dmp_ny_paired_strict,0.00734
+Cholecystokinin/Gastrin-mediated Signaling,2.41,2.41,dmp_ny_np_loose,1.91e-06
+Cholecystokinin/Gastrin-mediated Signaling,2.31,2.31,dmp_ny_np_strict,0.000693
+Cholecystokinin/Gastrin-mediated Signaling,2.33,2.33,dmp_ny_paired_strict,0.00233
+Circadian Rhythm Signaling,,,dmp_ny_np_loose,5.57e-08
+Circadian Rhythm Signaling,,,dmp_ny_np_strict,0.00269
+Circadian Rhythm Signaling,,,dmp_ny_paired_strict,0.00291
+Corticotropin Releasing Hormone Signaling,0.82,0.82,dmp_ny_np_loose,1.05e-08
+Corticotropin Releasing Hormone Signaling,0.0,0.0,dmp_ny_np_strict,0.000297
+Corticotropin Releasing Hormone Signaling,0.33,0.33,dmp_ny_paired_strict,0.00489
+DAG and IP3 signaling,1.81,1.81,dmp_ny_np_loose,7.16e-06
+DAG and IP3 signaling,1.34,1.34,dmp_ny_np_strict,0.01
+DAG and IP3 signaling,1.0,1.0,dmp_ny_paired_strict,0.02
+Dilated Cardiomyopathy Signaling Pathway,-0.36,0.36,dmp_ny_np_loose,1.06e-10
+Dilated Cardiomyopathy Signaling Pathway,-0.63,0.63,dmp_ny_np_strict,1.77e-05
+Dilated Cardiomyopathy Signaling Pathway,-0.38,0.38,dmp_ny_paired_strict,0.00125
+Docosahexaenoic Acid (DHA) Signaling,3.68,3.68,dmp_ny_np_loose,7.62e-07
+Docosahexaenoic Acid (DHA) Signaling,2.52,2.52,dmp_ny_np_strict,0.00112
+Docosahexaenoic Acid (DHA) Signaling,2.84,2.84,dmp_ny_paired_strict,0.00139
+Dopamine-DARPP32 Feedback in cAMP Signaling,2.48,2.48,dmp_ny_np_loose,2.32e-07
+Dopamine-DARPP32 Feedback in cAMP Signaling,2.67,2.67,dmp_ny_np_strict,1.25e-05
+Dopamine-DARPP32 Feedback in cAMP Signaling,2.71,2.71,dmp_ny_paired_strict,3.4e-05
+EGF Signaling,1.16,1.16,dmp_ny_np_loose,0.01
+EGF Signaling,2.45,2.45,dmp_ny_np_strict,0.01
+EGF Signaling,2.24,2.24,dmp_ny_paired_strict,0.01
+ERBB4 Signaling,1.39,1.39,dmp_ny_np_loose,0.00764
+ERBB4 Signaling,2.24,2.24,dmp_ny_np_strict,0.03
+ERBB4 Signaling,2.0,2.0,dmp_ny_paired_strict,0.02
+ERK/MAPK Signaling,1.06,1.06,dmp_ny_np_loose,0.00106
+ERK/MAPK Signaling,2.11,2.11,dmp_ny_np_strict,0.02
+ERK/MAPK Signaling,1.67,1.67,dmp_ny_paired_strict,0.02
+Effects of PIP2 hydrolysis,1.67,1.67,dmp_ny_np_loose,0.00109
+Effects of PIP2 hydrolysis,2.24,2.24,dmp_ny_np_strict,0.00201
+Effects of PIP2 hydrolysis,2.0,2.0,dmp_ny_paired_strict,0.00396
+Egg-Sperm Fusion Signaling Pathway,3.0,3.0,dmp_ny_np_loose,9.87e-05
+Egg-Sperm Fusion Signaling Pathway,2.33,2.33,dmp_ny_np_strict,0.01
+Egg-Sperm Fusion Signaling Pathway,1.89,1.89,dmp_ny_paired_strict,0.02
+Eicosanoid Signaling,2.47,2.47,dmp_ny_np_loose,0.00111
+Eicosanoid Signaling,2.18,2.18,dmp_ny_np_strict,0.02
+Eicosanoid Signaling,2.31,2.31,dmp_ny_paired_strict,0.04
+Endocannabinoid Cancer Inhibition Pathway,-1.8,1.8,dmp_ny_np_loose,0.00438
+Endocannabinoid Cancer Inhibition Pathway,-1.9,1.9,dmp_ny_np_strict,0.03
+Endocannabinoid Cancer Inhibition Pathway,-1.41,1.41,dmp_ny_paired_strict,0.03
+Endocannabinoid Neuronal Synapse Pathway,1.96,1.96,dmp_ny_np_loose,0.000294
+Endocannabinoid Neuronal Synapse Pathway,1.51,1.51,dmp_ny_np_strict,0.00202
+Endocannabinoid Neuronal Synapse Pathway,2.12,2.12,dmp_ny_paired_strict,0.03
+Endothelin-1 Signaling,2.26,2.26,dmp_ny_np_loose,0.000743
+Endothelin-1 Signaling,2.5,2.5,dmp_ny_np_strict,0.00721
+Endothelin-1 Signaling,2.53,2.53,dmp_ny_paired_strict,0.00841
+Epithelial Adherens Junction Signaling,0.0,0.0,dmp_ny_np_loose,0.000148
+Epithelial Adherens Junction Signaling,-0.83,0.83,dmp_ny_np_strict,0.00318
+Epithelial Adherens Junction Signaling,-0.33,0.33,dmp_ny_paired_strict,0.02
+FGF Signaling,2.0,2.0,dmp_ny_np_loose,0.00631
+FGF Signaling,2.65,2.65,dmp_ny_np_strict,0.03
+FGF Signaling,2.45,2.45,dmp_ny_paired_strict,0.02
+FLT3 Signaling,1.0,1.0,dmp_ny_np_loose,0.02
+FLT3 Signaling,2.24,2.24,dmp_ny_np_strict,0.01
+FLT3 Signaling,2.0,2.0,dmp_ny_paired_strict,0.01
+Factors Promoting Cardiogenesis in Vertebrates,3.66,3.66,dmp_ny_np_loose,3.5e-06
+Factors Promoting Cardiogenesis in Vertebrates,3.16,3.16,dmp_ny_np_strict,0.04
+Factors Promoting Cardiogenesis in Vertebrates,3.16,3.16,dmp_ny_paired_strict,0.00407
+Fcγ Receptor-mediated Phagocytosis in Macrophages and Monocytes,1.61,1.61,dmp_ny_np_loose,0.00112
+Fcγ Receptor-mediated Phagocytosis in Macrophages and Monocytes,2.45,2.45,dmp_ny_np_strict,0.04
+Fcγ Receptor-mediated Phagocytosis in Macrophages and Monocytes,2.45,2.45,dmp_ny_paired_strict,0.00778
+Formation of axial mesoderm,0.45,0.45,dmp_ny_np_loose,0.01
+Formation of axial mesoderm,,,dmp_ny_np_strict,0.01
+Formation of axial mesoderm,,,dmp_ny_paired_strict,0.04
+G Beta Gamma Signaling,1.3,1.3,dmp_ny_np_loose,6.67e-06
+G Beta Gamma Signaling,1.94,1.94,dmp_ny_np_strict,4.07e-05
+G Beta Gamma Signaling,2.33,2.33,dmp_ny_paired_strict,0.00136
+G-Protein Coupled Receptor Signaling,3.0,3.0,dmp_ny_np_loose,1.76e-12
+G-Protein Coupled Receptor Signaling,3.36,3.36,dmp_ny_np_strict,0.00167
+G-Protein Coupled Receptor Signaling,3.66,3.66,dmp_ny_paired_strict,0.00543
+GABAergic Receptor Signaling Pathway (Enhanced),-0.16,0.16,dmp_ny_np_loose,3.84e-10
+GABAergic Receptor Signaling Pathway (Enhanced),-1.39,1.39,dmp_ny_np_strict,0.000334
+GABAergic Receptor Signaling Pathway (Enhanced),-1.67,1.67,dmp_ny_paired_strict,0.00757
+GDP-glucose Biosynthesis,1.0,1.0,dmp_ny_np_loose,0.0093
+GDP-glucose Biosynthesis,,,dmp_ny_np_strict,0.00289
+GDP-glucose Biosynthesis,,,dmp_ny_paired_strict,0.00109
+GNRH Signaling,1.92,1.92,dmp_ny_np_loose,3.43e-07
+GNRH Signaling,2.31,2.31,dmp_ny_np_strict,0.000371
+GNRH Signaling,2.53,2.53,dmp_ny_paired_strict,0.000971
+GP6 Signaling Pathway,3.0,3.0,dmp_ny_np_loose,2.81e-10
+GP6 Signaling Pathway,4.0,4.0,dmp_ny_np_strict,1.86e-06
+GP6 Signaling Pathway,2.11,2.11,dmp_ny_paired_strict,0.000312
+GPCR-Mediated Integration of Enteroendocrine Signaling Exemplified by an L Cell,0.0,0.0,dmp_ny_np_loose,0.00059
+GPCR-Mediated Integration of Enteroendocrine Signaling Exemplified by an L Cell,0.33,0.33,dmp_ny_np_strict,0.00114
+GPCR-Mediated Integration of Enteroendocrine Signaling Exemplified by an L Cell,0.82,0.82,dmp_ny_paired_strict,0.01
+GPCR-Mediated Nutrient Sensing in Enteroendocrine Cells,1.62,1.62,dmp_ny_np_loose,8.99e-07
+GPCR-Mediated Nutrient Sensing in Enteroendocrine Cells,2.14,2.14,dmp_ny_np_strict,5.87e-05
+GPCR-Mediated Nutrient Sensing in Enteroendocrine Cells,2.53,2.53,dmp_ny_paired_strict,0.000689
+Gap Junction Signaling,-0.14,0.14,dmp_ny_np_loose,0.0011
+Gap Junction Signaling,0.0,0.0,dmp_ny_np_strict,0.02
+Gap Junction Signaling,-0.78,0.78,dmp_ny_paired_strict,0.02
+Glioma Signaling,1.89,1.89,dmp_ny_np_loose,0.00581
+Glioma Signaling,2.83,2.83,dmp_ny_np_strict,0.03
+Glioma Signaling,2.45,2.45,dmp_ny_paired_strict,0.04
+Glucose and Glucose-1-phosphate Degradation,1.0,1.0,dmp_ny_np_loose,0.01
+Glucose and Glucose-1-phosphate Degradation,,,dmp_ny_np_strict,0.00402
+Glucose and Glucose-1-phosphate Degradation,,,dmp_ny_paired_strict,0.00153
+"Glutamate binding, activation of AMPA receptors and synaptic plasticity",2.11,2.11,dmp_ny_np_loose,0.000164
+"Glutamate binding, activation of AMPA receptors and synaptic plasticity",1.34,1.34,dmp_ny_np_strict,0.00379
+"Glutamate binding, activation of AMPA receptors and synaptic plasticity",2.0,2.0,dmp_ny_paired_strict,0.00657
+Glutaminergic Receptor Signaling Pathway (Enhanced),3.8,3.8,dmp_ny_np_loose,4.33e-16
+Glutaminergic Receptor Signaling Pathway (Enhanced),3.9,3.9,dmp_ny_np_strict,3.5e-07
+Glutaminergic Receptor Signaling Pathway (Enhanced),3.71,3.71,dmp_ny_paired_strict,6.28e-06
+Gαq Signaling,1.83,1.83,dmp_ny_np_loose,7.68e-06
+Gαq Signaling,2.31,2.31,dmp_ny_np_strict,0.00212
+Gαq Signaling,2.33,2.33,dmp_ny_paired_strict,0.00303
+HGF Signaling,2.13,2.13,dmp_ny_np_loose,0.00035
+HGF Signaling,3.32,3.32,dmp_ny_np_strict,0.000167
+HGF Signaling,3.16,3.16,dmp_ny_paired_strict,0.000381
+HIF1α Signaling,2.26,2.26,dmp_ny_np_loose,0.00545
+HIF1α Signaling,2.67,2.67,dmp_ny_np_strict,0.01
+HIF1α Signaling,2.11,2.11,dmp_ny_paired_strict,0.01
+IL-12 Signaling and Production in Macrophages,1.18,1.18,dmp_ny_np_loose,0.01
+IL-12 Signaling and Production in Macrophages,0.54,0.54,dmp_ny_np_strict,0.02
+IL-12 Signaling and Production in Macrophages,0.3,0.3,dmp_ny_paired_strict,0.02
+Insulin Secretion Signaling Pathway,2.48,2.48,dmp_ny_np_loose,5.41e-08
+Insulin Secretion Signaling Pathway,2.84,2.84,dmp_ny_np_strict,1.77e-05
+Insulin Secretion Signaling Pathway,2.67,2.67,dmp_ny_paired_strict,2.55e-05
+Integration of energy metabolism,2.69,2.69,dmp_ny_np_loose,8.49e-08
+Integration of energy metabolism,2.14,2.14,dmp_ny_np_strict,1.96e-05
+Integration of energy metabolism,1.67,1.67,dmp_ny_paired_strict,0.00134
+L1CAM interactions,3.77,3.77,dmp_ny_np_loose,1.93e-06
+L1CAM interactions,3.46,3.46,dmp_ny_np_strict,0.00108
+L1CAM interactions,2.83,2.83,dmp_ny_paired_strict,0.01
+Leukocyte Extravasation Signaling,1.62,1.62,dmp_ny_np_loose,5.42e-08
+Leukocyte Extravasation Signaling,2.89,2.89,dmp_ny_np_strict,0.00721
+Leukocyte Extravasation Signaling,2.53,2.53,dmp_ny_paired_strict,0.02
+Maturity Onset Diabetes of Young (MODY) Signaling,,,dmp_ny_np_loose,0.000287
+Maturity Onset Diabetes of Young (MODY) Signaling,,,dmp_ny_np_strict,0.00138
+Maturity Onset Diabetes of Young (MODY) Signaling,,,dmp_ny_paired_strict,0.04
+Melatonin Signaling,0.26,0.26,dmp_ny_np_loose,0.00786
+Melatonin Signaling,0.82,0.82,dmp_ny_np_strict,0.04
+Melatonin Signaling,1.63,1.63,dmp_ny_paired_strict,0.00944
+NF1 RAS Signaling Pathway,3.06,3.06,dmp_ny_np_loose,7.05e-08
+NF1 RAS Signaling Pathway,3.31,3.31,dmp_ny_np_strict,0.00104
+NF1 RAS Signaling Pathway,2.13,2.13,dmp_ny_paired_strict,0.01
+Netrin Signaling,1.81,1.81,dmp_ny_np_loose,1.71e-09
+Netrin Signaling,2.83,2.83,dmp_ny_np_strict,2.62e-06
+Netrin Signaling,2.5,2.5,dmp_ny_paired_strict,3.21e-07
+Neurexins and neuroligins,3.0,3.0,dmp_ny_np_loose,0.000148
+Neurexins and neuroligins,1.63,1.63,dmp_ny_np_strict,0.01
+Neurexins and neuroligins,1.34,1.34,dmp_ny_paired_strict,0.01
+Neuropathic Pain Signaling in Dorsal Horn Neurons,2.79,2.79,dmp_ny_np_loose,2.18e-07
+Neuropathic Pain Signaling in Dorsal Horn Neurons,2.89,2.89,dmp_ny_np_strict,0.000177
+Neuropathic Pain Signaling in Dorsal Horn Neurons,2.33,2.33,dmp_ny_paired_strict,0.00083
+Neurovascular Coupling Signaling Pathway,2.06,2.06,dmp_ny_np_loose,4.69e-07
+Neurovascular Coupling Signaling Pathway,0.89,0.89,dmp_ny_np_strict,6.15e-05
+Neurovascular Coupling Signaling Pathway,1.07,1.07,dmp_ny_paired_strict,0.00195
+Nitric Oxide Signaling in the Cardiovascular System,2.24,2.24,dmp_ny_np_loose,0.00048
+Nitric Oxide Signaling in the Cardiovascular System,2.89,2.89,dmp_ny_np_strict,1.56e-05
+Nitric Oxide Signaling in the Cardiovascular System,2.33,2.33,dmp_ny_paired_strict,0.000177
+O-linked glycosylation,4.64,4.64,dmp_ny_np_loose,6.98e-06
+O-linked glycosylation,3.16,3.16,dmp_ny_np_strict,0.00743
+O-linked glycosylation,2.83,2.83,dmp_ny_paired_strict,0.00848
+Olfactory Signaling Pathway,4.47,4.47,dmp_ny_np_loose,4.2e-05
+Olfactory Signaling Pathway,3.46,3.46,dmp_ny_np_strict,7.59e-06
+Olfactory Signaling Pathway,2.24,2.24,dmp_ny_paired_strict,0.03
+Opioid Signaling Pathway,2.14,2.14,dmp_ny_np_loose,4.45e-10
+Opioid Signaling Pathway,2.13,2.13,dmp_ny_np_strict,1.84e-06
+Opioid Signaling Pathway,2.67,2.67,dmp_ny_paired_strict,7.67e-05
+Opioid Signalling,2.2,2.2,dmp_ny_np_loose,2.84e-06
+Opioid Signalling,1.67,1.67,dmp_ny_np_strict,0.00371
+Opioid Signalling,1.89,1.89,dmp_ny_paired_strict,0.00653
+Orexin Signaling Pathway,2.77,2.77,dmp_ny_np_loose,1.4e-08
+Orexin Signaling Pathway,2.86,2.86,dmp_ny_np_strict,3.48e-06
+Orexin Signaling Pathway,3.64,3.64,dmp_ny_paired_strict,0.000104
+Oxytocin Signaling Pathway,3.41,3.41,dmp_ny_np_loose,3.34e-08
+Oxytocin Signaling Pathway,2.89,2.89,dmp_ny_np_strict,2.41e-06
+Oxytocin Signaling Pathway,3.15,3.15,dmp_ny_paired_strict,0.000758
+Oxytocin in Brain Signaling Pathway,1.48,1.48,dmp_ny_np_loose,1.58e-05
+Oxytocin in Brain Signaling Pathway,1.61,1.61,dmp_ny_np_strict,6.23e-06
+Oxytocin in Brain Signaling Pathway,2.14,2.14,dmp_ny_paired_strict,3.78e-05
+P2Y Purinergic Receptor Signaling Pathway,1.53,1.53,dmp_ny_np_loose,0.01
+P2Y Purinergic Receptor Signaling Pathway,1.67,1.67,dmp_ny_np_strict,0.04
+P2Y Purinergic Receptor Signaling Pathway,2.33,2.33,dmp_ny_paired_strict,0.00573
+Pancreatic Secretion Signaling Pathway,1.6,1.6,dmp_ny_np_loose,1.17e-10
+Pancreatic Secretion Signaling Pathway,2.29,2.29,dmp_ny_np_strict,1.21e-06
+Pancreatic Secretion Signaling Pathway,2.84,2.84,dmp_ny_paired_strict,1.69e-07
+Phagosome Formation,5.87,5.87,dmp_ny_np_loose,1.28e-05
+Phagosome Formation,5.69,5.69,dmp_ny_np_strict,0.00147
+Phagosome Formation,4.6,4.6,dmp_ny_paired_strict,0.03
+Preeclampsia Signaling Pathway,0.36,0.36,dmp_ny_np_loose,0.001
+Preeclampsia Signaling Pathway,0.0,0.0,dmp_ny_np_strict,0.00968
+Preeclampsia Signaling Pathway,-0.71,0.71,dmp_ny_paired_strict,0.04
+Protein Kinase A Signaling,1.24,1.24,dmp_ny_np_loose,1.29e-05
+Protein Kinase A Signaling,0.85,0.85,dmp_ny_np_strict,0.000305
+Protein Kinase A Signaling,0.0,0.0,dmp_ny_paired_strict,1.95e-05
+Pyroptosis Signaling Pathway,2.32,2.32,dmp_ny_np_loose,0.03
+Pyroptosis Signaling Pathway,2.45,2.45,dmp_ny_np_strict,0.02
+Pyroptosis Signaling Pathway,2.24,2.24,dmp_ny_paired_strict,0.01
+RHO GTPase cycle,3.62,3.62,dmp_ny_np_loose,3.34e-06
+RHO GTPase cycle,2.86,2.86,dmp_ny_np_strict,0.02
+RHO GTPase cycle,2.83,2.83,dmp_ny_paired_strict,0.03
+RHOGDI Signaling,-2.56,2.56,dmp_ny_np_loose,5.82e-06
+RHOGDI Signaling,-2.89,2.89,dmp_ny_np_strict,0.000222
+RHOGDI Signaling,-3.05,3.05,dmp_ny_paired_strict,0.000111
+ROBO SLIT Signaling Pathway,-0.38,0.38,dmp_ny_np_loose,4.24e-05
+ROBO SLIT Signaling Pathway,-1.26,1.26,dmp_ny_np_strict,0.01
+ROBO SLIT Signaling Pathway,-1.13,1.13,dmp_ny_paired_strict,0.04
+Regulation of beta-cell development,-1.6,1.6,dmp_ny_np_loose,4.82e-05
+Regulation of beta-cell development,-0.45,0.45,dmp_ny_np_strict,0.01
+Regulation of beta-cell development,-0.45,0.45,dmp_ny_paired_strict,0.00345
+Renin-Angiotensin Signaling,1.23,1.23,dmp_ny_np_loose,4.82e-06
+Renin-Angiotensin Signaling,1.67,1.67,dmp_ny_np_strict,0.00931
+Renin-Angiotensin Signaling,1.89,1.89,dmp_ny_paired_strict,0.01
+Role of NFAT in Cardiac Hypertrophy,3.46,3.46,dmp_ny_np_loose,3.54e-08
+Role of NFAT in Cardiac Hypertrophy,3.27,3.27,dmp_ny_np_strict,4.49e-05
+Role of NFAT in Cardiac Hypertrophy,3.36,3.36,dmp_ny_paired_strict,0.000548
+S100 Family Signaling Pathway,4.81,4.81,dmp_ny_np_loose,8.42e-09
+S100 Family Signaling Pathway,5.4,5.4,dmp_ny_np_strict,0.000155
+S100 Family Signaling Pathway,4.24,4.24,dmp_ny_paired_strict,0.00181
+SNARE Signaling Pathway,3.43,3.43,dmp_ny_np_loose,3.66e-08
+SNARE Signaling Pathway,2.53,2.53,dmp_ny_np_strict,0.00804
+SNARE Signaling Pathway,1.89,1.89,dmp_ny_paired_strict,0.02
+Semaphorin Neuronal Repulsive Signaling Pathway,0.6,0.6,dmp_ny_np_loose,0.00526
+Semaphorin Neuronal Repulsive Signaling Pathway,0.33,0.33,dmp_ny_np_strict,0.03
+Semaphorin Neuronal Repulsive Signaling Pathway,-0.3,0.3,dmp_ny_paired_strict,0.00112
+Sensory processing of sound by inner hair cells of the cochlea,4.03,4.03,dmp_ny_np_loose,1.37e-05
+Sensory processing of sound by inner hair cells of the cochlea,2.45,2.45,dmp_ny_np_strict,0.03
+Sensory processing of sound by inner hair cells of the cochlea,2.65,2.65,dmp_ny_paired_strict,0.00146
+Sensory processing of sound by outer hair cells of the cochlea,4.12,4.12,dmp_ny_np_loose,2.37e-05
+Sensory processing of sound by outer hair cells of the cochlea,2.24,2.24,dmp_ny_np_strict,0.04
+Sensory processing of sound by outer hair cells of the cochlea,2.24,2.24,dmp_ny_paired_strict,0.01
+Serotonin Receptor Signaling,2.74,2.74,dmp_ny_np_loose,1.46e-09
+Serotonin Receptor Signaling,3.53,3.53,dmp_ny_np_strict,0.00193
+Serotonin Receptor Signaling,4.08,4.08,dmp_ny_paired_strict,0.000654
+Sertoli Cell-Sertoli Cell Junction Signaling,2.94,2.94,dmp_ny_np_loose,6.82e-11
+Sertoli Cell-Sertoli Cell Junction Signaling,2.84,2.84,dmp_ny_np_strict,0.000133
+Sertoli Cell-Sertoli Cell Junction Signaling,3.21,3.21,dmp_ny_paired_strict,0.0032
+Signaling by TGF-beta Receptor Complex,2.5,2.5,dmp_ny_np_loose,0.0028
+Signaling by TGF-beta Receptor Complex,2.24,2.24,dmp_ny_np_strict,0.04
+Signaling by TGF-beta Receptor Complex,2.45,2.45,dmp_ny_paired_strict,0.00198
+Sperm Motility,1.79,1.79,dmp_ny_np_loose,1.72e-05
+Sperm Motility,2.53,2.53,dmp_ny_np_strict,0.00773
+Sperm Motility,2.12,2.12,dmp_ny_paired_strict,0.01
+Synaptic Long Term Depression,3.78,3.78,dmp_ny_np_loose,0.000124
+Synaptic Long Term Depression,2.98,2.98,dmp_ny_np_strict,5.53e-05
+Synaptic Long Term Depression,3.21,3.21,dmp_ny_paired_strict,0.000388
+Synaptic Long Term Potentiation,2.4,2.4,dmp_ny_np_loose,0.0018
+Synaptic Long Term Potentiation,2.11,2.11,dmp_ny_np_strict,0.00116
+Synaptic Long Term Potentiation,2.12,2.12,dmp_ny_paired_strict,0.00345
+Synaptogenesis Signaling Pathway,3.58,3.58,dmp_ny_np_loose,7.38e-16
+Synaptogenesis Signaling Pathway,3.41,3.41,dmp_ny_np_strict,0.000269
+Synaptogenesis Signaling Pathway,3.41,3.41,dmp_ny_paired_strict,3.95e-06
+Thrombin Signaling,1.33,1.33,dmp_ny_np_loose,0.000109
+Thrombin Signaling,2.67,2.67,dmp_ny_np_strict,0.01
+Thrombin Signaling,2.53,2.53,dmp_ny_paired_strict,0.02
+Tight Junction Signaling,,,dmp_ny_np_loose,6.62e-06
+Tight Junction Signaling,,,dmp_ny_np_strict,0.00149
+Tight Junction Signaling,,,dmp_ny_paired_strict,0.00508
+"Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells",1.67,1.67,dmp_ny_np_loose,0.00405
+"Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells",1.63,1.63,dmp_ny_np_strict,0.000673
+"Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells",,,dmp_ny_paired_strict,0.04
+Type II Diabetes Mellitus Signaling,0.66,0.66,dmp_ny_np_loose,5.24e-07
+Type II Diabetes Mellitus Signaling,1.0,1.0,dmp_ny_np_strict,1.93e-05
+Type II Diabetes Mellitus Signaling,1.41,1.41,dmp_ny_paired_strict,0.00037
+UDP-N-acetyl-D-galactosamine Biosynthesis II,1.0,1.0,dmp_ny_np_loose,0.03
+UDP-N-acetyl-D-galactosamine Biosynthesis II,,,dmp_ny_np_strict,0.007
+UDP-N-acetyl-D-galactosamine Biosynthesis II,,,dmp_ny_paired_strict,0.03
+VEGF Family Ligand-Receptor Interactions,1.81,1.81,dmp_ny_np_loose,0.00265
+VEGF Family Ligand-Receptor Interactions,2.83,2.83,dmp_ny_np_strict,0.00273
+VEGF Family Ligand-Receptor Interactions,2.45,2.45,dmp_ny_paired_strict,0.0051
+WNT/SHH Axonal Guidance Signaling Pathway,1.67,1.67,dmp_ny_np_loose,5.24e-07
+WNT/SHH Axonal Guidance Signaling Pathway,1.81,1.81,dmp_ny_np_strict,0.00024
+WNT/SHH Axonal Guidance Signaling Pathway,2.11,2.11,dmp_ny_paired_strict,0.00131
+White Adipose Tissue Browning Pathway,0.51,0.51,dmp_ny_np_loose,1.36e-08
+White Adipose Tissue Browning Pathway,1.16,1.16,dmp_ny_np_strict,0.00031
+White Adipose Tissue Browning Pathway,1.67,1.67,dmp_ny_paired_strict,0.00224
+eNOS Signaling,1.63,1.63,dmp_ny_np_loose,0.00206
+eNOS Signaling,1.9,1.9,dmp_ny_np_strict,0.00134
+eNOS Signaling,2.12,2.12,dmp_ny_paired_strict,0.02
+nNOS Signaling in Neurons,2.0,2.0,dmp_ny_np_loose,0.00133
+nNOS Signaling in Neurons,,,dmp_ny_np_strict,0.03
+nNOS Signaling in Neurons,,,dmp_ny_paired_strict,0.03
+nNOS Signaling in Skeletal Muscle Cells,2.67,2.67,dmp_ny_np_loose,0.000388
+nNOS Signaling in Skeletal Muscle Cells,2.33,2.33,dmp_ny_np_strict,4.44e-05
+nNOS Signaling in Skeletal Muscle Cells,2.45,2.45,dmp_ny_paired_strict,0.00132
+α-Adrenergic Signaling,1.73,1.73,dmp_ny_np_loose,0.000856
+α-Adrenergic Signaling,1.63,1.63,dmp_ny_np_strict,0.01
+α-Adrenergic Signaling,2.0,2.0,dmp_ny_paired_strict,0.02

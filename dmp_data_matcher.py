@@ -25,9 +25,10 @@ from matplotlib_venn.layout.venn3 import DefaultLayoutAlgorithm as Venn3Layout
 # Data loading
 # ---------------------------------------------------------------------------
 
-def load_pathways(filepath: str) -> set[str]:
+def load_pathways(filepath: str, p_threshold: float = 0.05) -> set[str]:
     """Read a CSV and return the unique pathway strings as a set.
 
+    Only pathways with a P-value strictly below *p_threshold* are kept.
     The column lookup is case-insensitive so ``Pathway``, ``pathways``,
     ``PATHWAY``, etc. all resolve correctly.
 
@@ -50,6 +51,12 @@ def load_pathways(filepath: str) -> set[str]:
             f"No 'Pathway' / 'pathways' column in {path.name}. "
             f"Available columns: {list(df.columns)}"
         )
+
+    # Filter by P-value if the column exists
+    pval_match = [c for c in df.columns if c.strip().lower().replace("-", "") == "pvalue"]
+    if pval_match:
+        df[pval_match[0]] = pd.to_numeric(df[pval_match[0]], errors="coerce")
+        df = df[df[pval_match[0]] < p_threshold]
 
     series = df[col_match[0]].dropna().astype(str).str.strip()
     return set(series)
@@ -139,8 +146,8 @@ def main(csv_paths: list[str]) -> None:
         print(f"Loaded {len(pathway_sets[label]):>4} pathways from {label}")
 
     matches = find_intersections(pathway_sets)
-    save_results(matches, "matching_pathways.txt")
-    generate_venn(pathway_sets, "pathways_venn.png")
+    save_results(matches, "output/matching_pathways.txt")
+    generate_venn(pathway_sets, "output/pathways_venn.png")
 
 
 # ---------------------------------------------------------------------------
@@ -167,5 +174,5 @@ def cli() -> None:
 
 if __name__ == "__main__":
     # Example invocation:
-    #   python dmp_data_matcher.py dmp_ny_np_loose.csv dmp_ny_np_strict.csv dmp_ny_paired_strict.csv
+    #   python src/dmp_data_matcher.py input/dmp_ny_np_loose.csv input/dmp_ny_np_strict.csv input/dmp_ny_paired_strict.csv
     cli()

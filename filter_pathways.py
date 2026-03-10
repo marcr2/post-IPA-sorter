@@ -117,7 +117,7 @@ def filter_pathways(
 
 if __name__ == "__main__":
     filter_pathways(
-        input_path="matching_pathways.txt",
-        output_path="filtered_pathways.txt",
+        input_path="output/matching_pathways.txt",
+        output_path="output/filtered_pathways.txt",
         patterns=KEYWORD_PATTERNS,
     )
