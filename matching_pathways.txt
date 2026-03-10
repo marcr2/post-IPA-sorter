@@ -1,0 +1,892 @@
+14-3-3-mediated Signaling
+3-phosphoinositide Biosynthesis
+3-phosphoinositide Degradation
+ABC-family proteins mediated transport
+ABRA Signaling Pathway
+AMPK Signaling
+ATM Signaling
+Abacavir ADME
+Acetylcholine Receptor Signaling Pathway
+Actin Cytoskeleton Signaling
+Actin Nucleation by ARP-WASP Complex
+Activated PKN1 stimulates transcription of AR regulated genes KLK2 and KLK3
+Activation of IRF by Cytosolic Pattern Recognition Receptors
+Activation of NMDA receptors and postsynaptic events
+Activation of anterior HOX genes in hindbrain during early embryogenesis
+Activation of the pre-replicative complex
+Activin Inhibin Signaling Pathway
+Acute Myeloid Leukemia Signaling
+Acute Phase Response Signaling
+Adenine and Adenosine Salvage III
+Adenosine Nucleotides Degradation II
+Adipogenesis pathway
+Adrenergic Receptor Signaling Pathway (Enhanced)
+Adrenomedullin signaling pathway
+Aggrephagy
+Agranulocyte Adhesion and Diapedesis
+Agrin Interactions at Neuromuscular Junction
+Airway Pathology in Chronic Obstructive Pulmonary Disease
+Aldosterone Signaling in Epithelial Cells
+Allograft Rejection Signaling
+Altered T Cell and B Cell Signaling in Rheumatoid Arthritis
+Amino acids regulate mTORC1
+Amyloid Processing
+Amyloid fiber formation
+Amyotrophic Lateral Sclerosis Signaling
+Androgen Signaling
+Angiopoietin Signaling
+Antimicrobial peptides
+Antioxidant Action of Vitamin C
+Antiproliferative Role of Somatostatin Receptor 2
+Apelin Adipocyte Signaling Pathway
+Apelin Cardiac Fibroblast Signaling Pathway
+Apelin Cardiomyocyte Signaling Pathway
+Apelin Endothelial Signaling Pathway
+Apelin Liver Signaling Pathway
+Apelin Muscle Signaling Pathway
+Apelin Pancreas Signaling Pathway
+Apoptosis Signaling
+Apoptotic execution phase
+April Mediated Signaling
+Arachidonate metabolism
+Aryl Hydrocarbon Receptor Signaling
+Asparagine N-linked glycosylation
+Aspartate and asparagine metabolism
+Assembly and cell surface presentation of NMDA receptors
+Assembly of RNA Polymerase II Complex
+Assembly of collagen fibrils and other multimeric structures
+Atherosclerosis Signaling
+Autism Signaling Pathway
+Autoimmune Thyroid Disease Signaling
+Autophagy
+Axonal Guidance Signaling
+Azathioprine ADME
+B Cell Activating Factor Signaling
+B Cell Development
+B Cell Receptor Signaling
+B-WICH complex positively regulates rRNA expression
+BBSome Signaling Pathway
+BEX2 Signaling Pathway
+BMP signaling pathway
+Basal Cell Carcinoma Signaling
+Beta-catenin independent WNT signaling
+Bile acid and bile salt metabolism
+Biotin-carboxyl Carrier Protein Assembly
+Bladder Cancer Signaling
+Bone Mineralization Signaling Pathway
+Branched-chain amino acid catabolism
+Breast Cancer Regulation by Stathmin1
+C-type lectin receptors (CLRs)
+CCR3 Signaling in Eosinophils
+CCR5 Signaling in Macrophages
+CD27 Signaling in Lymphocytes
+CD28 Signaling in T Helper Cells
+CD40 Signaling
+CDC42 Signaling
+CDK5 Signaling
+CDX Gastrointestinal Cancer Signaling Pathway
+CGAS-STING Signaling Pathway
+CGRP in Inflammation and Nociception Signaling Pathway
+CLEAR Signaling Pathway
+CMP-N-acetylneuraminate Biosynthesis I (Eukaryotes)
+CNTF Signaling
+COPI-mediated anterograde transport
+COPII-mediated vesicle transport
+CREB Signaling in Neurons
+CSDE1 Signaling Pathway
+CTLA4 Signaling in Cytotoxic T Lymphocytes
+CXCR4 Signaling
+Cachexia Signaling Pathway
+Calcium Signaling
+Calcium-induced T Lymphocyte Apoptosis
+Cancer Drug Resistance by Drug Efflux
+Carboxyterminal post-translational modifications of tubulin
+Cardiac Hypertrophy Signaling
+Cardiac Hypertrophy Signaling (Enhanced)
+Cardiac conduction
+Cardiac β-adrenergic Signaling
+Cardiogenesis
+Cardiomyocyte Differentiation via BMP Receptors
+Cargo recognition for clathrin-mediated endocytosis
+Catecholamine Biosynthesis
+Caveolar-mediated Endocytosis Signaling
+Cell Cycle Checkpoints
+Cell Cycle Control of Chromosomal Replication
+Cell Cycle Regulation by BTG Family Proteins
+Cell Cycle: G1/S Checkpoint Regulation
+Cell Cycle: G2/M DNA Damage Checkpoint Regulation
+Cell junction organization
+Cell surface interactions at the vascular wall
+Cellular Effects of Sildenafil (Viagra)
+Cellular hexose transport
+Centrosomal KIAA0586 Signaling Pathway
+Ceramide Signaling
+Cerebral Malformation Signaling Pathway
+Chaperone Mediated Autophagy
+Chaperone Mediated Autophagy Signaling Pathway
+Chemokine Signaling
+Cholecystokinin/Gastrin-mediated Signaling
+Cholesterol Biosynthesis I
+Cholesterol Biosynthesis II (via 24,25-dihydrolanosterol)
+Cholesterol Biosynthesis III (via Desmosterol)
+Cholesterol biosynthesis
+Choline Biosynthesis III
+Chondroitin Sulfate Biosynthesis
+Chondroitin Sulfate Biosynthesis (Late Stages)
+Chondroitin and Dermatan Biosynthesis
+Chromatin modifications during the maternal to zygotic transition (MZT)
+Chromatin modifying enzymes
+Chronic Myeloid Leukemia Signaling
+Cilia Biogenesis Signaling Pathway
+Cilium Assembly
+Circadian Rhythm Signaling
+Class A/1 (Rhodopsin-like receptors)
+Class B/2 (Secretin family receptors)
+Class I MHC mediated antigen processing and presentation
+Class I peroxisomal membrane protein import
+Clathrin-mediated Endocytosis Signaling
+Clathrin-mediated endocytosis
+Co-inhibition by BTLA
+Co-inhibition by CTLA4
+Co-stimulation by CD28
+Coagulation System
+Cohesin Chromatin Regulation Pathway
+Colanic Acid Building Blocks Biosynthesis
+Collagen biosynthesis and modifying enzymes
+Collagen chain trimerization
+Collagen degradation
+Colorectal Cancer Metastasis Signaling
+Communication between Innate and Adaptive Immune Cells
+Complement System
+Complement cascade
+Coronavirus Pathogenesis Pathway
+Coronavirus Replication Pathway
+Corticotropin Releasing Hormone Signaling
+Crosstalk between Dendritic Cells and Natural Killer Cells
+Cyclins and Cell Cycle Regulation
+Cyclophilin Signaling Pathway
+Cysteine Biosynthesis III (mammalia)
+Cytoprotection by HMOX1
+Cytosolic sensors of pathogen-associated DNA
+D-myo-inositol (1,4,5)-Trisphosphate Biosynthesis
+D-myo-inositol (1,4,5,6)-Tetrakisphosphate Biosynthesis
+D-myo-inositol (3,4,5,6)-tetrakisphosphate Biosynthesis
+D-myo-inositol-5-phosphate Metabolism
+DAG and IP3 signaling
+DAP12 interactions
+DHCR24 Signaling Pathway
+DNA Damage Reversal
+DNA Double Strand Break Response
+DNA Methylation and Transcriptional Repression Signaling
+DNA Replication Pre-Initiation
+DNA damage-induced 14-3-3σ Signaling
+DNA methylation
+DYRK1A Signaling Pathway
+Death Receptor Signaling
+Defensins
+Degradation of CRY and PER proteins
+Degradation of beta-catenin by the destruction complex
+Degradation of the extracellular matrix
+Dendritic Cell Maturation
+Dermatan Sulfate Biosynthesis
+Dermatan Sulfate Biosynthesis (Late Stages)
+Detoxification of Reactive Oxygen Species
+Deubiquitination
+Dilated Cardiomyopathy Signaling Pathway
+Docosahexaenoic Acid (DHA) Signaling
+Dopamine Receptor Signaling
+Dopamine-DARPP32 Feedback in cAMP Signaling
+E3 ubiquitin ligases ubiquitinate target proteins
+EGF Signaling
+EGR2 and SOX10-mediated initiation of Schwann cell myelination
+EIF2 Signaling
+EPH-Ephrin signaling
+ER-Mitochondrial Communication Signaling Pathway
+ERB2-ERBB3 Signaling
+ERBB Signaling
+ERBB4 Signaling
+ERCC6 (CSB) and EHMT2 (G9a) positively regulate rRNA expression
+ERK/MAPK Signaling
+ERK5 Signaling
+ESR-mediated signaling
+Effects of PIP2 hydrolysis
+Egg-Sperm Fusion Signaling Pathway
+Eicosanoid Signaling
+Embryonic Stem Cell Differentiation into Cardiac Lineages
+Endocannabinoid Cancer Inhibition Pathway
+Endocannabinoid Developing Neuron Pathway
+Endocannabinoid Neuronal Synapse Pathway
+Endometrial Cancer Signaling
+Endothelin-1 Signaling
+Ephrin A Signaling
+Ephrin B Signaling
+Ephrin Receptor Signaling
+Epigenetic regulation of gene expression by MLL3 and MLL4 complexes
+Epithelial Adherens Junction Signaling
+Epithelial Membrane Protein Signaling Pathway
+Epithelial-Mesenchymal Transition (EMT) during gastrulation
+Erythrocytes take up carbon dioxide and release oxygen
+Erythrocytes take up oxygen and release carbon dioxide
+Erythropoietin Signaling Pathway
+Estrogen Receptor Signaling
+Estrogen-Dependent Breast Cancer Signaling
+Estrogen-mediated S-phase Entry
+Eukaryotic Translation Elongation
+Eukaryotic Translation Initiation
+Eukaryotic Translation Termination
+Exocyst Signaling Pathway
+Exosome Signaling Pathway
+Expression and translocation of olfactory receptors
+Expression of BMAL (ARNTL), CLOCK, and NPAS2
+Extra-nuclear estrogen signaling
+Extracellular matrix organization
+Extrinsic Prothrombin Activation Pathway
+FAK Signaling
+FAT10 Cancer Signaling Pathway
+FGF Signaling
+FLT3 Signaling
+FLT3 Signaling in Hematopoietic Progenitor Cells
+FOXO-mediated transcription
+FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes
+FXR/RXR Activation
+Factors Promoting Cardiogenesis in Vertebrates
+Factors involved in megakaryocyte development and platelet production
+Fc Epsilon RI Signaling
+Fc epsilon receptor (FCERI) signaling
+Fcgamma receptor (FCGR) dependent phagocytosis
+Fcγ Receptor-mediated Phagocytosis in Macrophages and Monocytes
+FcγRIIB Signaling in B Lymphocytes
+Ferroptosis Signaling Pathway
+Fertilization
+Folate Signaling Pathway
+Formation of Fibrin Clot (Clotting Cascade)
+Formation of WDR5-containing histone-modifying complexes
+Formation of axial mesoderm
+Formation of definitive endoderm
+Formation of paraxial mesoderm
+Formation of the anterior neural plate
+Formation of the dystrophin-glycoprotein complex (DGC)
+Formation of the nephric duct
+Formation of the ureteric bud
+G Beta Gamma Signaling
+G Protein Signaling Mediated by Tubby
+G alpha (12/13) signalling events
+G alpha (i) signalling events
+G alpha (q) signalling events
+G alpha (s) signalling events
+G alpha (z) signalling events
+G-Protein Coupled Receptor Signaling
+G-protein beta:gamma signalling
+GABA Receptor Signaling
+GABA receptor activation
+GABA synthesis, release, reuptake and degradation
+GABAergic Receptor Signaling Pathway (Enhanced)
+GADD45 Signaling
+GAIT Translation Signaling Pathway
+GDNF Family Ligand-Receptor Interactions
+GDP-L-fucose Biosynthesis I (from GDP-D-mannose)
+GDP-glucose Biosynthesis
+GM-CSF Signaling
+GNRH Signaling
+GP1b-IX-V activation signalling
+GP6 Signaling Pathway
+GPCR-Mediated Integration of Enteroendocrine Signaling Exemplified by an L Cell
+GPCR-Mediated Nutrient Sensing in Enteroendocrine Cells
+GPER1 signaling
+Gap Junction Signaling
+Gastrin-CREB signalling pathway via PKC and MAPK
+Gene Silencing by RNA
+Gene and protein expression by JAK-STAT signaling after IL-12 stimulation
+Generic Transcription Pathway
+Germ Cell-Sertoli Cell Junction Signaling
+Germ layer formation at gastrulation
+Glioblastoma Multiforme Signaling
+Glioma Invasiveness Signaling
+Glioma Signaling
+Glucocorticoid Receptor Signaling
+Glucose and Glucose-1-phosphate Degradation
+Glucose metabolism
+Glutamate Receptor Signaling
+Glutamate binding, activation of AMPA receptors and synaptic plasticity
+Glutaminergic Receptor Signaling Pathway (Enhanced)
+Glutaryl-CoA Degradation
+Glycation Signaling Pathway
+Glycerophospholipid biosynthesis
+Glycogen Degradation II
+Glycogen Degradation III
+Glycosaminoglycan metabolism
+Graft-versus-Host Disease Signaling
+Granulocyte Adhesion and Diapedesis
+Granzyme B Signaling
+Growth Hormone Signaling
+Growth hormone receptor signaling
+Guanosine Nucleotides Degradation III
+Gustation Pathway
+Gα12/13 Signaling
+Gαi Signaling
+Gαq Signaling
+Gαs Signaling
+HDR through Homologous Recombination (HRR) or Single Strand Annealing (SSA)
+HER-2 Signaling in Breast Cancer
+HEY1 Signaling Pathway
+HGF Signaling
+HIF1α Signaling
+HIPPO signaling
+HMGB1 Signaling
+HOTAIR Regulatory Pathway
+HSP90 chaperone cycle for steroid hormone receptors in the presence of ligand
+Hedgehog 'off' state
+Hedgehog 'on' state
+Hedgehog ligand biogenesis
+Hematoma Resolution Signaling Pathway
+Heme Biosynthesis II
+Heme Biosynthesis from Uroporphyrinogen-III I
+Heme signaling
+Heparan Sulfate Biosynthesis
+Heparan Sulfate Biosynthesis (Late Stages)
+Hepatic Cholestasis
+Hepatic Fibrosis / Hepatic Stellate Cell Activation
+Hepatic Fibrosis Signaling Pathway
+Hepatitis B Chronic Liver Pathogenesis Signaling Pathway
+Hereditary Breast Cancer Signaling
+High laminar flow shear stress activates signaling by PIEZO1 and PECAM1:CDH5:KDR in endothelial cells
+Histidine Degradation VI
+Histone Modification Signaling Pathway
+Human Embryonic Stem Cell Pluripotency
+Huntington's Disease Signaling
+Hypoxia Signaling in the Cardiovascular System
+ICOS-ICOSL Signaling in T Helper Cells
+ID1 Signaling Pathway
+ID3 Signaling Pathway
+IGF-1 Signaling
+IL-1 Signaling
+IL-10 Signaling
+IL-12 Signaling and Production in Macrophages
+IL-13 Signaling Pathway
+IL-15 Production
+IL-15 Signaling
+IL-17 Signaling
+IL-17A Signaling in Airway Cells
+IL-17A Signaling in Fibroblasts
+IL-17A Signaling in Gastric Cells
+IL-2 Signaling
+IL-22 Signaling
+IL-23 Signaling Pathway
+IL-27 Signaling Pathway
+IL-3 Signaling
+IL-33 Signaling Pathway
+IL-4 Signaling
+IL-6 Signaling
+IL-7 Signaling Pathway
+IL-8 Signaling
+IL-9 Signaling
+ILK Signaling
+ISG15 antiviral mechanism
+ISGylation Signaling Pathway
+Immunogenic Cell Death Signaling Pathway
+Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+Incretin synthesis, secretion, and inactivation
+Induction of Apoptosis by HIV1
+Inflammasome pathway
+Inhibition of ARE-Mediated mRNA Degradation Pathway
+Inhibition of Angiogenesis by TSP1
+Inhibition of Matrix Metalloproteases
+Inositol phosphate metabolism
+Insulin Receptor Signaling
+Insulin Secretion Signaling Pathway
+Integration of energy metabolism
+Integrin cell surface interactions
+Integrin to Cytoskeleton Signaling Pathway
+Interconversion of 2-oxoglutarate and 2-hydroxyglutarate
+Interconversion of nucleotide di- and triphosphates
+Interferon gamma signaling
+Interleukin-1 family signaling
+Interleukin-20 family signaling
+Interleukin-3, Interleukin-5 and GM-CSF signaling
+Interleukin-4 and Interleukin-13 signaling
+Interleukin-6 family signaling
+Interleukin-7 signaling
+Intestinal absorption
+Intra-Golgi and retrograde Golgi-to-ER traffic
+Intrinsic Pathway for Apoptosis
+Ion channel transport
+Iron homeostasis signaling pathway
+Iron uptake and transport
+Irritable Bowel Syndrome Signaling Pathway
+JAK/STAT Signaling
+KEAP1-NFE2L2 pathway
+Keratinization
+Kinesins
+Kinetochore Metaphase Signaling Pathway
+L1CAM interactions
+LGI-ADAM interactions
+LPS-stimulated MAPK Signaling
+LPS/IL-1 Mediated Inhibition of RXR Function
+LXR/RXR Activation
+Late endosomal microautophagy
+Leptin Signaling in Obesity
+Leucine Degradation I
+Leukocyte Extravasation Signaling
+Lipid Antigen Presentation by CD1
+Lung Ionic Balance Signaling Pathway
+Lymphotoxin β Receptor Signaling
+Lysine catabolism
+Lysosome Positioning Signaling Pathway
+MAP kinase activation
+MAPK6/MAPK4 signaling
+MHC class II antigen presentation
+MIF Regulation of Innate Immunity
+MIF-mediated Glucocorticoid Regulation
+MITF-M-dependent gene expression
+MSP-RON Signaling Pathway
+MSP-RON Signaling in Cancer Cells Pathway
+MSP-RON Signaling in Macrophages Pathway
+MYC Mediated Apoptosis Signaling
+Macrophage Alternative Activation Signaling Pathway
+Macrophage Classical Activation Signaling Pathway
+Macropinocytosis Signaling
+Major pathway of rRNA processing in the nucleolus and cytosol
+Malate-aspartate shuttle
+Maturity Onset Diabetes of Young (MODY) Signaling
+Mechanisms of Viral Exit from Host Cells
+Meiosis Initiation Signaling Pathway
+Meiotic recombination
+Meiotic synapsis
+Melanocyte Development and Pigmentation Signaling
+Melanoma Signaling
+Melatonin Degradation I
+Melatonin Signaling
+Membrane Repair Signaling Pathway
+Metabolism of amine-derived hormones
+Metabolism of porphyrins
+Metabolism of water-soluble vitamins and cofactors
+Methionine Degradation I (to Homocysteine)
+MicroRNA Biogenesis Signaling Pathway
+Microautophagy Signaling Pathway
+Miscellaneous transport and binding events
+Mitochondrial Division Signaling Pathway
+Mitochondrial Dysfunction
+Mitochondrial Uncoupling
+Mitochondrial biogenesis
+Mitochondrial protein degradation
+Mitochondrial protein import
+Mitochondrial translation
+Mitochondrial unfolded protein response (UPRmt)
+Mitotic G1 phase and G1/S transition
+Mitotic G2-G2/M phases
+Mitotic Metaphase and Anaphase
+Mitotic Prometaphase
+Mitotic Prophase
+Mitotic Roles of Polo-Like Kinase
+Mitotic Telophase/Cytokinesis
+Molecular Mechanisms of Cancer
+Mouse Embryonic Stem Cell Pluripotency
+Multiple Sclerosis Signaling Pathway
+MyD88:MAL(TIRAP) cascade initiated on plasma membrane
+Myelination Signaling Pathway
+Myocardin Signaling Pathway
+Myogenesis
+NAD Biosynthesis III
+NAD Biosynthesis from 2-amino-3-carboxymuconate Semialdehyde
+NAD Salvage Pathway II
+NAD Salvage Pathway III
+NAD Signaling Pathway
+NAD biosynthesis II (from tryptophan)
+NAFLD Signaling Pathway
+NAP1L1 Transcription Regulation Signaling Pathway
+NCAM signaling for neurite out-growth
+NF-κB Activation by Viruses
+NF-κB Signaling
+NF1 RAS Signaling Pathway
+NFE2L2 regulating anti-oxidant/detoxification enzymes
+NFKBIE Signaling Pathway
+NGF Signaling
+NGF processing
+NGF-stimulated transcription
+NIK-->noncanonical NF-kB signaling
+NLR signaling pathways
+NOD1/2 Signaling Pathway
+NRF2-mediated Oxidative Stress Response
+NUR77 Signaling in T Lymphocytes
+Natural Killer Cell Signaling
+Necroptosis Signaling Pathway
+Neddylation
+Nephrin family interactions
+Netrin Signaling
+Netrin-1 signaling
+Neuregulin Signaling
+Neurexins and neuroligins
+Neuroinflammation Signaling Pathway
+Neuropathic Pain Signaling in Dorsal Horn Neurons
+Neuropeptides in Migraine Signaling Pathway
+Neuroprotective Role of THOP1 in Alzheimer's Disease
+Neurotransmitter release cycle
+Neurotransmitter uptake and metabolism In glial cells
+Neurotrophin/TRK Signaling
+Neurovascular Coupling Signaling Pathway
+Neutrophil Extracellular Trap Signaling Pathway
+Neutrophil degranulation
+Nicotinate metabolism
+Nicotine Degradation II
+Nicotine Degradation III
+Nitric Oxide Signaling in the Cardiovascular System
+NoRC negatively regulates rRNA expression
+Non-Small Cell Lung Cancer Signaling
+Nuclear Cytoskeleton Signaling Pathway
+Nuclear RNA decay
+Nucleotide catabolism
+O-linked glycosylation
+OX40 Signaling Pathway
+Olfactory Signaling Pathway
+Opioid Signaling Pathway
+Opioid Signalling
+Orexin Signaling Pathway
+Osteoarthritis Pathway
+Other interleukin signaling
+Ovarian Cancer Signaling
+Oxidative Phosphorylation
+Oxidative Stress Induced Senescence
+Oxytocin Signaling Pathway
+Oxytocin in Brain Signaling Pathway
+P2Y Purinergic Receptor Signaling Pathway
+PAK Signaling
+PCP (Planar Cell Polarity) Pathway
+PD-1, PD-L1 cancer immunotherapy pathway
+PDGF Signaling
+PEDF Signaling
+PFKFB4 Signaling Pathway
+PI Metabolism
+PI3K Cascade
+PI3K Signaling in B Lymphocytes
+PI3K/AKT Signaling
+PIP3 activates AKT signaling
+PKCθ Signaling in T Lymphocytes
+PKR-mediated signaling
+POU5F1 (OCT4), SOX2, NANOG activate genes related to proliferation
+POU5F1 (OCT4), SOX2, NANOG repress genes related to differentiation
+PPARα/RXRα Activation
+PRC2 methylates histones and DNA
+PTEN Regulation
+PTEN Signaling
+PXR/RXR Activation
+Pancreatic Adenocarcinoma Signaling
+Pancreatic Secretion Signaling Pathway
+Paracetamol ADME
+Parkinson's Signaling Pathway
+Pathogen Induced Cytokine Storm Signaling Pathway
+Paxillin Signaling
+Peroxisomal lipid metabolism
+Peroxisomal protein import
+Phagosome Formation
+Phagosome Maturation
+Phase I - Functionalization of compounds
+Phase II - Conjugation of compounds
+Phospholipase C Signaling
+Phospholipases
+Phototransduction Pathway
+Plasma lipoprotein assembly, remodeling, and clearance
+Platelet homeostasis
+Polyamine Regulation in Colon Cancer
+Post-translational modification: synthesis of GPI-anchored proteins
+Post-translational protein phosphorylation
+Potassium Channels
+Pre-NOTCH Expression and Processing
+Preeclampsia Signaling Pathway
+Pregnenolone Biosynthesis
+Presynaptic depolarization and calcium channel opening
+Primary Immunodeficiency Signaling
+Processing of Capped Intron-Containing Pre-mRNA
+Processing of SMDT1
+Production of Nitric Oxide and Reactive Oxygen Species in Macrophages
+Prolactin Signaling
+Prolactin receptor signaling
+Prostate Cancer Signaling
+Proteasomal PSMD10 Signaling Pathway
+Protein Kinase A Signaling
+Protein Sorting Signaling Pathway
+Protein Ubiquitination Pathway
+Protein folding
+Protein ubiquitination
+Pulmonary Fibrosis Idiopathic Signaling Pathway
+Pulmonary Healing Signaling Pathway
+Purine Nucleotides Degradation II (Aerobic)
+Purine Ribonucleosides Degradation to Ribose-1-phosphate
+Pyridoxal 5'-phosphate Salvage Pathway
+Pyrimidine Deoxyribonucleotides De Novo Biosynthesis I
+Pyrimidine Ribonucleotides De Novo Biosynthesis
+Pyrimidine Ribonucleotides Interconversion
+Pyroptosis Signaling Pathway
+RAB GEFs exchange GTP for GDP on RABs
+RAB geranylgeranylation
+RAC Signaling
+RAF/MAP kinase cascade
+RAN Signaling
+RANK Signaling in Osteoclasts
+RAR Activation
+RAS processing
+RET signaling
+RHO GTPase cycle
+RHO GTPases Activate Formins
+RHO GTPases Activate NADPH Oxidases
+RHO GTPases Activate ROCKs
+RHO GTPases Activate WASPs and WAVEs
+RHO GTPases activate CIT
+RHO GTPases activate PAKs
+RHO GTPases activate PKNs
+RHO GTPases regulate CFTR trafficking
+RHOA Signaling
+RHOGDI Signaling
+RNA Polymerase I Transcription
+RNA Polymerase II Transcription
+ROBO SLIT Signaling Pathway
+RUNX1 regulates megakaryocyte differentiation and platelet function
+Rap1 signalling
+Receptor-type tyrosine-protein phosphatases
+Reelin Signaling in Neurons
+Regulation of Actin-based Motility by Rho
+Regulation of CDH11 Expression and Function
+Regulation of Cellular Mechanics by Calpain Protease
+Regulation of IL-2 Expression in Activated and Anergic T Lymphocytes
+Regulation of Insulin-like Growth Factor (IGF) transport and uptake by IGFBPs
+Regulation of RUNX1 Expression and Activity
+Regulation of RUNX2 expression and activity
+Regulation of TLR by endogenous ligand
+Regulation of TP53 Activity through Acetylation
+Regulation of TP53 Activity through Association with Co-factors
+Regulation of TP53 Activity through Phosphorylation
+Regulation of TP53 Expression and Degradation
+Regulation of beta-cell development
+Regulation of eIF4 and p70S6K Signaling
+Regulation of endogenous retroelements
+Regulation of lipid metabolism by PPARalpha
+Regulation of mRNA stability by proteins that bind AU-rich elements
+Regulation of mitotic cell cycle
+Regulation of the Epithelial Mesenchymal Transition by Growth Factors Pathway
+Regulation of the Epithelial Mesenchymal Transition in Development Pathway
+Regulation of the Epithelial-Mesenchymal Transition Pathway
+Relaxin Signaling
+Renal Cell Carcinoma Signaling
+Renin-Angiotensin Signaling
+Response of EIF2AK1 (HRI) to heme deficiency
+Response to elevated platelet cytosolic Ca2+
+Retinoate Biosynthesis I
+Retinoid metabolism and transport
+Retinol Biosynthesis
+Reversible hydration of carbon dioxide
+Ribavirin ADME
+Ribonucleotide Reductase Signaling Pathway
+Ribosomal Quality Control Signaling Pathway
+Ribotoxic Stress Signaling Pathway
+Role of BRCA1 in DNA Damage Response
+Role of CHK Proteins in Cell Cycle Checkpoint Control
+Role of Chondrocytes in Rheumatoid Arthritis Signaling Pathway
+Role of Hypercytokinemia/hyperchemokinemia in the Pathogenesis of Influenza
+Role of IL-17A in Arthritis
+Role of JAK family kinases in IL-6-type Cytokine Signaling
+Role of JAK1 and JAK3 in γc Cytokine Signaling
+Role of JAK2 in Hormone-like Cytokine Signaling
+Role of MAPK Signaling in Inhibiting the Pathogenesis of Influenza
+Role of MAPK Signaling in Promoting the Pathogenesis of Influenza
+Role of MAPK Signaling in the Pathogenesis of Influenza
+Role of Macrophages, Fibroblasts and Endothelial Cells in Rheumatoid Arthritis
+Role of NANOG in Mammalian Embryonic Stem Cell Pluripotency
+Role of NFAT in Cardiac Hypertrophy
+Role of NFAT in Regulation of the Immune Response
+Role of OCT4 in Mammalian Embryonic Stem Cell Pluripotency
+Role of Osteoblasts in Rheumatoid Arthritis Signaling Pathway
+Role of Osteoblasts, Osteoclasts and Chondrocytes in Rheumatoid Arthritis
+Role of Osteoclasts in Rheumatoid Arthritis Signaling Pathway
+Role of PI3K/AKT Signaling in the Pathogenesis of Influenza
+Role of PKR in Interferon Induction and Antiviral Response
+Role of Pattern Recognition Receptors in Recognition of Bacteria and Viruses
+Role of Tissue Factor in Cancer
+Role of WNT/GSK-3β Signaling in the Pathogenesis of Influenza
+Role of p14/p19ARF in Tumor Suppression
+S Phase
+S-adenosyl-L-methionine Biosynthesis
+S100 Family Signaling Pathway
+SAPK/JNK Signaling
+SIRT1 negatively regulates rRNA expression
+SLAMF Signaling Pathway
+SNARE Signaling Pathway
+SPINK1 General Cancer Pathway
+SPINK1 Pancreatic Cancer Pathway
+SRP-dependent cotranslational protein targeting to membrane
+STAT3 Pathway
+SUMOylation of DNA damage response and repair proteins
+SUMOylation of chromatin organization proteins
+SUMOylation of intracellular receptors
+Salvage Pathways of Pyrimidine Ribonucleotides
+Selenoamino acid metabolism
+Semaphorin Neuronal Repulsive Signaling Pathway
+Semaphorin Signaling in Neurons
+Semaphorin interactions
+Senescence Pathway
+Senescence-Associated Secretory Phenotype (SASP)
+Sensory processing of sound by inner hair cells of the cochlea
+Sensory processing of sound by outer hair cells of the cochlea
+Serotonin Degradation
+Serotonin Receptor Signaling
+Serotonin and Melatonin Biosynthesis
+Sertoli Cell-Germ Cell Junction Signaling Pathway (Enhanced)
+Sertoli Cell-Sertoli Cell Junction Signaling
+Sheddase Signaling Pathway
+Sialic acid metabolism
+Signal amplification
+Signal regulatory protein family interactions
+Signaling by BMP
+Signaling by EGFR
+Signaling by ERBB2
+Signaling by ERBB4
+Signaling by FGFR1
+Signaling by FGFR2
+Signaling by FGFR4
+Signaling by Hippo
+Signaling by Insulin receptor
+Signaling by MET
+Signaling by NOTCH3
+Signaling by NOTCH4
+Signaling by NTRK1 (TRKA)
+Signaling by PDGF
+Signaling by PTK6
+Signaling by ROBO receptors
+Signaling by Retinoic Acid
+Signaling by Rho Family GTPases
+Signaling by SCF-KIT
+Signaling by TGF-beta Receptor Complex
+Signaling by VEGF
+Signaling by the B Cell Receptor (BCR)
+Sirtuin Signaling Pathway
+Sleep NREM Signaling Pathway
+Sleep REM Signaling Pathway
+Small Cell Lung Cancer Signaling
+Smooth Muscle Contraction
+Somitogenesis
+Sonic Hedgehog Signaling
+Specification of primordial germ cells
+Specification of the neural plate border
+Sperm Motility
+Sphingolipid metabolism
+Sphingomyelin Metabolism
+Sphingosine-1-phosphate Signaling
+Stearate Biosynthesis I (Animals)
+Stress Granule Signaling Pathway
+Sulfur amino acid metabolism
+Sumoylation Pathway
+Superpathway of Cholesterol Biosynthesis
+Superpathway of Inositol Phosphate Compounds
+Superpathway of Melatonin Degradation
+Superpathway of Methionine Degradation
+Synaptic Long Term Depression
+Synaptic Long Term Potentiation
+Synaptic adhesion-like molecules
+Synaptogenesis Signaling Pathway
+Syndecan interactions
+Synthesis of DNA
+Systemic Lupus Erythematosus Signaling
+Systemic Lupus Erythematosus in B Cell Signaling Pathway
+Systemic Lupus Erythematosus in T Cell Signaling Pathway
+T Cell Exhaustion Signaling Pathway
+T Cell Receptor Signaling
+T Helper Cell Differentiation
+TCA Cycle II (Eukaryotic)
+TCF dependent signaling in response to WNT
+TCR signaling
+TEC Kinase Signaling
+TGF-β Signaling
+TNFR2 non-canonical NF-kB pathway
+TP53 Regulates Metabolic Genes
+TR/RXR Activation
+TREM1 Signaling
+TRIM21 Intracellular Antibody Signaling Pathway
+Telomerase Signaling
+Telomere Maintenance
+Th1 Pathway
+Th1 and Th2 Activation Pathway
+Th17 Activation Pathway
+Th2 Pathway
+Thioredoxin Signaling Pathway
+Thrombin Signaling
+Thrombin signalling through proteinase activated receptors (PARs)
+Thrombopoietin Signaling
+Thymine Degradation
+Thyroid Cancer Signaling
+Thyroid Hormone Metabolism II (via Conjugation and/or Degradation)
+Tight Junction Signaling
+Toll-like Receptor Signaling
+Transcriptional Regulation by MECP2
+Transcriptional Regulation by NPAS4
+Transcriptional Regulation by VENTX
+Transcriptional Regulatory Network in Embryonic Stem Cells
+Transcriptional activity of SMAD2/SMAD3:SMAD4 heterotrimer
+Transcriptional and post-translational regulation of MITF-M expression and activity
+Transcriptional regulation by RUNX1
+Transcriptional regulation by RUNX2
+Transcriptional regulation by RUNX3
+Transcriptional regulation by the AP-2 (TFAP2) family of transcription factors
+Transcriptional regulation of brown and beige adipocyte differentiation
+Transcriptional regulation of granulopoiesis
+Transcriptional regulation of pluripotent stem cells
+Transcriptional regulation of testis differentiation
+Translocation of SLC2A4 (GLUT4) to the plasma membrane
+Transport of bile salts and organic acids, metal ions and amine compounds
+Transport of inorganic cations/anions and amino acids/oligopeptides
+Transport of vitamins, nucleosides, and related molecules
+Trehalose Degradation II (Trehalase)
+Triacylglycerol Biosynthesis
+Tryptophan Degradation III (Eukaryotic)
+Tryptophan Degradation X (Mammalian, via Tryptamine)
+Tuberculosis Active Signaling Pathway
+Tuberculosis Latent Signaling Pathway
+Tumor Microenvironment Pathway
+Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells
+Type I Diabetes Mellitus Signaling
+Type II Diabetes Mellitus Signaling
+UBE2C in Cell Cycle Progression Signaling Pathway
+UDP-N-acetyl-D-galactosamine Biosynthesis II
+UFMylation Signaling Pathway
+UVA-Induced MAPK Signaling
+UVB-Induced MAPK Signaling
+UVC-Induced MAPK Signaling
+Ubiquinol-10 Biosynthesis (Eukaryotic)
+Unfolded protein response
+Uracil Degradation II (Reductive)
+Urate Biosynthesis/Inosine 5'-phosphate Degradation
+VDR/RXR Activation
+VEGF Family Ligand-Receptor Interactions
+VEGF Signaling
+Vasopressin regulates renal water homeostasis via Aquaporins
+Virus Entry via Endocytic Pathways
+Visual phototransduction
+Vitamin K Signaling Pathway
+WNK Renal Signaling Pathway
+WNT/Ca2+ Signaling Pathway
+WNT/SHH Axonal Guidance Signaling Pathway
+WNT/β-catenin Signaling
+Warburg Effect Signaling Pathway
+White Adipose Tissue Browning Pathway
+Wound Healing Signaling Pathway
+XIST Epigenetic Regulation Signaling Pathway
+Xenobiotic Metabolism CAR Signaling Pathway
+Xenobiotic Metabolism General Signaling Pathway
+Xenobiotic Metabolism PXR Signaling Pathway
+Xenobiotic Metabolism Signaling
+YAP1- and WWTR1 (TAZ)-stimulated gene expression
+Zn Homeostasis Signaling Pathway
+Zygotic genome activation (ZGA)
+cAMP-mediated signaling
+eNOS Signaling
+fMLP Signaling in Neutrophils
+mRNA 3 Prime End Processing Signaling Pathway
+mRNA Editing
+mTOR Signaling
+nNOS Signaling in Neurons
+nNOS Signaling in Skeletal Muscle Cells
+p38 MAPK Signaling
+p53 Signaling
+p70S6K Signaling
+p75 NTR receptor-mediated signalling
+tRNA Charging
+tRNA Splicing
+trans-Golgi Network Vesicle Budding
+α-Adrenergic Signaling

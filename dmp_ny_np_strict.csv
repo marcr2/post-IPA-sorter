@@ -1,0 +1,1009 @@
+Pathway,P-value,Activation z-score,Percentage overlap
+Glutaminergic Receptor Signaling Pathway (Enhanced),0.00000035,3.9,9.51%
+Pancreatic Secretion Signaling Pathway,0.00000121,2.29,10.25%
+Opioid Signaling Pathway,0.00000184,2.13,9.54%
+GP6 Signaling Pathway,0.00000186,4,13.28%
+Oxytocin Signaling Pathway,0.00000241,2.89,9.41%
+Netrin Signaling,0.00000262,2.83,11.43%
+Orexin Signaling Pathway,0.00000348,2.86,9.92%
+Adrenergic Receptor Signaling Pathway (Enhanced),0.00000492,1.96,10.61%
+Oxytocin in Brain Signaling Pathway,0.00000623,1.61,10.45%
+Olfactory Signaling Pathway,0.00000759,3.46,16.22%
+Cardiac Hypertrophy Signaling (Enhanced),0.0000102,4.8,7.26%
+Dopamine-DARPP32 Feedback in cAMP Signaling,0.0000125,2.67,10.67%
+Expression and translocation of olfactory receptors,0.0000126,5.66,7.88%
+Nitric Oxide Signaling in the Cardiovascular System,0.0000156,2.89,12.50%
+Collagen biosynthesis and modifying enzymes,0.000016,3.32,16.42%
+Acetylcholine Receptor Signaling Pathway,0.0000169,2.52,10.10%
+Dilated Cardiomyopathy Signaling Pathway,0.0000177,-0.63,11.26%
+Insulin Secretion Signaling Pathway,0.0000177,2.84,8.80%
+Type II Diabetes Mellitus Signaling,0.0000193,1,11.18%
+Integration of energy metabolism,0.0000196,2.14,12.96%
+G Beta Gamma Signaling,0.0000407,1.94,11.54%
+CREB Signaling in Neurons,0.0000443,4.64,6.67%
+nNOS Signaling in Skeletal Muscle Cells,0.0000444,2.33,18%
+Role of NFAT in Cardiac Hypertrophy,0.0000449,3.27,9.17%
+Synaptic Long Term Depression,0.0000553,2.98,9.60%
+GPCR-Mediated Nutrient Sensing in Enteroendocrine Cells,0.0000587,2.14,11.76%
+Neurovascular Coupling Signaling Pathway,0.0000615,0.89,8.97%
+Sertoli Cell-Sertoli Cell Junction Signaling,0.000133,2.84,8.50%
+Cardiac conduction,0.000154,2.67,10.77%
+S100 Family Signaling Pathway,0.000155,5.4,6.01%
+HGF Signaling,0.000167,3.32,10.69%
+Neuropathic Pain Signaling in Dorsal Horn Neurons,0.000177,2.89,11.88%
+Calcium Signaling,0.000198,2.14,8.72%
+RHOGDI Signaling,0.000222,-2.89,8.64%
+WNT/SHH Axonal Guidance Signaling Pathway,0.00024,1.81,9.87%
+Synaptogenesis Signaling Pathway,0.000269,3.41,7.57%
+Corticotropin Releasing Hormone Signaling,0.000297,0,9.68%
+Protein Kinase A Signaling,0.000305,0.85,7.02%
+White Adipose Tissue Browning Pathway,0.00031,1.16,10.07%
+GABAergic Receptor Signaling Pathway (Enhanced),0.000334,-1.39,10%
+GNRH Signaling,0.000371,2.31,8.81%
+Autism Signaling Pathway,0.000414,4.03,7.49%
+Cellular Effects of Sildenafil (Viagra),0.000422,-1.26,5.99%
+GABA Receptor Signaling,0.000668,- -,9.77%
+"Turbulent (oscillatory, disturbed) flow shear stress activates signaling by PIEZO1 and integrins in endothelial cells",0.000673,1.63,18.75%
+Cholecystokinin/Gastrin-mediated Signaling,0.000693,2.31,10.26%
+Cardiac β-adrenergic Signaling,0.000789,1.41,8.82%
+Hepatic Fibrosis / Hepatic Stellate Cell Activation,0.000992,- -,8.33%
+NF1 RAS Signaling Pathway,0.00104,3.31,6.12%
+Androgen Signaling,0.00106,1.26,8.57%
+L1CAM interactions,0.00108,3.46,9.76%
+Docosahexaenoic Acid (DHA) Signaling,0.00112,2.52,7.57%
+GPCR-Mediated Integration of Enteroendocrine Signaling Exemplified by an L Cell,0.00114,0.33,11.84%
+Synaptic Long Term Potentiation,0.00116,2.11,9.68%
+Cell junction organization,0.00121,1.26,10.87%
+eNOS Signaling,0.00134,1.9,8.70%
+NCAM signaling for neurite out-growth,0.00135,2.83,12.70%
+Maturity Onset Diabetes of Young (MODY) Signaling,0.00138,- -,11.54%
+Phagosome Formation,0.00147,5.69,5.66%
+Tight Junction Signaling,0.00149,- -,8.29%
+G-Protein Coupled Receptor Signaling,0.00167,3.36,5.62%
+Serotonin Receptor Signaling,0.00193,3.53,6.14%
+Effects of PIP2 hydrolysis,0.00201,2.24,18.52%
+Endocannabinoid Neuronal Synapse Pathway,0.00202,1.51,8.67%
+Gαq Signaling,0.00212,2.31,8.28%
+Amyotrophic Lateral Sclerosis Signaling,0.00231,1.34,9.40%
+Gustation Pathway,0.0025,2.14,7.62%
+Integrin cell surface interactions,0.00252,3,10.59%
+Circadian Rhythm Signaling,0.00269,- -,7.01%
+VEGF Family Ligand-Receptor Interactions,0.00273,2.83,10.47%
+Myogenesis,0.0028,0.45,17.24%
+CCR3 Signaling in Eosinophils,0.00287,2.45,8.70%
+GDP-glucose Biosynthesis,0.00289,- -,33.33%
+Epithelial Adherens Junction Signaling,0.00318,-0.83,8.23%
+Collagen chain trimerization,0.0037,2.45,13.64%
+Opioid Signalling,0.00371,1.67,10%
+Extracellular matrix organization,0.00374,1.9,9.35%
+"Glutamate binding, activation of AMPA receptors and synaptic plasticity",0.00379,1.34,16.13%
+Glucose and Glucose-1-phosphate Degradation,0.00402,- -,30%
+Cardiac Hypertrophy Signaling,0.00408,2.84,6.90%
+Signaling by Insulin receptor,0.00415,2.45,13.33%
+Pulmonary Fibrosis Idiopathic Signaling Pathway,0.0045,3.58,6.44%
+Membrane Repair Signaling Pathway,0.00456,1.9,9.09%
+Assembly of collagen fibrils and other multimeric structures,0.00474,1.89,11.48%
+Molecular Mechanisms of Cancer,0.00567,4.82,5.12%
+Parkinson's Signaling Pathway,0.00618,1.61,6.37%
+Neurotransmitter uptake and metabolism In glial cells,0.00672,- -,50%
+Specification of primordial germ cells,0.007,- -,25%
+UDP-N-acetyl-D-galactosamine Biosynthesis II,0.007,- -,25%
+Endothelin-1 Signaling,0.00721,2.5,7.22%
+Leukocyte Extravasation Signaling,0.00721,2.89,7.22%
+O-linked glycosylation,0.00743,3.16,8.47%
+Sperm Motility,0.00773,2.53,6.61%
+SNARE Signaling Pathway,0.00804,2.53,7.97%
+Renin-Angiotensin Signaling,0.00931,1.67,8.20%
+Hepatic Fibrosis Signaling Pathway,0.00957,4.58,5.77%
+Preeclampsia Signaling Pathway,0.00968,0,7.45%
+FLT3 Signaling,0.01,2.24,12.82%
+Taurine Biosynthesis,0.01,- -,40%
+Formation of axial mesoderm,0.01,- -,21.43%
+Thrombin Signaling,0.01,2.67,6.67%
+Signaling by VEGF,0.01,2.33,8.41%
+Apelin Endothelial Signaling Pathway,0.01,2.53,7.59%
+BBSome Signaling Pathway,0.01,3.8,5.49%
+EGF Signaling,0.01,2.45,10.71%
+CGRP in Inflammation and Nociception Signaling Pathway,0.01,2.11,7.48%
+DAG and IP3 signaling,0.01,1.34,12.20%
+RET signaling,0.01,2.24,12.20%
+Egg-Sperm Fusion Signaling Pathway,0.01,2.33,8.26%
+Axonal Guidance Signaling,0.01,- -,5.39%
+Neurexins and neuroligins,0.01,1.63,10.53%
+CXCR4 Signaling,0.01,2.71,7.14%
+YAP1- and WWTR1 (TAZ)-stimulated gene expression,0.01,- -,20%
+ROBO SLIT Signaling Pathway,0.01,-1.26,7.75%
+Lung Ionic Balance Signaling Pathway,0.01,2.27,5.36%
+HIF1α Signaling,0.01,2.67,6.67%
+Regulation of beta-cell development,0.01,-0.45,11.90%
+α-Adrenergic Signaling,0.01,1.63,8.11%
+Sulfur amino acid metabolism,0.01,2,14.29%
+Signaling by SCF-KIT,0.02,2.24,11.63%
+Trehalose Degradation II (Trehalase),0.02,- -,33.33%
+Endometrial Cancer Signaling,0.02,2.24,10%
+G alpha (i) signalling events,0.02,2.5,6.20%
+Non-Small Cell Lung Cancer Signaling,0.02,2.12,8.33%
+Eicosanoid Signaling,0.02,2.18,6.05%
+Breast Cancer Regulation by Stathmin1,0.02,4.13,5.12%
+Germ layer formation at gastrulation,0.02,- -,17.65%
+Transcriptional regulation of pluripotent stem cells,0.02,- -,17.65%
+Transcriptional and post-translational regulation of MITF-M expression and activity,0.02,2.45,9.68%
+ERK/MAPK Signaling,0.02,2.11,6.36%
+Transcriptional regulation of brown and beige adipocyte differentiation,0.02,0,12.90%
+IL-12 Signaling and Production in Macrophages,0.02,0.54,6.17%
+IL-3 Signaling,0.02,2.65,8.64%
+Actin Cytoskeleton Signaling,0.02,2.71,6.15%
+Collagen degradation,0.02,1.63,9.38%
+Thrombopoietin Signaling,0.02,2.45,9.38%
+UFMylation Signaling Pathway,0.02,0,9.38%
+Metabolism of water-soluble vitamins and cofactors,0.02,1.89,8.54%
+Erythropoietin Signaling Pathway,0.02,1.73,6.63%
+RHO GTPase cycle,0.02,2.86,5.33%
+Gap Junction Signaling,0.02,0,5.67%
+Chemokine Signaling,0.02,0.82,8.43%
+Pyroptosis Signaling Pathway,0.02,2.45,7.84%
+Cilia Biogenesis Signaling Pathway,0.02,-0.58,6.37%
+MSP-RON Signaling in Cancer Cells Pathway,0.03,3,6.99%
+Proteasomal PSMD10 Signaling Pathway,0.03,3,7.32%
+Bone Mineralization Signaling Pathway,0.03,1.26,6.94%
+ERBB4 Signaling,0.03,2.24,8.96%
+PXR/RXR Activation,0.03,0,8.96%
+HOTAIR Regulatory Pathway,0.03,1.51,6.67%
+nNOS Signaling in Neurons,0.03,- -,10%
+FGF Signaling,0.03,2.65,8.14%
+Mitochondrial Division Signaling Pathway,0.03,2.11,6.63%
+Estrogen Receptor Signaling,0.03,3.58,5.33%
+STAT5 Activation,0.03,- -,25%
+Signaling by Hippo,0.03,- -,15%
+Endocannabinoid Cancer Inhibition Pathway,0.03,-1.9,6.80%
+Sensory processing of sound by inner hair cells of the cochlea,0.03,2.45,8.70%
+Glioma Signaling,0.03,2.83,7.03%
+WNK Renal Signaling Pathway,0.03,2.65,7.41%
+GM-CSF Signaling,0.03,1.63,8.57%
+Semaphorin Neuronal Repulsive Signaling Pathway,0.03,0.33,6.71%
+Senescence Pathway,0.03,2.84,5.61%
+Regulation of Cellular Mechanics by Calpain Protease,0.03,1,7.87%
+Sertoli Cell-Germ Cell Junction Signaling Pathway (Enhanced),0.03,-0.54,5.93%
+Purine Nucleotides Degradation II (Aerobic),0.03,- -,14.29%
+Formation of the dystrophin-glycoprotein complex (DGC),0.03,2,11.11%
+Aldosterone Signaling in Epithelial Cells,0.03,2.83,6.43%
+Glioblastoma Multiforme Signaling,0.03,3.32,6.43%
+Basal Cell Carcinoma Signaling,0.03,1,8.45%
+Warburg Effect Signaling Pathway,0.04,0,6.92%
+Factors Promoting Cardiogenesis in Vertebrates,0.04,3.16,6.62%
+NAD Signaling Pathway,0.04,2.33,6.62%
+PTEN Signaling,0.04,-3,6.62%
+Osteoarthritis Pathway,0.04,1.26,5.88%
+WNT/β-catenin Signaling,0.04,1,6.36%
+Signaling by TGF-beta Receptor Complex,0.04,2.24,9.26%
+CLEAR Signaling Pathway,0.04,0,5.61%
+14-3-3-mediated Signaling,0.04,3,6.82%
+Class A/1 (Rhodopsin-like receptors),0.04,2.83,5.42%
+CDX Gastrointestinal Cancer Signaling Pathway,0.04,-0.58,6.09%
+ILK Signaling,0.04,2.11,6.09%
+Huntington's Disease Signaling,0.04,2.67,5.57%
+Role of Pattern Recognition Receptors in Recognition of Bacteria and Viruses,0.04,2.83,6.49%
+fMLP Signaling in Neutrophils,0.04,2.65,6.77%
+Sensory processing of sound by outer hair cells of the cochlea,0.04,2.24,9.09%
+Autophagy,0.04,0.28,5.91%
+Fcγ Receptor-mediated Phagocytosis in Macrophages and Monocytes,0.04,2.45,7.53%
+Regulation of TP53 Activity through Phosphorylation,0.04,1.89,7.53%
+Pathogen Induced Cytokine Storm Signaling Pathway,0.04,3.15,5.24%
+Melatonin Signaling,0.04,0.82,8.11%
+P2Y Purinergic Receptor Signaling Pathway,0.04,1.67,6.72%
+Apelin Cardiac Fibroblast Signaling Pathway,0.04,- -,13.04%
+Complement System,0.04,- -,10.26%
+MAP kinase activation,0.04,2,10.26%
+"POU5F1 (OCT4), SOX2, NANOG repress genes related to differentiation",0.04,- -,20%
+Signaling by Rho Family GTPases,0.05,2.89,5.58%
+Adrenomedullin signaling pathway,0.05,1.51,5.94%
+Pulmonary Healing Signaling Pathway,0.05,2.71,5.94%
+Prolactin Signaling,0.05,2.45,7.29%
+Hepatic Cholestasis,0.05,1.39,5.78%
+Transcriptional Regulation by VENTX,0.05,0,10%
+HIPPO signaling,0.05,-1.63,7.79%
+Leptin Signaling in Obesity,0.05,- -,7.79%
+VEGF Signaling,0.05,1.13,7.22%
+Intra-Golgi and retrograde Golgi-to-ER traffic,0.05,2.89,5.88%
+Mechanisms of Viral Exit from Host Cells,0.05,- -,9.76%
+NF-κB Activation by Viruses,0.05,2.45,7.69%
+Thyroid Cancer Signaling,0.05,2.45,7.69%
+Sleep REM Signaling Pathway,0.05,-0.45,8.47%
+Meiosis Initiation Signaling Pathway,0.05,0.38,7.14%
+Beta-catenin independent WNT signaling,0.05,3.46,5.83%
+Formation of the anterior neural plate,0.05,- -,18.18%
+NAD biosynthesis II (from tryptophan),0.05,- -,18.18%
+TREM1 Signaling,0.05,2.45,7.59%
+Fc Epsilon RI Signaling,0.05,2.83,6.67%
+Histone Modification Signaling Pathway,0.05,3.21,5.33%
+IL-8 Signaling,0.06,3.16,5.77%
+Apelin Cardiomyocyte Signaling Pathway,0.06,2.65,7%
+Degradation of the extracellular matrix,0.06,1.63,7.41%
+Role of NANOG in Mammalian Embryonic Stem Cell Pluripotency,0.06,1.34,6.50%
+Presynaptic depolarization and calcium channel opening,0.06,- -,16.67%
+Reversible hydration of carbon dioxide,0.06,- -,16.67%
+Integrin to Cytoskeleton Signaling Pathway,0.06,3.16,5.66%
+PI3K Cascade,0.06,2,9.09%
+Mouse Embryonic Stem Cell Pluripotency,0.06,1.89,6.80%
+Gαi Signaling,0.06,1.13,6.16%
+Co-inhibition by BTLA,0.06,2.24,7.94%
+Transcriptional Regulation by MECP2,0.06,0.45,7.94%
+Production of Nitric Oxide and Reactive Oxygen Species in Macrophages,0.07,2.71,5.73%
+Epoxysqualene Biosynthesis,0.07,- -,50%
+GDP-L-fucose Biosynthesis I (from GDP-D-mannose),0.07,- -,50%
+Defensins,0.07,2,8.89%
+tRNA Splicing,0.07,- -,8.89%
+PIP3 activates AKT signaling,0.07,3,6.08%
+IGF-1 Signaling,0.07,1.63,6.67%
+Gαs Signaling,0.07,1.63,6.30%
+Cholesterol Biosynthesis I,0.07,- -,15.38%
+"Cholesterol Biosynthesis II (via 24,25-dihydrolanosterol)",0.07,- -,15.38%
+Cholesterol Biosynthesis III (via Desmosterol),0.07,- -,15.38%
+Transcriptional regulation of testis differentiation,0.07,- -,15.38%
+Activation of NMDA receptors and postsynaptic events,0.07,1.63,7.06%
+TP53 Regulates Metabolic Genes,0.07,1.63,7.06%
+cAMP-mediated signaling,0.07,2.71,5.39%
+Platelet homeostasis,0.07,2.45,6.98%
+EGR2 and SOX10-mediated initiation of Schwann cell myelination,0.08,- -,10.34%
+Peroxisomal lipid metabolism,0.08,- -,10.34%
+G alpha (q) signalling events,0.08,1.9,5.75%
+Tuberculosis Active Signaling Pathway,0.08,-0.33,5.31%
+Nuclear Cytoskeleton Signaling Pathway,0.08,2.89,5.41%
+Guanosine Nucleotides Degradation III,0.08,- -,14.29%
+LGI-ADAM interactions,0.08,- -,14.29%
+G alpha (z) signalling events,0.08,2,8.33%
+Regulation of CDH11 Expression and Function,0.08,- -,10%
+XIST Epigenetic Regulation Signaling Pathway,0.08,1,5.84%
+Glutamate Receptor Signaling,0.08,- -,7.35%
+IL-17A Signaling in Airway Cells,0.08,2,7.35%
+Human Embryonic Stem Cell Pluripotency,0.08,3.32,5.50%
+HDR through Homologous Recombination (HRR) or Single Strand Annealing (SSA),0.08,0.71,6.06%
+Colorectal Cancer Metastasis Signaling,0.08,2.89,5.17%
+Apelin Muscle Signaling Pathway,0.09,- -,8.16%
+Co-stimulation by CD28,0.09,2,8.16%
+Interleukin-4 and Interleukin-13 signaling,0.09,2.65,6.31%
+Lysosome Positioning Signaling Pathway,0.09,1,5.77%
+Relaxin Signaling,0.09,1,5.77%
+Gα12/13 Signaling,0.09,0,5.97%
+Signaling by TGFBR3,0.09,1,8%
+Interleukin-15 signaling,0.09,- -,13.33%
+Actin Nucleation by ARP-WASP Complex,0.09,1,6.59%
+p75 NTR receptor-mediated signalling,0.09,2.33,5.70%
+Acute Myeloid Leukemia Signaling,0.1,2.45,6.52%
+Atherosclerosis Signaling,0.1,1.89,5.88%
+Transcriptional regulation by RUNX2,0.1,2,7.84%
+Biotin-carboxyl Carrier Protein Assembly,0.1,- -,33.33%
+Interconversion of 2-oxoglutarate and 2-hydroxyglutarate,0.1,- -,33.33%
+RHO GTPases regulate CFTR trafficking,0.1,- -,33.33%
+S-adenosyl-L-methionine Biosynthesis,0.1,- -,33.33%
+Dopamine Receptor Signaling,0.1,0,6.94%
+Apoptotic execution phase,0.1,2,7.69%
+Signaling by FGFR1,0.1,1,7.69%
+Processing of SMDT1,0.1,- -,12.50%
+Signal regulatory protein family interactions,0.1,- -,12.50%
+Activation of Matrix Metalloproteinases,0.1,- -,9.09%
+Inhibition of Angiogenesis by TSP1,0.1,- -,9.09%
+Signal amplification,0.1,- -,9.09%
+Microautophagy Signaling Pathway,0.1,- -,5.59%
+Chronic Myeloid Leukemia Signaling,0.1,2.14,4.98%
+Growth Hormone Signaling,0.1,2,6.85%
+Signaling by FGFR2,0.1,1.34,6.85%
+Reelin Signaling in Neurons,0.11,2.45,5.76%
+Signaling by EGFR,0.11,1,7.55%
+ERK5 Signaling,0.11,1.34,6.76%
+Neuregulin Signaling,0.11,2.24,5.93%
+UBE2C in Cell Cycle Progression Signaling Pathway,0.11,2.24,6.25%
+UVB-Induced MAPK Signaling,0.11,2,7.41%
+Signaling by Type 1 Insulin-like Growth Factor 1 Receptor (IGF1R),0.11,- -,11.76%
+Zygotic genome activation (ZGA),0.11,- -,11.76%
+Sphingosine-1-phosphate Signaling,0.12,1.13,5.88%
+Transcriptional regulation by RUNX3,0.12,2.45,6.19%
+Activin Inhibin Signaling Pathway,0.12,0.91,5.16%
+Nucleotide catabolism,0.12,- -,8.57%
+Transcriptional Regulation by NPAS4,0.12,- -,8.57%
+DHCR24 Signaling Pathway,0.12,2.83,5.59%
+GDNF Family Ligand-Receptor Interactions,0.12,- -,6.58%
+Macropinocytosis Signaling,0.12,2,6.58%
+"Plasma lipoprotein assembly, remodeling, and clearance",0.12,2.24,6.58%
+DNA Methylation and Transcriptional Repression Signaling,0.12,- -,6.12%
+p53 Signaling,0.12,-0.45,6.12%
+mTOR Signaling,0.12,1.67,5%
+NLR signaling pathways,0.13,2,7.14%
+Adenosine Nucleotides Degradation II,0.13,- -,11.11%
+Differential Regulation of Cytokine Production in Macrophages and T Helper Cells by IL-17A and IL-17F,0.13,- -,11.11%
+Gastrin-CREB signalling pathway via PKC and MAPK,0.13,- -,11.11%
+G alpha (s) signalling events,0.13,1.41,5.52%
+IL-15 Production,0.13,2.65,5.74%
+Role of Osteoclasts in Rheumatoid Arthritis Signaling Pathway,0.13,3.36,4.75%
+Caveolar-mediated Endocytosis Signaling,0.13,2,6.41%
+Renal Cell Carcinoma Signaling,0.13,2,6.41%
+Catecholamine Biosynthesis,0.13,- -,25%
+Heme Biosynthesis from Uroporphyrinogen-III I,0.13,- -,25%
+NAD Biosynthesis III,0.13,- -,25%
+NGF processing,0.13,- -,25%
+Thymine Degradation,0.13,- -,25%
+Uracil Degradation II (Reductive),0.13,- -,25%
+Mitochondrial Dysfunction,0.13,-0.5,4.68%
+Regulation of the Epithelial-Mesenchymal Transition Pathway,0.13,- -,5.15%
+Detoxification of Reactive Oxygen Species,0.13,- -,8.11%
+Gene and protein expression by JAK-STAT signaling after IL-12 stimulation,0.13,- -,8.11%
+Germ Cell-Sertoli Cell Junction Signaling,0.13,- -,5.26%
+Neuropeptides in Migraine Signaling Pathway,0.13,1,5.26%
+FXR/RXR Activation,0.13,-1.67,5.13%
+IL-7 Signaling Pathway,0.13,1.34,6.33%
+Signaling by MET,0.13,2.24,6.33%
+AMPK Signaling,0.14,0.71,4.92%
+Signaling by PDGF,0.14,2,6.90%
+FOXO-mediated transcription,0.14,- -,10.53%
+"GABA synthesis, release, reuptake and degradation",0.14,- -,10.53%
+RHO GTPases activate CIT,0.14,- -,10.53%
+IL-17A Signaling in Fibroblasts,0.14,2.24,6.25%
+Inhibition of Matrix Metalloproteases,0.14,- -,7.89%
+GPER1 signaling,0.14,1.63,5.83%
+Potassium Channels,0.14,1.63,5.83%
+Semaphorin Signaling in Neurons,0.14,- -,6.78%
+Cachexia Signaling Pathway,0.14,1.5,4.56%
+PPARα/RXRα Activation,0.14,0,5.05%
+NAFLD Signaling Pathway,0.15,0.3,4.91%
+Class I peroxisomal membrane protein import,0.15,- -,10%
+Wound Healing Signaling Pathway,0.15,2.89,4.82%
+BEX2 Signaling Pathway,0.15,1.34,6.10%
+ER-Mitochondrial Communication Signaling Pathway,0.15,-0.45,6.10%
+Estrogen-Dependent Breast Cancer Signaling,0.15,2.24,6.10%
+PI3K/AKT Signaling,0.15,1.89,5%
+Endocannabinoid Developing Neuron Pathway,0.15,0.82,5.47%
+Cargo recognition for clathrin-mediated endocytosis,0.15,0.82,5.71%
+Glycation Signaling Pathway,0.15,2.11,4.89%
+Clathrin-mediated endocytosis,0.15,0.38,5.43%
+Insulin Receptor Signaling,0.15,1.89,5.43%
+HER-2 Signaling in Breast Cancer,0.15,3.32,4.87%
+JAK/STAT Signaling,0.16,1.34,6.02%
+Acetate Conversion to Acetyl-CoA,0.16,- -,20%
+CMP-N-acetylneuraminate Biosynthesis I (Eukaryotes),0.16,- -,20%
+Intestinal absorption,0.16,- -,20%
+NAD Biosynthesis from 2-amino-3-carboxymuconate Semialdehyde,0.16,- -,20%
+NAD Salvage Pathway III,0.16,- -,20%
+Reelin signalling pathway,0.16,- -,20%
+Serotonin and Melatonin Biosynthesis,0.16,- -,20%
+Co-inhibition by CTLA4,0.16,- -,9.52%
+Formation of the ureteric bud,0.16,- -,9.52%
+Synaptic adhesion-like molecules,0.16,- -,9.52%
+Transport of inorganic cations/anions and amino acids/oligopeptides,0.16,2.45,5.61%
+Cilium Assembly,0.16,1.9,4.90%
+RNA Polymerase III Transcription,0.17,- -,7.32%
+Signaling by FGFR4,0.17,- -,7.32%
+Telomerase Signaling,0.17,1.63,5.56%
+Xenobiotic Metabolism Signaling,0.17,- -,4.53%
+Mitotic Prometaphase,0.17,2.53,4.88%
+RAR Activation,0.17,0,4.37%
+Chondroitin Sulfate Biosynthesis (Late Stages),0.17,- -,6.35%
+Regulation of TLR by endogenous ligand,0.17,- -,9.09%
+Protein Sorting Signaling Pathway,0.17,1,4.95%
+Cytosolic sensors of pathogen-associated DNA,0.18,2,6.25%
+Semaphorin interactions,0.18,1,6.25%
+Meiotic recombination,0.18,1.34,5.75%
+Clathrin-mediated Endocytosis Signaling,0.18,- -,4.78%
+NAD Salvage Pathway II,0.19,- -,8.70%
+Tryptophan Degradation III (Eukaryotic),0.19,- -,8.70%
+Phase I - Functionalization of compounds,0.19,0.82,5.36%
+"Role of Macrophages, Fibroblasts and Endothelial Cells in Rheumatoid Arthritis",0.19,2.32,4.44%
+Biosynthesis of Lipoxins (LX),0.19,- -,16.67%
+Chondroitin and Dermatan Biosynthesis,0.19,- -,16.67%
+Tryptophan Degradation to 2-amino-3-carboxymuconate Semialdehyde,0.19,- -,16.67%
+UDP-N-acetyl-D-glucosamine Biosynthesis II,0.19,- -,16.67%
+HEY1 Signaling Pathway,0.19,2.12,4.97%
+NAP1L1 Transcription Regulation Signaling Pathway,0.19,2.24,5.62%
+Assembly and cell surface presentation of NMDA receptors,0.19,- -,6.82%
+Regulation of Actin-based Motility by Rho,0.19,1.34,5.31%
+RAF/MAP kinase cascade,0.19,2.89,4.56%
+CGAS-STING Signaling Pathway,0.2,2.65,5.07%
+Hereditary Breast Cancer Signaling,0.2,2.65,5.07%
+BMP signaling pathway,0.2,1,5.56%
+Abacavir ADME,0.2,2,5.97%
+Ribavirin ADME,0.2,2,5.97%
+Hepatitis B Chronic Liver Pathogenesis Signaling Pathway,0.2,2.83,4.79%
+IL-22 Signaling,0.2,- -,8.33%
+Inflammasome pathway,0.2,- -,8.33%
+RHO GTPases Activate NADPH Oxidases,0.2,- -,8.33%
+Regulation of RUNX1 Expression and Activity,0.2,- -,8.33%
+Transcriptional Regulatory Network in Embryonic Stem Cells,0.2,2.83,4.88%
+Role of Osteoblasts in Rheumatoid Arthritis Signaling Pathway,0.2,-0.3,4.58%
+Apelin Pancreas Signaling Pathway,0.21,- -,6.52%
+DNA damage-induced 14-3-3σ Signaling,0.21,- -,6.52%
+IL-23 Signaling Pathway,0.21,- -,6.52%
+Role of OCT4 in Mammalian Embryonic Stem Cell Pluripotency,0.21,- -,6.52%
+"Tryptophan Degradation X (Mammalian, via Tryptamine)",0.21,- -,6.52%
+Myocardin Signaling Pathway,0.21,1.63,5.13%
+ERBB Signaling,0.21,2.24,5.38%
+Heparan Sulfate Biosynthesis (Late Stages),0.21,- -,5.38%
+Aryl hydrocarbon receptor signalling,0.22,- -,14.29%
+Epithelial-Mesenchymal Transition (EMT) during gastrulation,0.22,- -,14.29%
+Fructose metabolism,0.22,- -,14.29%
+Mitochondrial Uncoupling,0.22,- -,14.29%
+Regulation of CDH19 Expression and Function,0.22,- -,14.29%
+Multiple Sclerosis Signaling Pathway,0.22,1.9,4.57%
+Chromatin modifying enzymes,0.22,2.89,4.43%
+Regulation of the Epithelial Mesenchymal Transition by Growth Factors Pathway,0.22,2.65,4.64%
+"D-myo-inositol (1,4,5)-Trisphosphate Biosynthesis",0.22,- -,7.69%
+Estrogen-mediated S-phase Entry,0.22,- -,7.69%
+Ethanol Degradation IV,0.22,- -,7.69%
+Virus Entry via Endocytic Pathways,0.22,2.45,5.04%
+Chondroitin Sulfate Biosynthesis,0.23,- -,5.63%
+High laminar flow shear stress activates signaling by PIEZO1 and PECAM1:CDH5:KDR in endothelial cells,0.23,0,5.63%
+Apelin Adipocyte Signaling Pathway,0.23,1.34,5.26%
+Cohesin Chromatin Regulation Pathway,0.23,1.67,4.35%
+Heme signaling,0.24,- -,6.12%
+PFKFB4 Signaling Pathway,0.24,- -,6.12%
+Cardiogenesis,0.24,- -,7.41%
+Cholesterol biosynthesis,0.24,- -,7.41%
+Integrin signaling,0.24,- -,7.41%
+Syndecan interactions,0.24,- -,7.41%
+DYRK1A Signaling Pathway,0.24,1.41,4.65%
+Dermatan Sulfate Biosynthesis,0.24,- -,5.48%
+Epithelial Membrane Protein Signaling Pathway,0.24,2.12,4.62%
+Ceramide Biosynthesis,0.24,- -,12.50%
+DNA Damage Reversal,0.24,- -,12.50%
+Interleukin-17 signaling,0.24,- -,12.50%
+Miro GTPase Cycle,0.24,- -,12.50%
+Sphingomyelin Metabolism,0.24,- -,12.50%
+Agranulocyte Adhesion and Diapedesis,0.24,- -,4.44%
+Melanoma Signaling,0.24,- -,6%
+Signaling by ERBB2,0.24,- -,6%
+Small Cell Lung Cancer Signaling,0.25,2,5.10%
+UVA-Induced MAPK Signaling,0.25,- -,5.10%
+Phagosome Maturation,0.25,- -,4.60%
+Ribonucleotide Reductase Signaling Pathway,0.25,0.71,4.60%
+RHO GTPases activate PKNs,0.25,- -,7.14%
+Amyloid fiber formation,0.25,1.63,4.84%
+IL-13 Signaling Pathway,0.25,-0.45,4.84%
+FAT10 Cancer Signaling Pathway,0.25,- -,5.88%
+UVC-Induced MAPK Signaling,0.25,- -,5.88%
+Extra-nuclear estrogen signaling,0.26,2,5.33%
+Ephrin Receptor Signaling,0.26,1.41,4.46%
+Natural Killer Cell Signaling,0.26,1.41,4.46%
+RHOA Signaling,0.26,1.63,4.80%
+Heparan Sulfate Biosynthesis,0.26,- -,5%
+"Role of Osteoblasts, Osteoclasts and Chondrocytes in Rheumatoid Arthritis",0.26,- -,4.37%
+Nicotinate metabolism,0.26,- -,6.90%
+Paracetamol ADME,0.26,- -,6.90%
+SUMOylation of intracellular receptors,0.26,- -,6.90%
+Amyloid Processing,0.26,- -,5.77%
+Adenine and Adenosine Salvage III,0.27,- -,11.11%
+Erythrocytes take up oxygen and release carbon dioxide,0.27,- -,11.11%
+Heme Biosynthesis II,0.27,- -,11.11%
+Leucine Degradation I,0.27,- -,11.11%
+Lipophagy,0.27,- -,11.11%
+Malate-aspartate shuttle,0.27,- -,11.11%
+Purine Ribonucleosides Degradation to Ribose-1-phosphate,0.27,- -,11.11%
+DNA Double Strand Break Response,0.27,1,5.19%
+D-myo-inositol-5-phosphate Metabolism,0.27,1.89,4.39%
+Xenobiotic Metabolism CAR Signaling Pathway,0.27,0.38,4.31%
+Protein ubiquitination,0.28,- -,6.67%
+Regulation of TP53 Activity through Acetylation,0.28,- -,6.67%
+Signaling by CSF3 (G-CSF),0.28,- -,6.67%
+Tumor Microenvironment Pathway,0.28,2.12,4.44%
+VDR/RXR Activation,0.28,- -,5.13%
+Deubiquitination,0.28,2.31,4.18%
+ESR-mediated signaling,0.28,2.65,4.52%
+Aryl Hydrocarbon Receptor Signaling,0.29,0.82,4.40%
+Interleukin-1 family signaling,0.29,1.63,4.62%
+Glutathione Redox Reactions I,0.29,- -,6.45%
+Signaling by CSF1 (M-CSF) in myeloid cells,0.29,- -,6.45%
+Sonic Hedgehog Signaling,0.29,- -,6.45%
+Superpathway of Cholesterol Biosynthesis,0.29,- -,6.45%
+Irritable Bowel Syndrome Signaling Pathway,0.29,2.31,4.15%
+Role of Tissue Factor in Cancer,0.29,1,4.31%
+Lymphotoxin β Receptor Signaling,0.29,- -,5.45%
+Ion channel transport,0.29,2.12,4.37%
+Creatine metabolism,0.29,- -,10%
+Embryonic Stem Cell Differentiation into Cardiac Lineages,0.29,- -,10%
+Glycogen Degradation II,0.29,- -,10%
+RHOBTB3 ATPase cycle,0.29,- -,10%
+Urea cycle,0.29,- -,10%
+mRNA Editing,0.29,- -,10%
+CDK5 Signaling,0.3,1.34,4.72%
+Paxillin Signaling,0.3,2,4.72%
+Response to elevated platelet cytosolic Ca2+,0.3,2.45,4.55%
+G-protein beta:gamma signalling,0.3,- -,6.25%
+Thrombin signalling through proteinase activated receptors (PARs),0.3,- -,6.25%
+"Interleukin-3, Interleukin-5 and GM-CSF signaling",0.3,- -,5.36%
+Phototransduction Pathway,0.3,- -,5.36%
+Ovarian Cancer Signaling,0.3,- -,4.40%
+Sphingolipid metabolism,0.3,2.24,4.67%
+Superpathway of Inositol Phosphate Compounds,0.31,2.12,4.17%
+FLT3 Signaling in Hematopoietic Progenitor Cells,0.31,2,4.88%
+HMGB1 Signaling,0.31,2.45,4.38%
+Centrosomal KIAA0586 Signaling Pathway,0.31,-0.82,4.48%
+Factors involved in megakaryocyte development and platelet production,0.31,0.45,4.63%
+Sialic acid metabolism,0.31,- -,6.06%
+3-phosphoinositide Biosynthesis,0.31,1.89,4.21%
+ISGylation Signaling Pathway,0.32,-0.45,4.59%
+Aspartate and asparagine metabolism,0.32,- -,9.09%
+Pexophagy,0.32,- -,9.09%
+Cancer Drug Resistance by Drug Efflux,0.32,- -,5.17%
+Role of CHK Proteins in Cell Cycle Checkpoint Control,0.32,- -,5.17%
+IL-17 Signaling,0.32,2.65,4.23%
+PEDF Signaling,0.33,1,4.76%
+Transcriptional regulation by RUNX1,0.33,1.41,4.21%
+Cell surface interactions at the vascular wall,0.33,3,4.15%
+Polyamine Regulation in Colon Cancer,0.33,- -,5.08%
+Signaling by ERBB4,0.33,- -,5.08%
+Cerebral Malformation Signaling Pathway,0.33,1.34,4.38%
+Neutrophil Extracellular Trap Signaling Pathway,0.33,1,3.91%
+Xenobiotic Metabolism General Signaling Pathway,0.33,2.65,4.27%
+LPS-stimulated MAPK Signaling,0.33,2,4.71%
+Role of PKR in Interferon Induction and Antiviral Response,0.34,- -,4.35%
+Activation of the pre-replicative complex,0.34,- -,5.71%
+Oncogene Induced Senescence,0.34,- -,5.71%
+Dermatan Sulfate Biosynthesis (Late Stages),0.34,- -,5%
+GABA receptor activation,0.34,- -,5%
+Cyclins and Cell Cycle Regulation,0.34,-1,4.65%
+Regulation of the Epithelial Mesenchymal Transition in Development Pathway,0.34,- -,4.65%
+Cyclophilin Signaling Pathway,0.34,3.16,4.05%
+STAT3 Pathway,0.34,2.24,4.32%
+Xenobiotic Metabolism PXR Signaling Pathway,0.34,-0.82,4.09%
+GP1b-IX-V activation signalling,0.34,- -,8.33%
+Glycogen Degradation III,0.34,- -,8.33%
+Lysine catabolism,0.34,- -,8.33%
+Signaling by LTK,0.34,- -,8.33%
+Vitamin D (calciferol) metabolism,0.34,- -,8.33%
+NOD1/2 Signaling Pathway,0.34,2.83,4.15%
+Zn Homeostasis Signaling Pathway,0.34,3.36,3.68%
+PDGF Signaling,0.35,2,4.60%
+Ethanol Degradation II,0.35,- -,5.56%
+"Expression of BMAL (ARNTL), CLOCK, and NPAS2",0.35,- -,5.56%
+Airway Pathology in Chronic Obstructive Pulmonary Disease,0.35,- -,4.39%
+Mitotic Prophase,0.35,2.45,4.26%
+Kinesins,0.36,- -,4.84%
+Dissolution of Fibrin Clot,0.36,- -,7.69%
+Erythrocytes take up carbon dioxide and release oxygen,0.36,- -,7.69%
+Mitochondrial calcium ion transport,0.36,- -,7.69%
+"POU5F1 (OCT4), SOX2, NANOG activate genes related to proliferation",0.36,- -,7.69%
+Trafficking and processing of endosomal TLR,0.36,- -,7.69%
+Prostate Cancer Signaling,0.37,2.24,4.31%
+IL-2 Signaling,0.37,- -,4.76%
+Tuberculosis Latent Signaling Pathway,0.37,1,4.44%
+Role of Chondrocytes in Rheumatoid Arthritis Signaling Pathway,0.37,2.45,4.17%
+Cell Cycle Regulation by BTG Family Proteins,0.38,- -,5.26%
+Regulation of TP53 Expression and Degradation,0.38,- -,5.26%
+ERB2-ERBB3 Signaling,0.38,- -,4.69%
+Hedgehog 'on' state,0.38,1.63,4.14%
+Iron homeostasis signaling pathway,0.38,- -,4.14%
+Pre-NOTCH Expression and Processing,0.38,2.24,4.24%
+Activated PKN1 stimulates transcription of AR regulated genes KLK2 and KLK3,0.39,- -,4.62%
+SPINK1 Pancreatic Cancer Pathway,0.39,- -,4.62%
+Acetylcholine binding and downstream events,0.39,- -,7.14%
+Carnitine shuttle,0.39,- -,7.14%
+Choline Biosynthesis III,0.39,- -,7.14%
+Colanic Acid Building Blocks Biosynthesis,0.39,- -,7.14%
+DNA Double-Strand Break Repair by Homologous Recombination,0.39,- -,7.14%
+DNA Double-Strand Break Repair by Non-Homologous End Joining,0.39,- -,7.14%
+Regulation of TP53 Activity through Association with Co-factors,0.39,- -,7.14%
+Role of IL-17A in Psoriasis,0.39,- -,7.14%
+Tryptophan catabolism,0.39,- -,7.14%
+Unfolded protein response,0.39,- -,4.35%
+NGF-stimulated transcription,0.39,- -,5.13%
+Hematoma Resolution Signaling Pathway,0.39,-1.67,3.88%
+ID1 Signaling Pathway,0.4,1.89,3.94%
+Activation of IRF by Cytosolic Pattern Recognition Receptors,0.4,- -,4.55%
+RANK Signaling in Osteoclasts,0.4,2,4.30%
+Activation of anterior HOX genes in hindbrain during early embryogenesis,0.4,1.34,4.13%
+NGF Signaling,0.4,2.24,4.13%
+Neurotransmitter release cycle,0.4,- -,5%
+Signaling by FGFR3,0.4,- -,5%
+CD40 Signaling,0.4,- -,4.48%
+Nonhomologous End-Joining (NHEJ),0.4,- -,4.48%
+Pyridoxal 5'-phosphate Salvage Pathway,0.4,- -,4.48%
+SPINK1 General Cancer Pathway,0.4,- -,4.48%
+Leukotriene Biosynthesis,0.41,- -,6.67%
+Mitotic Telophase/Cytokinesis,0.41,- -,6.67%
+Urate Biosynthesis/Inosine 5'-phosphate Degradation,0.41,- -,6.67%
+Class B/2 (Secretin family receptors),0.41,1,4.21%
+RUNX1 regulates megakaryocyte differentiation and platelet function,0.41,2,4.21%
+Interleukin-7 signaling,0.41,- -,4.88%
+Pyrimidine Ribonucleotides Interconversion,0.41,- -,4.88%
+Phospholipases,0.41,- -,4.41%
+TCF dependent signaling in response to WNT,0.42,3,3.81%
+Regulation of Insulin-like Growth Factor (IGF) transport and uptake by IGFBPs,0.42,2.24,4.03%
+Cell Cycle Checkpoints,0.42,1.51,3.75%
+Chromatin modifications during the maternal to zygotic transition (MZT),0.42,- -,4.35%
+TGF-β Signaling,0.43,- -,4.12%
+KEAP1-NFE2L2 pathway,0.43,2.45,3.92%
+Pancreatic Adenocarcinoma Signaling,0.43,2,4%
+Th1 Pathway,0.43,2.24,4%
+Extrinsic Prothrombin Activation Pathway,0.43,- -,6.25%
+Glutaryl-CoA Degradation,0.43,- -,6.25%
+Granzyme B Signaling,0.43,- -,6.25%
+Mismatch Repair,0.43,- -,6.25%
+Rap1 signalling,0.43,- -,6.25%
+IL-1 Signaling,0.43,- -,4.08%
+DAP12 interactions,0.44,- -,4.65%
+Intrinsic Prothrombin Activation Pathway,0.44,- -,4.65%
+Vasopressin regulates renal water homeostasis via Aquaporins,0.44,- -,4.65%
+Glycosaminoglycan metabolism,0.44,0.45,3.94%
+Glioma Invasiveness Signaling,0.44,- -,4.23%
+Melanocyte Development and Pigmentation Signaling,0.44,1,4.04%
+Prolactin receptor signaling,0.45,- -,5.88%
+RAN Signaling,0.45,- -,5.88%
+Specification of the neural plate border,0.45,- -,5.88%
+Aggrephagy,0.45,- -,4.55%
+Elastic fibre formation,0.45,- -,4.55%
+Netrin-1 signaling,0.45,- -,4.55%
+Pyrimidine Ribonucleotides De Novo Biosynthesis,0.45,- -,4.55%
+RHO GTPases Activate WASPs and WAVEs,0.45,- -,4.55%
+Retinoid metabolism and transport,0.45,- -,4.55%
+Signaling by Retinoic Acid,0.45,- -,4.55%
+TAK1-dependent IKK and NF-kappa-B activation,0.45,- -,4.55%
+TP53 Regulates Transcription of Cell Death Genes,0.45,- -,4.55%
+PRC2 methylates histones and DNA,0.45,- -,4.17%
+Translocation of SLC2A4 (GLUT4) to the plasma membrane,0.45,- -,4.17%
+Myelination Signaling Pathway,0.45,1.16,3.65%
+IL-6 Signaling,0.45,2,3.88%
+Salvage Pathways of Pyrimidine Ribonucleotides,0.46,2,3.96%
+Ephrin B Signaling,0.46,- -,4.11%
+Interleukin-10 signaling,0.46,- -,4.44%
+MicroRNA Biogenesis Signaling Pathway,0.46,1.13,3.74%
+COPI-mediated anterograde transport,0.46,2,3.92%
+Formation of definitive endoderm,0.47,- -,5.56%
+Formation of the nephric duct,0.47,- -,5.56%
+Metabolism of amine-derived hormones,0.47,- -,5.56%
+Mitochondrial unfolded protein response (UPRmt),0.47,- -,5.56%
+TR/RXR Activation,0.47,1.34,3.82%
+Thioredoxin Signaling Pathway,0.47,- -,4.05%
+Arachidonate metabolism,0.47,- -,4.35%
+Regulation of eIF4 and p70S6K Signaling,0.47,1.34,3.67%
+"D-myo-inositol (1,4,5,6)-Tetrakisphosphate Biosynthesis",0.48,1.34,3.68%
+"D-myo-inositol (3,4,5,6)-tetrakisphosphate Biosynthesis",0.48,1.34,3.68%
+Kinetochore Metaphase Signaling Pathway,0.48,- -,3.85%
+NoRC negatively regulates rRNA expression,0.48,2,3.85%
+Epigenetic regulation of gene expression by MLL3 and MLL4 complexes,0.48,1.34,3.76%
+IL-27 Signaling Pathway,0.48,0.45,3.76%
+Interleukin-2 family signaling,0.48,- -,4.26%
+Methionine Degradation I (to Homocysteine),0.48,- -,5.26%
+RHO GTPases Activate ROCKs,0.48,- -,5.26%
+Regulation of TP53 Activity through Methylation,0.48,- -,5.26%
+Angiopoietin Signaling,0.49,- -,3.90%
+Post-translational protein phosphorylation,0.5,2,3.74%
+Apelin Liver Signaling Pathway,0.5,- -,5%
+Receptor-type tyrosine-protein phosphatases,0.5,- -,5%
+DNA Damage/Telomere Stress Induced Senescence,0.5,- -,3.85%
+Neurotrophin/TRK Signaling,0.5,- -,3.85%
+Role of WNT/GSK-3β Signaling in the Pathogenesis of Influenza,0.5,- -,3.85%
+Antimicrobial peptides,0.5,- -,4.08%
+Ferroptosis Signaling Pathway,0.51,1,3.65%
+Fcgamma receptor (FCGR) dependent phagocytosis,0.52,2.45,3.57%
+Branched-chain amino acid catabolism,0.52,- -,4.76%
+RHO GTPases activate PAKs,0.52,- -,4.76%
+Complement cascade,0.52,2.24,3.60%
+RAC Signaling,0.52,2,3.60%
+G alpha (12/13) signalling events,0.52,- -,3.75%
+Role of BRCA1 in DNA Damage Response,0.52,- -,3.75%
+MITF-M-dependent gene expression,0.52,1,3.64%
+Cell Cycle: G2/M DNA Damage Checkpoint Regulation,0.53,- -,3.92%
+Role of JAK family kinases in IL-6-type Cytokine Signaling,0.53,- -,3.70%
+Signaling by NTRK1 (TRKA),0.53,- -,3.70%
+Ephrin A Signaling,0.53,-0.45,3.55%
+Cellular hexose transport,0.54,- -,4.55%
+Chaperone Mediated Autophagy,0.54,- -,4.55%
+Cysteine Biosynthesis III (mammalia),0.54,- -,4.55%
+Fatty Acid α-oxidation,0.54,- -,4.55%
+Formation of paraxial mesoderm,0.54,- -,4.55%
+Pyrimidine Deoxyribonucleotides De Novo Biosynthesis I,0.54,- -,4.55%
+TCA Cycle II (Eukaryotic),0.54,- -,4.55%
+3-phosphoinositide Degradation,0.54,1.34,3.48%
+"PD-1, PD-L1 cancer immunotherapy pathway",0.55,-1,3.54%
+Signaling by NOTCH4,0.55,2.24,3.50%
+Signaling by the B Cell Receptor (BCR),0.55,2.45,3.45%
+Role of MAPK Signaling in Promoting the Pathogenesis of Influenza,0.55,2,3.51%
+Azathioprine ADME,0.55,- -,4.35%
+Differential Regulation of Cytokine Production in Intestinal Epithelial Cells by IL-17A and IL-17F,0.55,- -,4.35%
+Histamine Degradation,0.55,- -,4.35%
+NFE2L2 regulating anti-oxidant/detoxification enzymes,0.55,- -,4.35%
+Nephrin family interactions,0.55,- -,4.35%
+RAF-independent MAPK1/3 activation,0.55,- -,4.35%
+PI Metabolism,0.55,- -,3.57%
+Role of MAPK Signaling in the Pathogenesis of Influenza,0.55,- -,3.57%
+"Transport of bile salts and organic acids, metal ions and amine compounds",0.55,- -,3.57%
+Hedgehog 'off' state,0.56,1,3.48%
+Sleep NREM Signaling Pathway,0.56,0,3.48%
+Amino acids regulate mTORC1,0.57,- -,3.64%
+Intrinsic Pathway for Apoptosis,0.57,- -,3.64%
+Role of Cytokines in Mediating Communication between Immune Cells,0.57,- -,3.64%
+Interleukin-6 family signaling,0.57,- -,4.17%
+Other interleukin signaling,0.57,- -,4.17%
+Putrescine Degradation III,0.57,- -,4.17%
+RAS processing,0.57,- -,4.17%
+BAG2 Signaling Pathway,0.57,- -,3.49%
+Glucose metabolism,0.57,- -,3.49%
+CD27 Signaling in Lymphocytes,0.58,- -,3.57%
+CNTF Signaling,0.58,- -,3.57%
+CSDE1 Signaling Pathway,0.58,- -,3.57%
+Growth hormone receptor signaling,0.58,- -,4%
+"Incretin synthesis, secretion, and inactivation",0.58,- -,4%
+Signaling by NTRK2 (TRKB),0.58,- -,4%
+Folate Signaling Pathway,0.59,- -,3.51%
+Role of IL-17A in Arthritis,0.6,- -,3.45%
+Cardiomyocyte Differentiation via BMP Receptors,0.6,- -,3.85%
+Fertilization,0.6,- -,3.85%
+Glycogen metabolism,0.6,- -,3.85%
+IL-17A Signaling in Gastric Cells,0.6,- -,3.85%
+Interleukin-20 family signaling,0.6,- -,3.85%
+Metabolism of porphyrins,0.6,- -,3.85%
+Miscellaneous transport and binding events,0.6,- -,3.85%
+Signaling by Erythropoietin,0.6,- -,3.85%
+WNT ligand biogenesis and trafficking,0.6,- -,3.85%
+Pregnenolone Biosynthesis,0.62,- -,3.57%
+Energy dependent regulation of mTOR by LKB1-AMPK,0.64,- -,3.45%
+Histidine Degradation VI,0.64,- -,3.45%
+Interconversion of nucleotide di- and triphosphates,0.64,- -,3.45%
+Response of EIF2AK1 (HRI) to heme deficiency,0.64,- -,3.45%
+Role of p14/p19ARF in Tumor Suppression,0.64,- -,3.45%
+TNFs bind their physiological receptors,0.64,- -,3.45%
+Activation of kainate receptors upon glutamate binding,1,- -,3.33%
+"FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes",1,- -,3.33%
+Signaling by NTRK3 (TRKC),1,- -,3.33%
+Signaling by BMP,1,- -,3.23%
+RHO GTPases activate IQGAPs,1,- -,3.13%
+RIPK1-mediated regulated necrosis,1,- -,3.13%
+Surfactant metabolism,1,- -,3.13%
+Airway Inflammation in Asthma,1,- -,3.03%
+Toll Like Receptor 3 (TLR3) Cascade,1,- -,3.03%
+Ubiquinol-10 Biosynthesis (Eukaryotic),1,- -,3.03%
+Coagulation System,1,- -,2.86%
+IL-9 Signaling,1,- -,2.86%
+Late endosomal microautophagy,1,- -,2.86%
+Nuclear RNA decay,1,- -,2.86%
+Superpathway of Methionine Degradation,1,- -,2.86%
+Cytoprotection by HMOX1,1,- -,3.33%
+GADD45 Signaling,1,- -,3.33%
+Iron uptake and transport,1,- -,3.33%
+PCP (Planar Cell Polarity) Pathway,1,- -,3.33%
+Visual phototransduction,1,- -,3.33%
+Striated Muscle Contraction,1,- -,2.78%
+Transcriptional regulation by the AP-2 (TFAP2) family of transcription factors,1,- -,2.78%
+Transcriptional regulation of granulopoiesis,1,- -,3.41%
+MSP-RON Signaling Pathway,1,- -,3.23%
+Triacylglycerol Degradation,1,- -,3.23%
+Nucleotide Excision Repair Pathway,1,- -,2.70%
+DNA methylation,1,- -,3.17%
+Primary Immunodeficiency Signaling,1,- -,3.17%
+Regulation of mRNA stability by proteins that bind AU-rich elements,1,- -,3.33%
+Antioxidant Action of Vitamin C,1,- -,3.42%
+Fanconi Anemia Pathway,1,- -,2.63%
+MIF-mediated Glucocorticoid Regulation,1,- -,2.63%
+MyD88-independent TLR4 cascade,1,- -,2.63%
+Resolution of Abasic Sites (AP sites),1,- -,2.63%
+TWEAK Signaling,1,- -,2.63%
+tRNA Charging,1,- -,2.63%
+Mitochondrial biogenesis,1,- -,3.13%
+Ceramide Signaling,1,- -,3.30%
+PAK Signaling,1,- -,3.39%
+Oxidative Ethanol Degradation III,1,- -,3.08%
+RAB geranylgeranylation,1,- -,3.08%
+Role of JAK2 in Hormone-like Cytokine Signaling,1,- -,3.08%
+Bladder Cancer Signaling,1,- -,3.36%
+Regulation of lipid metabolism by PPARalpha,1,0,3.36%
+Degradation of beta-catenin by the destruction complex,1,- -,3.26%
+Role of Hypercytokinemia/hyperchemokinemia in the Pathogenesis of Influenza,1,- -,3.26%
+Formation of Fibrin Clot (Clotting Cascade),1,- -,2.56%
+Noradrenaline and Adrenaline Degradation,1,- -,2.56%
+MSP-RON Signaling in Macrophages Pathway,1,- -,3.33%
+WNT/Ca2+ Signaling Pathway,1,- -,3.03%
+Post-translational modification: synthesis of GPI-anchored proteins,1,- -,3.23%
+Class C/3 (Metabotropic glutamate/pheromone receptors),1,- -,2.50%
+Dopamine Degradation,1,- -,2.50%
+Mitophagy,1,- -,2.50%
+Cell Cycle Control of Chromosomal Replication,1,- -,2.99%
+Role of PI3K/AKT Signaling in the Pathogenesis of Influenza,1,- -,2.99%
+Granulocyte Adhesion and Diapedesis,1,- -,3.41%
+Agrin Interactions at Neuromuscular Junction,1,- -,2.94%
+PTEN Regulation,1,-0.45,3.31%
+Cell Cycle: G1/S Checkpoint Regulation,1,- -,2.90%
+Mitotic Roles of Polo-Like Kinase,1,- -,2.90%
+Role of JAK1 and JAK3 in γc Cytokine Signaling,1,- -,2.90%
+TNFR2 non-canonical NF-kB pathway,1,- -,2.90%
+Activation of gene expression by SREBF (SREBP),1,- -,2.38%
+April Mediated Signaling,1,- -,2.38%
+Formation of WDR5-containing histone-modifying complexes,1,- -,2.38%
+MyD88:MAL(TIRAP) cascade initiated on plasma membrane,1,- -,2.38%
+Replacement of protamines by nucleosomes in the male pronucleus,1,- -,2.38%
+Oxidative Stress Induced Senescence,1,1,3.20%
+Fc epsilon receptor (FCERI) signaling,1,2.65,3.33%
+Crosstalk between Dendritic Cells and Natural Killer Cells,1,- -,3.06%
+B Cell Activating Factor Signaling,1,- -,2.33%
+Oncostatin M Signaling,1,- -,2.33%
+Smooth Muscle Contraction,1,- -,2.33%
+"Transport of vitamins, nucleosides, and related molecules",1,- -,2.33%
+IL-10 Signaling,1,1.34,3.23%
+TCR signaling,1,2,3.15%
+Remodeling of Epithelial Adherens Junctions,1,- -,2.82%
+Protein folding,1,- -,3.03%
+NRF2-mediated Oxidative Stress Response,1,2,3.33%
+ATM Signaling,1,- -,3%
+Neuroinflammation Signaling Pathway,1,2.12,3.34%
+Stress Granule Signaling Pathway,1,0.33,3.31%
+S Phase,1,- -,2.97%
+Sumoylation Pathway,1,- -,2.97%
+COPII-mediated vesicle transport,1,- -,2.74%
+Bile acid and bile salt metabolism,1,- -,2.22%
+Carboxyterminal post-translational modifications of tubulin,1,- -,2.22%
+Asparagine N-linked glycosylation,1,2,3.08%
+mRNA 3 Prime End Processing Signaling Pathway,1,- -,2.94%
+Macrophage Classical Activation Signaling Pathway,1,2.24,3.19%
+ERCC6 (CSB) and EHMT2 (G9a) positively regulate rRNA expression,1,- -,2.70%
+ISG15 antiviral mechanism,1,- -,2.70%
+M-decay: degradation of maternal mRNAs by maternally stored factors,1,- -,2.17%
+MIF Regulation of Innate Immunity,1,- -,2.17%
+Role of IL-17F in Allergic Inflammatory Airway Diseases,1,- -,2.17%
+Neuroprotective Role of THOP1 in Alzheimer's Disease,1,- -,3.03%
+trans-Golgi Network Vesicle Budding,1,- -,2.67%
+Role of RIG1-like Receptors in Antiviral Innate Immunity,1,- -,2.13%
+Acute Phase Response Signaling,1,1.34,3.14%
+Complex IV assembly,1,- -,2.08%
+DNA Damage Bypass,1,- -,2.08%
+Inositol phosphate metabolism,1,- -,2.08%
+Antiproliferative Role of Somatostatin Receptor 2,1,- -,2.60%
+Apoptosis Signaling,1,- -,2.83%
+Hypoxia Signaling in the Cardiovascular System,1,- -,2.56%
+Meiotic synapsis,1,- -,2.56%
+SUMOylation of DNA damage response and repair proteins,1,- -,2.56%
+Pyruvate metabolism,1,- -,2.04%
+Retinoate Biosynthesis I,1,- -,2.04%
+IL-33 Signaling Pathway,1,1.34,3.08%
+PPAR Signaling,1,- -,2.78%
+Xenobiotic Metabolism AHR Signaling Pathway,1,- -,2.78%
+Role of MAPK Signaling in Inhibiting the Pathogenesis of Influenza,1,- -,2.53%
+Adipogenesis pathway,1,0,2.90%
+MYC Mediated Apoptosis Signaling,1,- -,2%
+Signaling by NOTCH3,1,- -,2%
+Gene Silencing by RNA,1,2,2.88%
+Assembly of RNA Polymerase II Complex,1,- -,1.96%
+Gap junction trafficking and regulation,1,- -,1.96%
+NR1H2 and NR1H3-mediated signaling,1,- -,1.96%
+Transcriptional activity of SMAD2/SMAD3:SMAD4 heterotrimer,1,- -,1.96%
+RHO GTPases Activate Formins,1,2,2.86%
+EIF2 Signaling,1,2.65,3.13%
+RNA Polymerase I Transcription,1,- -,2.70%
+Senescence-Associated Secretory Phenotype (SASP),1,- -,2.70%
+Th2 Pathway,1,- -,2.84%
+Ribotoxic Stress Signaling Pathway,1,- -,1.89%
+Sheddase Signaling Pathway,1,1.63,2.94%
+SIRT1 negatively regulates rRNA expression,1,- -,2.38%
+Retinol Biosynthesis,1,- -,1.85%
+Nicotine Degradation II,1,- -,2.35%
+Th1 and Th2 Activation Pathway,1,- -,2.84%
+C-type lectin receptors (CLRs),1,2,2.74%
+Signaling by PTK6,1,- -,1.82%
+Mitotic G2-G2/M phases,1,1.63,2.90%
+FAT10 Signaling Pathway,1,- -,1.79%
+Somitogenesis,1,- -,1.79%
+ABC-family proteins mediated transport,1,- -,2.54%
+ABRA Signaling Pathway,1,- -,2.27%
+Binding and Uptake of Ligands by Scavenger Receptors,1,- -,2.52%
+HSP90 chaperone cycle for steroid hormone receptors in the presence of ligand,1,- -,1.75%
+B-WICH complex positively regulates rRNA expression,1,- -,2.25%
+Phase II - Conjugation of compounds,1,- -,1.80%
+RAB GEFs exchange GTP for GDP on RABs,1,- -,2.22%
+Protein Ubiquitination Pathway,1,2.65,2.89%
+E3 ubiquitin ligases ubiquitinate target proteins,1,- -,1.67%
+Telomere Maintenance,1,- -,2.42%
+MAPK6/MAPK4 signaling,1,- -,2.15%
+NIK-->noncanonical NF-kB signaling,1,- -,1.64%
+Retinoic acid Mediated Apoptosis Signaling,1,- -,1.64%
+Triacylglycerol Biosynthesis,1,- -,1.64%
+FAK Signaling,1,5.05,3.19%
+Degradation of CRY and PER proteins,1,- -,1.61%
+Immunogenic Cell Death Signaling Pathway,1,- -,2.11%
+Thyroid Hormone Metabolism II (via Conjugation and/or Degradation),1,- -,1.59%
+Serotonin Degradation,1,- -,2.08%
+Glycerophospholipid biosynthesis,1,- -,2.33%
+Peroxisomal protein import,1,- -,1.56%
+Macrophage Alternative Activation Signaling Pathway,1,0.45,2.59%
+LXR/RXR Activation,1,- -,2.31%
+Inhibition of ARE-Mediated mRNA Degradation Pathway,1,0,2.47%
+Necroptosis Signaling Pathway,1,1,2.47%
+Mitochondrial protein import,1,- -,1.54%
+Hedgehog ligand biogenesis,1,- -,1.52%
+Induction of Apoptosis by HIV1,1,- -,1.52%
+Mitotic G1 phase and G1/S transition,1,- -,2.26%
+Neutrophil degranulation,1,2.67,2.93%
+Cellular response to heat stress,1,- -,1.98%
+Vitamin K Signaling Pathway,1,- -,1.47%
+Macroautophagy,1,- -,1.45%
+Stearate Biosynthesis I (Animals),1,- -,1.43%
+TP53 Regulates Transcription of DNA Repair Genes,1,- -,1.43%
+Nucleosome assembly,1,- -,1.41%
+Regulation of RUNX2 expression and activity,1,- -,1.37%
+SUMOylation of chromatin organization proteins,1,- -,1.37%
+DNA Replication Pre-Initiation,1,- -,2.11%
+Nicotine Degradation III,1,- -,1.35%
+Toll-like Receptor Signaling,1,- -,1.30%
+Keratinization,1,2.24,2.31%
+DDX58/IFIH1-mediated induction of interferon-alpha/beta,1,- -,1.23%
+Transcriptional regulation of white adipocyte differentiation,1,- -,1.19%
+Melatonin Degradation I,1,- -,1.18%
+Synthesis of DNA,1,- -,1.63%
+p38 MAPK Signaling,1,- -,1.61%
+LPS/IL-1 Mediated Inhibition of RXR Function,1,- -,2.35%
+Respiratory electron transport,1,- -,1.12%
+MHC class II antigen presentation,1,- -,1.56%
+"NER (Nucleotide Excision Repair, Enhanced Pathway)",1,- -,1.10%
+Regulation of mitotic cell cycle,1,- -,1.10%
+Superpathway of Melatonin Degradation,1,- -,1.10%
+Coronavirus Pathogenesis Pathway,1,0,2.11%
+Mitotic Metaphase and Anaphase,1,2.24,2.11%
+PKR-mediated signaling,1,- -,1.09%
+GAIT Translation Signaling Pathway,1,-1,2.20%
+EPH-Ephrin signaling,1,- -,1.08%
+Death Receptor Signaling,1,- -,1.03%
+Neddylation,1,0.45,2.02%
+Interferon gamma signaling,1,- -,1.02%
+Mitochondrial protein degradation,1,- -,1.02%
+Regulation of endogenous retroelements,1,- -,1.42%
+Signaling by ROBO receptors,1,1.63,2.07%
+Oxidative Phosphorylation,1,- -,0.96%
+CCR5 Signaling in Macrophages,1,- -,2.39%
+Selenoamino acid metabolism,1,- -,1.59%
+Nucleotide Excision Repair,1,- -,0.92%
+Mitochondrial translation,1,- -,0.91%
+Class I MHC mediated antigen processing and presentation,1,1.41,2.09%
+Eukaryotic Translation Elongation,1,- -,1.21%
+Eukaryotic Translation Termination,1,- -,1.21%
+Exosome Signaling Pathway,1,- -,1.46%
+Nonsense-Mediated Decay (NMD),1,- -,0.75%
+Response of EIF2AK4 (GCN2) to amino acid deficiency,1,- -,0.75%
+PKCθ Signaling in T Lymphocytes,1,2.24,2.14%
+Glucocorticoid Receptor Signaling,1,- -,2.17%
+SRP-dependent cotranslational protein targeting to membrane,1,- -,1.08%
+Generic Transcription Pathway,1,-0.71,1.86%
+Coronavirus Replication Pathway,1,- -,1.04%
+RNA Polymerase II Transcription,1,- -,0.67%
+Eukaryotic Translation Initiation,1,- -,0.99%
+Chaperone Mediated Autophagy Signaling Pathway,1,-0.28,2.04%
+Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell,1,3.32,1.81%
+NF-κB Signaling,1,3.16,1.75%
+FcγRIIB Signaling in B Lymphocytes,1,- -,1.69%
+IL-4 Signaling,1,3,1.74%
+TEC Kinase Signaling,1,2.65,1.73%
+p70S6K Signaling,1,1.67,1.72%
+Processing of Capped Intron-Containing Pre-mRNA,1,- -,1.03%
+Calcium-induced T Lymphocyte Apoptosis,1,2.65,1.50%
+ICOS-ICOSL Signaling in T Helper Cells,1,2.45,1.56%
+B Cell Receptor Signaling,1,2.53,1.72%
+Major pathway of rRNA processing in the nucleolus and cytosol,1,- -,0.78%
+Systemic Lupus Erythematosus in T Cell Signaling Pathway,1,3.32,1.71%
+Systemic Lupus Erythematosus in B Cell Signaling Pathway,1,3.05,1.79%
+G Protein Signaling Mediated by Tubby,1,1.34,1.28%
+Dendritic Cell Maturation,1,2.83,1.48%
+Sirtuin Signaling Pathway,1,- -,0.68%
+Ribosomal Quality Control Signaling Pathway,1,- -,0.65%
+PI3K Signaling in B Lymphocytes,1,2.65,1.35%
+Exocyst Signaling Pathway,1,0.38,1.26%
+T Cell Exhaustion Signaling Pathway,1,-0.38,1.23%
+CD28 Signaling in T Helper Cells,1,2.45,1.15%
+SAPK/JNK Signaling,1,2.24,0.99%
+Th17 Activation Pathway,1,2,0.81%
+CTLA4 Signaling in Cytotoxic T Lymphocytes,1,-0.82,0.98%
+TRIM21 Intracellular Antibody Signaling Pathway,1,-0.45,0.88%
+NUR77 Signaling in T Lymphocytes,1,2,0.77%
+T Cell Receptor Signaling,1,2.45,0.96%
+Lipid Antigen Presentation by CD1,1,- -,0.48%
+T Helper Cell Differentiation,1,- -,0.63%
+Phospholipase C Signaling,1,2.31,1.51%
+Graft-versus-Host Disease Signaling,1,- -,0.44%
+Autoimmune Thyroid Disease Signaling,1,- -,0.43%
+IL-15 Signaling,1,- -,0.57%
+Regulation of IL-2 Expression in Activated and Anergic T Lymphocytes,1,- -,0.43%
+B Cell Development,1,- -,0.41%
+Hematopoiesis from Pluripotent Stem Cells,1,- -,0.22%
+NFKBIE Signaling Pathway,1,- -,0.22%
+CDC42 Signaling,1,- -,0.52%
+OX40 Signaling Pathway,1,- -,0.21%
+Role of NFAT in Regulation of the Immune Response,1,2.33,1.05%
+Allograft Rejection Signaling,1,- -,0.20%
+Type I Diabetes Mellitus Signaling,1,- -,0.19%
+ID3 Signaling Pathway,1,1.89,0.72%
+Altered T Cell and B Cell Signaling in Rheumatoid Arthritis,1,- -,0.42%
+SLAMF Signaling Pathway,1,2,0.41%
+Systemic Lupus Erythematosus Signaling,1,- -,0.47%
+Communication between Innate and Adaptive Immune Cells,1,- -,0.21%
