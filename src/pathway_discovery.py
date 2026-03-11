@@ -154,22 +154,26 @@ def setup_logging(level: int = logging.INFO) -> None:
 # GATING sources contain curated disease–gene associations.  A pathway must
 # have ≥1 significant overlap with a gating set to pass Step 1.
 BC_GATING_SOURCES: dict[str, list[str] | None] = {
-    "DisGeNET": ["breast", "mammary"],
-    "GWAS_Catalog_2023": ["breast", "mammary"],
-    "Jensen_DISEASES": ["breast"],
-    "OMIM_Expanded": ["breast"],
+    "DisGeNET": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
+    "GWAS_Catalog_2023": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
+    "Jensen_DISEASES": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
+    "OMIM_Expanded": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
 }
 
 # ANNOTATION sources provide additional biological context but do NOT
 # determine whether a pathway passes or fails the filter.
 BC_ANNOTATION_SOURCES: dict[str, list[str] | None] = {
-    "MCF7_Perturbations_from_GEO_up": None,
-    "MCF7_Perturbations_from_GEO_down": None,
-    "MSigDB_Oncogenic_Signatures": None,
+    "MCF7_Perturbations_from_GEO_up": [
+        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
+    ],
+    "MCF7_Perturbations_from_GEO_down": [
+        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
+    ],
+    "MSigDB_Oncogenic_Signatures": [
+        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
+    ],
     "MSigDB_Hallmark_2020": [
-        "estrogen", "epithelial mesenchymal", "apoptosis", "angiogenesis",
-        "p53", "pi3k", "mtor", "kras", "notch", "wnt", "tgf",
-        "inflammatory",
+        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
     ],
 }
 
