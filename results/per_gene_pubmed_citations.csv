@@ -1,0 +1,1339 @@
+Pathway,Gene,General_BC_Citations,Epigenetic_BC_Citations
+Breast Cancer Regulation by Stathmin1,AKT1,726,15
+Breast Cancer Regulation by Stathmin1,AKT2,170,3
+Breast Cancer Regulation by Stathmin1,AKT3,109,4
+Breast Cancer Regulation by Stathmin1,APC,704,117
+Breast Cancer Regulation by Stathmin1,APC2,8,1
+Breast Cancer Regulation by Stathmin1,ARAF,18,2
+Breast Cancer Regulation by Stathmin1,AXIN1,19,1
+Breast Cancer Regulation by Stathmin1,AXIN2,72,3
+Breast Cancer Regulation by Stathmin1,BAK1,36,3
+Breast Cancer Regulation by Stathmin1,BAX,3091,38
+Breast Cancer Regulation by Stathmin1,BRAF,344,14
+Breast Cancer Regulation by Stathmin1,BRCA1,10930,580
+Breast Cancer Regulation by Stathmin1,BRCA2,6384,164
+Breast Cancer Regulation by Stathmin1,CCND1,663,30
+Breast Cancer Regulation by Stathmin1,CDK4,3345,56
+Breast Cancer Regulation by Stathmin1,CDK6,453,16
+Breast Cancer Regulation by Stathmin1,CDKN1A,187,14
+Breast Cancer Regulation by Stathmin1,CSNK1A1,3,0
+Breast Cancer Regulation by Stathmin1,CSNK1A1L,0,0
+Breast Cancer Regulation by Stathmin1,CTNNB1,127,12
+Breast Cancer Regulation by Stathmin1,DDB2,24,0
+Breast Cancer Regulation by Stathmin1,DLL1,24,0
+Breast Cancer Regulation by Stathmin1,DLL3,11,0
+Breast Cancer Regulation by Stathmin1,DLL4,49,1
+Breast Cancer Regulation by Stathmin1,DVL1,19,1
+Breast Cancer Regulation by Stathmin1,DVL2,18,0
+Breast Cancer Regulation by Stathmin1,DVL3,10,1
+Breast Cancer Regulation by Stathmin1,E2F1,396,31
+Breast Cancer Regulation by Stathmin1,E2F2,49,4
+Breast Cancer Regulation by Stathmin1,E2F3,59,3
+Breast Cancer Regulation by Stathmin1,EGF,2088,27
+Breast Cancer Regulation by Stathmin1,EGFR,5491,105
+Breast Cancer Regulation by Stathmin1,ERBB2,3945,91
+Breast Cancer Regulation by Stathmin1,ESR1,1796,152
+Breast Cancer Regulation by Stathmin1,ESR2,126,10
+Breast Cancer Regulation by Stathmin1,FGF1,72,2
+Breast Cancer Regulation by Stathmin1,FGF10,24,0
+Breast Cancer Regulation by Stathmin1,FGF16,2,0
+Breast Cancer Regulation by Stathmin1,FGF17,4,0
+Breast Cancer Regulation by Stathmin1,FGF18,8,1
+Breast Cancer Regulation by Stathmin1,FGF19,33,1
+Breast Cancer Regulation by Stathmin1,FGF2,217,8
+Breast Cancer Regulation by Stathmin1,FGF20,6,1
+Breast Cancer Regulation by Stathmin1,FGF21,7,0
+Breast Cancer Regulation by Stathmin1,FGF22,2,0
+Breast Cancer Regulation by Stathmin1,FGF23,21,0
+Breast Cancer Regulation by Stathmin1,FGF3,55,0
+Breast Cancer Regulation by Stathmin1,FGF4,47,2
+Breast Cancer Regulation by Stathmin1,FGF5,11,1
+Breast Cancer Regulation by Stathmin1,FGF6,4,0
+Breast Cancer Regulation by Stathmin1,FGF7,29,2
+Breast Cancer Regulation by Stathmin1,FGF8,20,1
+Breast Cancer Regulation by Stathmin1,FGF9,11,0
+Breast Cancer Regulation by Stathmin1,FGFR1,387,7
+Breast Cancer Regulation by Stathmin1,FLT4,28,1
+Breast Cancer Regulation by Stathmin1,FOS,544,14
+Breast Cancer Regulation by Stathmin1,FRAT1,3,0
+Breast Cancer Regulation by Stathmin1,FRAT2,3,0
+Breast Cancer Regulation by Stathmin1,FZD1,12,1
+Breast Cancer Regulation by Stathmin1,FZD10,10,2
+Breast Cancer Regulation by Stathmin1,FZD2,7,0
+Breast Cancer Regulation by Stathmin1,FZD3,9,0
+Breast Cancer Regulation by Stathmin1,FZD4,10,1
+Breast Cancer Regulation by Stathmin1,FZD5,6,0
+Breast Cancer Regulation by Stathmin1,FZD6,11,0
+Breast Cancer Regulation by Stathmin1,FZD7,48,1
+Breast Cancer Regulation by Stathmin1,FZD8,9,1
+Breast Cancer Regulation by Stathmin1,FZD9,6,4
+Breast Cancer Regulation by Stathmin1,GADD45A,53,5
+Breast Cancer Regulation by Stathmin1,GADD45B,13,1
+Breast Cancer Regulation by Stathmin1,GADD45G,8,1
+Breast Cancer Regulation by Stathmin1,GRB2,165,4
+Breast Cancer Regulation by Stathmin1,GSK3B,32,3
+Breast Cancer Regulation by Stathmin1,HES1,101,1
+Breast Cancer Regulation by Stathmin1,HES5,13,1
+Breast Cancer Regulation by Stathmin1,HEY1,41,1
+Breast Cancer Regulation by Stathmin1,HEY2,13,0
+Breast Cancer Regulation by Stathmin1,HEYL,7,0
+Breast Cancer Regulation by Stathmin1,HRAS,246,6
+Breast Cancer Regulation by Stathmin1,IGF1,872,14
+Breast Cancer Regulation by Stathmin1,IGF1R,642,15
+Breast Cancer Regulation by Stathmin1,JAG1,73,6
+Breast Cancer Regulation by Stathmin1,JAG2,11,1
+Breast Cancer Regulation by Stathmin1,JUN,1053,28
+Breast Cancer Regulation by Stathmin1,KIT,2052,37
+Breast Cancer Regulation by Stathmin1,KRAS,615,25
+Breast Cancer Regulation by Stathmin1,LEF1,83,2
+Breast Cancer Regulation by Stathmin1,LRP5,29,0
+Breast Cancer Regulation by Stathmin1,LRP6,77,1
+Breast Cancer Regulation by Stathmin1,MAP2K1,19,0
+Breast Cancer Regulation by Stathmin1,MAP2K2,3,0
+Breast Cancer Regulation by Stathmin1,MAPK1,99,3
+Breast Cancer Regulation by Stathmin1,MAPK3,39,2
+Breast Cancer Regulation by Stathmin1,MTOR,3549,103
+Breast Cancer Regulation by Stathmin1,MYC,2902,168
+Breast Cancer Regulation by Stathmin1,NCOA1,30,2
+Breast Cancer Regulation by Stathmin1,NCOA3,48,2
+Breast Cancer Regulation by Stathmin1,NFKB2,22,0
+Breast Cancer Regulation by Stathmin1,NOTCH1,489,21
+Breast Cancer Regulation by Stathmin1,NOTCH2,80,4
+Breast Cancer Regulation by Stathmin1,NOTCH3,105,4
+Breast Cancer Regulation by Stathmin1,NOTCH4,82,3
+Breast Cancer Regulation by Stathmin1,NRAS,116,3
+Breast Cancer Regulation by Stathmin1,PGR,2168,48
+Breast Cancer Regulation by Stathmin1,PIK3CA,2034,67
+Breast Cancer Regulation by Stathmin1,PIK3CB,21,1
+Breast Cancer Regulation by Stathmin1,PIK3CD,11,0
+Breast Cancer Regulation by Stathmin1,PIK3R1,88,3
+Breast Cancer Regulation by Stathmin1,PIK3R2,13,0
+Breast Cancer Regulation by Stathmin1,PIK3R3,6,0
+Breast Cancer Regulation by Stathmin1,POLK,5,0
+Breast Cancer Regulation by Stathmin1,PTEN,2158,104
+Breast Cancer Regulation by Stathmin1,RAF1,170,7
+Breast Cancer Regulation by Stathmin1,RB1,382,25
+Breast Cancer Regulation by Stathmin1,RPS6KB1,29,1
+Breast Cancer Regulation by Stathmin1,RPS6KB2,12,1
+Breast Cancer Regulation by Stathmin1,SHC1,19,0
+Breast Cancer Regulation by Stathmin1,SHC2,1,0
+Breast Cancer Regulation by Stathmin1,SHC3,2,0
+Breast Cancer Regulation by Stathmin1,SHC4,4,0
+Breast Cancer Regulation by Stathmin1,SOS1,23,1
+Breast Cancer Regulation by Stathmin1,SOS2,1,0
+Breast Cancer Regulation by Stathmin1,SP1,560,46
+Breast Cancer Regulation by Stathmin1,TCF7,23,3
+Breast Cancer Regulation by Stathmin1,TCF7L1,5,1
+Breast Cancer Regulation by Stathmin1,TCF7L2,45,3
+Breast Cancer Regulation by Stathmin1,TNFSF11,23,0
+Breast Cancer Regulation by Stathmin1,TP53,2820,111
+Breast Cancer Regulation by Stathmin1,WNT1,212,8
+Breast Cancer Regulation by Stathmin1,WNT10A,16,4
+Breast Cancer Regulation by Stathmin1,WNT10B,32,0
+Breast Cancer Regulation by Stathmin1,WNT11,25,1
+Breast Cancer Regulation by Stathmin1,WNT16,5,0
+Breast Cancer Regulation by Stathmin1,WNT2,29,2
+Breast Cancer Regulation by Stathmin1,WNT2B,16,1
+Breast Cancer Regulation by Stathmin1,WNT3,34,2
+Breast Cancer Regulation by Stathmin1,WNT3A,101,3
+Breast Cancer Regulation by Stathmin1,WNT4,45,5
+Breast Cancer Regulation by Stathmin1,WNT5A,134,8
+Breast Cancer Regulation by Stathmin1,WNT5B,19,0
+Breast Cancer Regulation by Stathmin1,WNT6,13,0
+Breast Cancer Regulation by Stathmin1,WNT7A,18,2
+Breast Cancer Regulation by Stathmin1,WNT7B,27,3
+Breast Cancer Regulation by Stathmin1,WNT8A,5,0
+Breast Cancer Regulation by Stathmin1,WNT8B,6,0
+Breast Cancer Regulation by Stathmin1,WNT9A,6,0
+Breast Cancer Regulation by Stathmin1,WNT9B,6,0
+CXCR4 Signaling,ADRBK1,1,0
+CXCR4 Signaling,AKT1,726,15
+CXCR4 Signaling,ARR3,0,0
+CXCR4 Signaling,ARRB2,1,0
+CXCR4 Signaling,BAD,814,22
+CXCR4 Signaling,BCAR1,62,2
+CXCR4 Signaling,BLK,7,0
+CXCR4 Signaling,CD247,8,0
+CXCR4 Signaling,CD3D,11,1
+CXCR4 Signaling,CD3E,12,0
+CXCR4 Signaling,CD3G,5,0
+CXCR4 Signaling,CD4,2098,53
+CXCR4 Signaling,CDC42,289,10
+CXCR4 Signaling,CFL1,19,0
+CXCR4 Signaling,CRK,48,0
+CXCR4 Signaling,CSK,40,2
+CXCR4 Signaling,CXCL12,477,19
+CXCR4 Signaling,CXCR4,874,22
+CXCR4 Signaling,DNM1,2,0
+CXCR4 Signaling,ENV,110,4
+CXCR4 Signaling,FGR,10,1
+CXCR4 Signaling,FOXO1,177,12
+CXCR4 Signaling,FYN,73,4
+CXCR4 Signaling,GNA13,9,0
+CXCR4 Signaling,GNAI1,4,0
+CXCR4 Signaling,GNAI2,4,0
+CXCR4 Signaling,GNAI3,0,0
+CXCR4 Signaling,GNAO1,3,0
+CXCR4 Signaling,GNAQ,9,1
+CXCR4 Signaling,GNAZ,1,0
+CXCR4 Signaling,GNB1,3,0
+CXCR4 Signaling,GNB2L1,1,0
+CXCR4 Signaling,GNG2,3,0
+CXCR4 Signaling,GRK6,2,0
+CXCR4 Signaling,HCK,16,1
+CXCR4 Signaling,HGS,39,0
+CXCR4 Signaling,HLA-DRA,12,1
+CXCR4 Signaling,HLA-DRB1,29,0
+CXCR4 Signaling,HRAS,246,6
+CXCR4 Signaling,ITCH,45,0
+CXCR4 Signaling,ITGA1,4,1
+CXCR4 Signaling,ITGA10,2,0
+CXCR4 Signaling,ITGA11,5,1
+CXCR4 Signaling,ITGA2,19,5
+CXCR4 Signaling,ITGA3,17,2
+CXCR4 Signaling,ITGA4,9,2
+CXCR4 Signaling,ITGA5,40,1
+CXCR4 Signaling,ITGA6,35,2
+CXCR4 Signaling,ITGA7,14,2
+CXCR4 Signaling,ITGA8,3,1
+CXCR4 Signaling,ITGA9,7,2
+CXCR4 Signaling,ITGAV,21,1
+CXCR4 Signaling,ITGB1,86,3
+CXCR4 Signaling,JAK2,441,7
+CXCR4 Signaling,LCK,49,1
+CXCR4 Signaling,LIMK1,38,1
+CXCR4 Signaling,LYN,57,1
+CXCR4 Signaling,MAP2K1,19,0
+CXCR4 Signaling,MAPK1,99,3
+CXCR4 Signaling,MAPK3,39,2
+CXCR4 Signaling,MAPKAP1,10,1
+CXCR4 Signaling,MLST8,4,0
+CXCR4 Signaling,MMP9,2023,25
+CXCR4 Signaling,MTOR,3549,103
+CXCR4 Signaling,NFKB1,58,2
+CXCR4 Signaling,PAG1,3,0
+CXCR4 Signaling,PAK1,176,4
+CXCR4 Signaling,PDPK1,12,0
+CXCR4 Signaling,PIK3C2G,4,0
+CXCR4 Signaling,PIK3CA,2034,67
+CXCR4 Signaling,PIK3CB,21,1
+CXCR4 Signaling,PIK3CD,11,0
+CXCR4 Signaling,PIK3CG,10,0
+CXCR4 Signaling,PIK3R1,88,3
+CXCR4 Signaling,PIK3R2,13,0
+CXCR4 Signaling,PIK3R3,6,0
+CXCR4 Signaling,PIK3R5,2,0
+CXCR4 Signaling,PIK3R6,0,0
+CXCR4 Signaling,PLCB1,6,0
+CXCR4 Signaling,PLCB2,1,0
+CXCR4 Signaling,PLCB3,0,0
+CXCR4 Signaling,PLCG1,9,0
+CXCR4 Signaling,PRKCA,25,1
+CXCR4 Signaling,PRKCB,12,4
+CXCR4 Signaling,PRKCZ,7,1
+CXCR4 Signaling,PTEN,2158,104
+CXCR4 Signaling,PTK2,38,1
+CXCR4 Signaling,PTK2B,5,0
+CXCR4 Signaling,PTPN11,34,1
+CXCR4 Signaling,PTPN6,6,1
+CXCR4 Signaling,PTPRC,17,1
+CXCR4 Signaling,PXN,18,0
+CXCR4 Signaling,RAC1,431,11
+CXCR4 Signaling,RAF1,170,7
+CXCR4 Signaling,RALB,8,0
+CXCR4 Signaling,RAP1B,7,0
+CXCR4 Signaling,RELA,147,11
+CXCR4 Signaling,RGS1,8,0
+CXCR4 Signaling,RHOA,437,15
+CXCR4 Signaling,RHOB,47,0
+CXCR4 Signaling,RHOC,102,1
+CXCR4 Signaling,RICTOR,54,1
+CXCR4 Signaling,SRC,1863,38
+CXCR4 Signaling,SSH1,3,1
+CXCR4 Signaling,STAT1,372,20
+CXCR4 Signaling,STAT2,39,1
+CXCR4 Signaling,STAT3,2238,74
+CXCR4 Signaling,STAT5A,105,2
+CXCR4 Signaling,STAT5B,64,0
+CXCR4 Signaling,TRA,103,0
+CXCR4 Signaling,TRB,11,0
+CXCR4 Signaling,UBQLN1,6,0
+CXCR4 Signaling,VAV1,19,0
+CXCR4 Signaling,VPS4A,3,0
+CXCR4 Signaling,VPS4B,5,0
+CXCR4 Signaling,YES1,16,0
+Calcium Signaling,ADCY1,1,0
+Calcium Signaling,ADCY2,2,0
+Calcium Signaling,ADCY3,5,1
+Calcium Signaling,ADCY4,3,3
+Calcium Signaling,ADCY7,1,0
+Calcium Signaling,ADCY8,2,1
+Calcium Signaling,ADCY9,3,0
+Calcium Signaling,ADORA2A,7,1
+Calcium Signaling,ADORA2B,7,0
+Calcium Signaling,ADRA1A,2,0
+Calcium Signaling,ADRA1B,2,0
+Calcium Signaling,ADRA1D,0,0
+Calcium Signaling,ADRB1,10,0
+Calcium Signaling,ADRB2,26,0
+Calcium Signaling,ADRB3,6,0
+Calcium Signaling,AGTR1,29,0
+Calcium Signaling,ASPH,12,1
+Calcium Signaling,ATP2A1,3,0
+Calcium Signaling,ATP2A2,7,1
+Calcium Signaling,ATP2A3,8,2
+Calcium Signaling,ATP2B1,2,1
+Calcium Signaling,ATP2B2,1,1
+Calcium Signaling,ATP2B3,0,0
+Calcium Signaling,ATP2B4,3,1
+Calcium Signaling,AVPR1A,1,0
+Calcium Signaling,AVPR1B,0,0
+Calcium Signaling,BDKRB1,1,0
+Calcium Signaling,BDKRB2,1,0
+Calcium Signaling,CACNA1A,3,1
+Calcium Signaling,CACNA1B,5,0
+Calcium Signaling,CACNA1C,6,1
+Calcium Signaling,CACNA1D,5,0
+Calcium Signaling,CACNA1E,6,1
+Calcium Signaling,CACNA1F,1,0
+Calcium Signaling,CACNA1G,4,1
+Calcium Signaling,CACNA1H,15,1
+Calcium Signaling,CACNA1I,5,0
+Calcium Signaling,CACNA1S,3,0
+Calcium Signaling,CALM1,4,1
+Calcium Signaling,CALM2,7,0
+Calcium Signaling,CALM3,1,0
+Calcium Signaling,CALML3,1,0
+Calcium Signaling,CALML4,0,0
+Calcium Signaling,CALML5,7,0
+Calcium Signaling,CALML6,0,0
+Calcium Signaling,CAMK1,0,0
+Calcium Signaling,CAMK1D,5,0
+Calcium Signaling,CAMK1G,0,0
+Calcium Signaling,CAMK2A,2,0
+Calcium Signaling,CAMK2B,3,1
+Calcium Signaling,CAMK2D,4,1
+Calcium Signaling,CAMK2G,2,0
+Calcium Signaling,CAMK4,2,0
+Calcium Signaling,CASQ1,0,0
+Calcium Signaling,CASQ2,1,0
+Calcium Signaling,CCKAR,0,0
+Calcium Signaling,CCKBR,1,0
+Calcium Signaling,CD38,77,1
+Calcium Signaling,CHRM1,0,0
+Calcium Signaling,CHRM2,1,0
+Calcium Signaling,CHRM3,4,1
+Calcium Signaling,CHRM5,0,0
+Calcium Signaling,CHRNA7,1,0
+Calcium Signaling,CXCR4,874,22
+Calcium Signaling,CYSLTR1,3,0
+Calcium Signaling,CYSLTR2,0,0
+Calcium Signaling,DRD1,7,1
+Calcium Signaling,DRD5,5,0
+Calcium Signaling,EDNRA,8,0
+Calcium Signaling,EDNRB,8,1
+Calcium Signaling,EGF,2088,27
+Calcium Signaling,EGFR,5491,105
+Calcium Signaling,ERBB2,3945,91
+Calcium Signaling,ERBB3,454,2
+Calcium Signaling,ERBB4,267,2
+Calcium Signaling,F2R,8,0
+Calcium Signaling,FGF1,72,2
+Calcium Signaling,FGF10,24,0
+Calcium Signaling,FGF16,2,0
+Calcium Signaling,FGF17,4,0
+Calcium Signaling,FGF18,8,1
+Calcium Signaling,FGF19,33,1
+Calcium Signaling,FGF2,217,8
+Calcium Signaling,FGF20,6,1
+Calcium Signaling,FGF21,7,0
+Calcium Signaling,FGF22,2,0
+Calcium Signaling,FGF23,21,0
+Calcium Signaling,FGF3,55,0
+Calcium Signaling,FGF4,47,2
+Calcium Signaling,FGF5,11,1
+Calcium Signaling,FGF6,4,0
+Calcium Signaling,FGF7,29,2
+Calcium Signaling,FGF8,20,1
+Calcium Signaling,FGF9,11,0
+Calcium Signaling,FGFR1,387,7
+Calcium Signaling,FGFR2,377,10
+Calcium Signaling,FGFR3,91,4
+Calcium Signaling,FGFR4,121,3
+Calcium Signaling,FLT1,86,4
+Calcium Signaling,FLT4,28,1
+Calcium Signaling,GDNF,29,2
+Calcium Signaling,GNA11,7,4
+Calcium Signaling,GNA14,0,0
+Calcium Signaling,GNA15,1,0
+Calcium Signaling,GNAL,2,0
+Calcium Signaling,GNAQ,9,1
+Calcium Signaling,GNAS,30,1
+Calcium Signaling,GRIN1,4,0
+Calcium Signaling,GRIN2A,1,0
+Calcium Signaling,GRIN2C,1,0
+Calcium Signaling,GRIN2D,3,0
+Calcium Signaling,GRM1,9,1
+Calcium Signaling,GRM5,1,0
+Calcium Signaling,GRPR,84,1
+Calcium Signaling,HGF,348,5
+Calcium Signaling,HRC,18,0
+Calcium Signaling,HRH1,11,0
+Calcium Signaling,HRH2,4,0
+Calcium Signaling,HTR2A,10,0
+Calcium Signaling,HTR2B,6,0
+Calcium Signaling,HTR2C,2,0
+Calcium Signaling,HTR4,5,1
+Calcium Signaling,HTR5A,1,0
+Calcium Signaling,HTR6,3,0
+Calcium Signaling,HTR7,4,0
+Calcium Signaling,IGH,11,0
+Calcium Signaling,ITPKA,4,2
+Calcium Signaling,ITPKB,1,0
+Calcium Signaling,ITPKC,1,0
+Calcium Signaling,ITPR1,8,0
+Calcium Signaling,ITPR2,2,0
+Calcium Signaling,ITPR3,1,0
+Calcium Signaling,KDR,120,2
+Calcium Signaling,LHCGR,4,0
+Calcium Signaling,LTB4R2,1,1
+Calcium Signaling,MCOLN1,3,0
+Calcium Signaling,MCOLN2,1,0
+Calcium Signaling,MCOLN3,0,0
+Calcium Signaling,MCU,23,1
+Calcium Signaling,MET,5437,72
+Calcium Signaling,MST1,55,1
+Calcium Signaling,MST1R,17,1
+Calcium Signaling,MYLK,12,1
+Calcium Signaling,MYLK2,3,0
+Calcium Signaling,MYLK3,1,0
+Calcium Signaling,MYLK4,2,0
+Calcium Signaling,NGF,100,1
+Calcium Signaling,NOS1,20,0
+Calcium Signaling,NOS2,76,2
+Calcium Signaling,NOS3,36,0
+Calcium Signaling,NTRK1,32,1
+Calcium Signaling,NTRK2,23,1
+Calcium Signaling,NTRK3,56,0
+Calcium Signaling,NTSR1,11,0
+Calcium Signaling,ORAI1,81,0
+Calcium Signaling,ORAI2,6,0
+Calcium Signaling,ORAI3,23,0
+Calcium Signaling,OXTR,11,1
+Calcium Signaling,P2RX1,3,1
+Calcium Signaling,P2RX2,1,0
+Calcium Signaling,P2RX3,1,1
+Calcium Signaling,P2RX4,4,0
+Calcium Signaling,P2RX5,0,0
+Calcium Signaling,P2RX6,0,0
+Calcium Signaling,P2RX7,8,1
+Calcium Signaling,PDE1A,1,0
+Calcium Signaling,PDE1B,2,0
+Calcium Signaling,PDE1C,2,0
+Calcium Signaling,PDGFA,34,2
+Calcium Signaling,PDGFB,46,0
+Calcium Signaling,PDGFC,21,1
+Calcium Signaling,PDGFD,13,0
+Calcium Signaling,PDGFRA,52,3
+Calcium Signaling,PDGFRB,33,3
+Calcium Signaling,PHKA1,1,0
+Calcium Signaling,PHKA2,0,0
+Calcium Signaling,PHKB,0,0
+Calcium Signaling,PHKG1,1,0
+Calcium Signaling,PHKG2,3,0
+Calcium Signaling,PLCB1,6,0
+Calcium Signaling,PLCB2,1,0
+Calcium Signaling,PLCB3,0,0
+Calcium Signaling,PLCB4,1,0
+Calcium Signaling,PLCD1,4,3
+Calcium Signaling,PLCD3,0,0
+Calcium Signaling,PLCD4,0,0
+Calcium Signaling,PLCE1,2,0
+Calcium Signaling,PLCG1,9,0
+Calcium Signaling,PLCG2,5,0
+Calcium Signaling,PLCZ1,0,0
+Calcium Signaling,PLN,35,0
+Calcium Signaling,PPIF,3,1
+Calcium Signaling,PPP3CA,4,0
+Calcium Signaling,PPP3CB,1,0
+Calcium Signaling,PPP3CC,1,0
+Calcium Signaling,PPP3R1,0,0
+Calcium Signaling,PPP3R2,0,0
+Calcium Signaling,PRKACA,9,1
+Calcium Signaling,PRKACB,5,0
+Calcium Signaling,PRKACG,2,0
+Calcium Signaling,PRKCA,25,1
+Calcium Signaling,PRKCB,12,4
+Calcium Signaling,PRKCG,3,0
+Calcium Signaling,PTAFR,2,0
+Calcium Signaling,PTGER1,0,0
+Calcium Signaling,PTGER3,4,0
+Calcium Signaling,PTGFR,3,0
+Calcium Signaling,PTK2B,5,0
+Calcium Signaling,RET,210,8
+Calcium Signaling,RYR1,12,0
+Calcium Signaling,RYR2,12,1
+Calcium Signaling,RYR3,4,0
+Calcium Signaling,SLC25A31,0,0
+Calcium Signaling,SLC25A4,0,0
+Calcium Signaling,SLC25A5,3,0
+Calcium Signaling,SLC25A6,0,0
+Calcium Signaling,SLC8A1,1,0
+Calcium Signaling,SLC8A2,3,1
+Calcium Signaling,SLC8A3,1,0
+Calcium Signaling,SPHK1,86,0
+Calcium Signaling,SPHK2,22,2
+Calcium Signaling,STIM1,62,0
+Calcium Signaling,STIM2,15,0
+Calcium Signaling,TACR1,10,0
+Calcium Signaling,TACR2,2,0
+Calcium Signaling,TACR3,1,0
+Calcium Signaling,TBXA2R,3,0
+Calcium Signaling,TNNC1,0,0
+Calcium Signaling,TNNC2,0,0
+Calcium Signaling,TPCN1,0,0
+Calcium Signaling,TPCN2,1,0
+Calcium Signaling,TRDN,0,0
+Calcium Signaling,TRHR,0,0
+Calcium Signaling,VDAC1,50,2
+Calcium Signaling,VDAC2,7,0
+Calcium Signaling,VDAC3,7,0
+Calcium Signaling,VEGFA,628,18
+Calcium Signaling,VEGFB,31,0
+Calcium Signaling,VEGFC,254,2
+Calcium Signaling,VEGFD,78,0
+GNRH Signaling,ADCY1,1,0
+GNRH Signaling,ADCY2,2,0
+GNRH Signaling,ADCY3,5,1
+GNRH Signaling,ADCY4,3,3
+GNRH Signaling,ADCY5,4,0
+GNRH Signaling,ADCY6,5,2
+GNRH Signaling,ADCY7,1,0
+GNRH Signaling,ADCY8,2,1
+GNRH Signaling,ADCY9,3,0
+GNRH Signaling,ATF4,147,5
+GNRH Signaling,CACNA1C,6,1
+GNRH Signaling,CACNA1D,5,0
+GNRH Signaling,CACNA1F,1,0
+GNRH Signaling,CACNA1S,3,0
+GNRH Signaling,CALM1,4,1
+GNRH Signaling,CALM2,7,0
+GNRH Signaling,CALM3,1,0
+GNRH Signaling,CALML3,1,0
+GNRH Signaling,CALML4,0,0
+GNRH Signaling,CALML5,7,0
+GNRH Signaling,CALML6,0,0
+GNRH Signaling,CAMK2A,2,0
+GNRH Signaling,CAMK2B,3,1
+GNRH Signaling,CAMK2D,4,1
+GNRH Signaling,CAMK2G,2,0
+GNRH Signaling,CDC42,289,10
+GNRH Signaling,CGA,87,1
+GNRH Signaling,EGFR,5491,105
+GNRH Signaling,EGR1,162,14
+GNRH Signaling,ELK1,66,2
+GNRH Signaling,FSHB,1,0
+GNRH Signaling,GNA11,7,4
+GNRH Signaling,GNAQ,9,1
+GNRH Signaling,GNAS,30,1
+GNRH Signaling,GNRH1,4,0
+GNRH Signaling,GNRH2,1,0
+GNRH Signaling,GNRHR,25,0
+GNRH Signaling,GRB2,165,4
+GNRH Signaling,HBEGF,70,1
+GNRH Signaling,HRAS,246,6
+GNRH Signaling,ITPR1,8,0
+GNRH Signaling,ITPR2,2,0
+GNRH Signaling,ITPR3,1,0
+GNRH Signaling,JMJD7-PLA2G4B,0,0
+GNRH Signaling,JUN,1053,28
+GNRH Signaling,KRAS,615,25
+GNRH Signaling,LHB,3,0
+GNRH Signaling,MAP2K1,19,0
+GNRH Signaling,MAP2K2,3,0
+GNRH Signaling,MAP2K3,4,0
+GNRH Signaling,MAP2K4,48,3
+GNRH Signaling,MAP2K6,16,1
+GNRH Signaling,MAP2K7,8,0
+GNRH Signaling,MAP3K1,165,6
+GNRH Signaling,MAP3K2,10,1
+GNRH Signaling,MAP3K3,6,0
+GNRH Signaling,MAP3K4,12,3
+GNRH Signaling,MAPK1,99,3
+GNRH Signaling,MAPK10,10,1
+GNRH Signaling,MAPK11,12,1
+GNRH Signaling,MAPK12,15,1
+GNRH Signaling,MAPK13,19,1
+GNRH Signaling,MAPK14,43,1
+GNRH Signaling,MAPK3,39,2
+GNRH Signaling,MAPK7,7,0
+GNRH Signaling,MAPK8,31,0
+GNRH Signaling,MAPK9,10,0
+GNRH Signaling,MMP14,110,3
+GNRH Signaling,MMP2,1415,28
+GNRH Signaling,NRAS,116,3
+GNRH Signaling,PLA2G4A,7,0
+GNRH Signaling,PLA2G4B,1,0
+GNRH Signaling,PLA2G4C,1,0
+GNRH Signaling,PLA2G4D,1,0
+GNRH Signaling,PLA2G4E,0,0
+GNRH Signaling,PLA2G4F,1,0
+GNRH Signaling,PLCB1,6,0
+GNRH Signaling,PLCB2,1,0
+GNRH Signaling,PLCB3,0,0
+GNRH Signaling,PLCB4,1,0
+GNRH Signaling,PLD1,25,0
+GNRH Signaling,PLD2,33,0
+GNRH Signaling,PRKACA,9,1
+GNRH Signaling,PRKACB,5,0
+GNRH Signaling,PRKACG,2,0
+GNRH Signaling,PRKCA,25,1
+GNRH Signaling,PRKCB,12,4
+GNRH Signaling,PRKCD,12,0
+GNRH Signaling,PTK2B,5,0
+GNRH Signaling,RAF1,170,7
+GNRH Signaling,SOS1,23,1
+GNRH Signaling,SOS2,1,0
+GNRH Signaling,SRC,1863,38
+Glioma Signaling,AKT1,726,15
+Glioma Signaling,AKT2,170,3
+Glioma Signaling,AKT3,109,4
+Glioma Signaling,ARAF,18,2
+Glioma Signaling,BAK1,36,3
+Glioma Signaling,BAX,3091,38
+Glioma Signaling,BRAF,344,14
+Glioma Signaling,CALM1,4,1
+Glioma Signaling,CALM2,7,0
+Glioma Signaling,CALM3,1,0
+Glioma Signaling,CALML3,1,0
+Glioma Signaling,CALML4,0,0
+Glioma Signaling,CALML5,7,0
+Glioma Signaling,CALML6,0,0
+Glioma Signaling,CAMK1,0,0
+Glioma Signaling,CAMK1D,5,0
+Glioma Signaling,CAMK1G,0,0
+Glioma Signaling,CAMK2A,2,0
+Glioma Signaling,CAMK2B,3,1
+Glioma Signaling,CAMK2D,4,1
+Glioma Signaling,CAMK2G,2,0
+Glioma Signaling,CAMK4,2,0
+Glioma Signaling,CCND1,663,30
+Glioma Signaling,CDK4,3345,56
+Glioma Signaling,CDK6,453,16
+Glioma Signaling,CDKN1A,187,14
+Glioma Signaling,CDKN2A,277,47
+Glioma Signaling,DDB2,24,0
+Glioma Signaling,E2F1,396,31
+Glioma Signaling,E2F2,49,4
+Glioma Signaling,E2F3,59,3
+Glioma Signaling,EGF,2088,27
+Glioma Signaling,EGFR,5491,105
+Glioma Signaling,GADD45A,53,5
+Glioma Signaling,GADD45B,13,1
+Glioma Signaling,GADD45G,8,1
+Glioma Signaling,GRB2,165,4
+Glioma Signaling,HRAS,246,6
+Glioma Signaling,IGF1,872,14
+Glioma Signaling,IGF1R,642,15
+Glioma Signaling,KRAS,615,25
+Glioma Signaling,MAP2K1,19,0
+Glioma Signaling,MAP2K2,3,0
+Glioma Signaling,MAPK1,99,3
+Glioma Signaling,MAPK3,39,2
+Glioma Signaling,MDM2,627,24
+Glioma Signaling,MTOR,3549,103
+Glioma Signaling,NRAS,116,3
+Glioma Signaling,PDGFA,34,2
+Glioma Signaling,PDGFB,46,0
+Glioma Signaling,PDGFRA,52,3
+Glioma Signaling,PDGFRB,33,3
+Glioma Signaling,PIK3CA,2034,67
+Glioma Signaling,PIK3CB,21,1
+Glioma Signaling,PIK3CD,11,0
+Glioma Signaling,PIK3R1,88,3
+Glioma Signaling,PIK3R2,13,0
+Glioma Signaling,PIK3R3,6,0
+Glioma Signaling,PLCG1,9,0
+Glioma Signaling,PLCG2,5,0
+Glioma Signaling,POLK,5,0
+Glioma Signaling,PRKCA,25,1
+Glioma Signaling,PRKCB,12,4
+Glioma Signaling,PRKCG,3,0
+Glioma Signaling,PTEN,2158,104
+Glioma Signaling,RAF1,170,7
+Glioma Signaling,RB1,382,25
+Glioma Signaling,SHC1,19,0
+Glioma Signaling,SHC2,1,0
+Glioma Signaling,SHC3,2,0
+Glioma Signaling,SHC4,4,0
+Glioma Signaling,SOS1,23,1
+Glioma Signaling,SOS2,1,0
+Glioma Signaling,TGFA,19,2
+Glioma Signaling,TP53,2820,111
+NF1 RAS Signaling Pathway,ABL1,36,0
+NF1 RAS Signaling Pathway,ABL2,6,0
+NF1 RAS Signaling Pathway,AFDN,2,0
+NF1 RAS Signaling Pathway,AKT1,726,15
+NF1 RAS Signaling Pathway,AKT2,170,3
+NF1 RAS Signaling Pathway,AKT3,109,4
+NF1 RAS Signaling Pathway,ANGPT1,15,3
+NF1 RAS Signaling Pathway,ANGPT2,21,1
+NF1 RAS Signaling Pathway,ANGPT4,3,1
+NF1 RAS Signaling Pathway,ARF6,48,2
+NF1 RAS Signaling Pathway,BAD,814,22
+NF1 RAS Signaling Pathway,BCL2L1,50,2
+NF1 RAS Signaling Pathway,BDNF,117,6
+NF1 RAS Signaling Pathway,BRAP,6,0
+NF1 RAS Signaling Pathway,BUB1B-PAK6,0,0
+NF1 RAS Signaling Pathway,CALM1,4,1
+NF1 RAS Signaling Pathway,CALM2,7,0
+NF1 RAS Signaling Pathway,CALM3,1,0
+NF1 RAS Signaling Pathway,CALML3,1,0
+NF1 RAS Signaling Pathway,CALML4,0,0
+NF1 RAS Signaling Pathway,CALML5,7,0
+NF1 RAS Signaling Pathway,CALML6,0,0
+NF1 RAS Signaling Pathway,CDC42,289,10
+NF1 RAS Signaling Pathway,CHUK,7,0
+NF1 RAS Signaling Pathway,CSF1,139,7
+NF1 RAS Signaling Pathway,CSF1R,96,2
+NF1 RAS Signaling Pathway,EFNA1,7,0
+NF1 RAS Signaling Pathway,EFNA2,0,0
+NF1 RAS Signaling Pathway,EFNA3,7,1
+NF1 RAS Signaling Pathway,EFNA4,5,0
+NF1 RAS Signaling Pathway,EFNA5,2,0
+NF1 RAS Signaling Pathway,EGF,2088,27
+NF1 RAS Signaling Pathway,EGFR,5491,105
+NF1 RAS Signaling Pathway,ELK1,66,2
+NF1 RAS Signaling Pathway,EPHA2,138,4
+NF1 RAS Signaling Pathway,ETS1,130,11
+NF1 RAS Signaling Pathway,ETS2,47,3
+NF1 RAS Signaling Pathway,EXOC2,0,0
+NF1 RAS Signaling Pathway,FASLG,18,0
+NF1 RAS Signaling Pathway,FGF1,72,2
+NF1 RAS Signaling Pathway,FGF10,24,0
+NF1 RAS Signaling Pathway,FGF16,2,0
+NF1 RAS Signaling Pathway,FGF17,4,0
+NF1 RAS Signaling Pathway,FGF18,8,1
+NF1 RAS Signaling Pathway,FGF19,33,1
+NF1 RAS Signaling Pathway,FGF2,217,8
+NF1 RAS Signaling Pathway,FGF20,6,1
+NF1 RAS Signaling Pathway,FGF21,7,0
+NF1 RAS Signaling Pathway,FGF22,2,0
+NF1 RAS Signaling Pathway,FGF23,21,0
+NF1 RAS Signaling Pathway,FGF3,55,0
+NF1 RAS Signaling Pathway,FGF4,47,2
+NF1 RAS Signaling Pathway,FGF5,11,1
+NF1 RAS Signaling Pathway,FGF6,4,0
+NF1 RAS Signaling Pathway,FGF7,29,2
+NF1 RAS Signaling Pathway,FGF8,20,1
+NF1 RAS Signaling Pathway,FGF9,11,0
+NF1 RAS Signaling Pathway,FGFR1,387,7
+NF1 RAS Signaling Pathway,FGFR2,377,10
+NF1 RAS Signaling Pathway,FGFR3,91,4
+NF1 RAS Signaling Pathway,FGFR4,121,3
+NF1 RAS Signaling Pathway,FLT1,86,4
+NF1 RAS Signaling Pathway,FLT3,78,3
+NF1 RAS Signaling Pathway,FLT3LG,3,0
+NF1 RAS Signaling Pathway,FLT4,28,1
+NF1 RAS Signaling Pathway,FOXO4,10,1
+NF1 RAS Signaling Pathway,GAB1,28,0
+NF1 RAS Signaling Pathway,GAB2,30,1
+NF1 RAS Signaling Pathway,GNB1,3,0
+NF1 RAS Signaling Pathway,GNB2,4,0
+NF1 RAS Signaling Pathway,GNB3,5,0
+NF1 RAS Signaling Pathway,GNB4,3,1
+NF1 RAS Signaling Pathway,GNB5,1,0
+NF1 RAS Signaling Pathway,GNG10,0,0
+NF1 RAS Signaling Pathway,GNG11,5,1
+NF1 RAS Signaling Pathway,GNG12,4,1
+NF1 RAS Signaling Pathway,GNG13,2,0
+NF1 RAS Signaling Pathway,GNG2,3,0
+NF1 RAS Signaling Pathway,GNG3,1,1
+NF1 RAS Signaling Pathway,GNG4,4,2
+NF1 RAS Signaling Pathway,GNG5,2,0
+NF1 RAS Signaling Pathway,GNG7,1,0
+NF1 RAS Signaling Pathway,GNG8,2,0
+NF1 RAS Signaling Pathway,GNGT1,2,0
+NF1 RAS Signaling Pathway,GNGT2,0,0
+NF1 RAS Signaling Pathway,GRB2,165,4
+NF1 RAS Signaling Pathway,GRIN1,4,0
+NF1 RAS Signaling Pathway,GRIN2A,1,0
+NF1 RAS Signaling Pathway,GRIN2B,6,3
+NF1 RAS Signaling Pathway,HGF,348,5
+NF1 RAS Signaling Pathway,HRAS,246,6
+NF1 RAS Signaling Pathway,HTR7,4,0
+NF1 RAS Signaling Pathway,IGF1,872,14
+NF1 RAS Signaling Pathway,IGF1R,642,15
+NF1 RAS Signaling Pathway,IGF2,146,18
+NF1 RAS Signaling Pathway,IKBKB,21,0
+NF1 RAS Signaling Pathway,IKBKG,3,1
+NF1 RAS Signaling Pathway,INS,621,9
+NF1 RAS Signaling Pathway,INSR,53,1
+NF1 RAS Signaling Pathway,JMJD7-PLA2G4B,0,0
+NF1 RAS Signaling Pathway,KDR,120,2
+NF1 RAS Signaling Pathway,KIT,2052,37
+NF1 RAS Signaling Pathway,KITLG,11,1
+NF1 RAS Signaling Pathway,KRAS,615,25
+NF1 RAS Signaling Pathway,KSR1,12,0
+NF1 RAS Signaling Pathway,KSR2,2,0
+NF1 RAS Signaling Pathway,LAT,45,0
+NF1 RAS Signaling Pathway,MAP2K1,19,0
+NF1 RAS Signaling Pathway,MAP2K2,3,0
+NF1 RAS Signaling Pathway,MAPK1,99,3
+NF1 RAS Signaling Pathway,MAPK10,10,1
+NF1 RAS Signaling Pathway,MAPK3,39,2
+NF1 RAS Signaling Pathway,MAPK8,31,0
+NF1 RAS Signaling Pathway,MAPK9,10,0
+NF1 RAS Signaling Pathway,MET,5437,72
+NF1 RAS Signaling Pathway,MRAS,6,1
+NF1 RAS Signaling Pathway,NF1,259,6
+NF1 RAS Signaling Pathway,NFKB1,58,2
+NF1 RAS Signaling Pathway,NGF,100,1
+NF1 RAS Signaling Pathway,NGFR,24,3
+NF1 RAS Signaling Pathway,NRAS,116,3
+NF1 RAS Signaling Pathway,NTF3,4,0
+NF1 RAS Signaling Pathway,NTF4,2,0
+NF1 RAS Signaling Pathway,NTRK1,32,1
+NF1 RAS Signaling Pathway,NTRK2,23,1
+NF1 RAS Signaling Pathway,PAK1,176,4
+NF1 RAS Signaling Pathway,PAK2,24,1
+NF1 RAS Signaling Pathway,PAK3,6,2
+NF1 RAS Signaling Pathway,PAK4,38,0
+NF1 RAS Signaling Pathway,PAK5,11,0
+NF1 RAS Signaling Pathway,PAK6,8,1
+NF1 RAS Signaling Pathway,PDGFA,34,2
+NF1 RAS Signaling Pathway,PDGFB,46,0
+NF1 RAS Signaling Pathway,PDGFC,21,1
+NF1 RAS Signaling Pathway,PDGFD,13,0
+NF1 RAS Signaling Pathway,PDGFRA,52,3
+NF1 RAS Signaling Pathway,PDGFRB,33,3
+NF1 RAS Signaling Pathway,PGF,36,1
+NF1 RAS Signaling Pathway,PIK3CA,2034,67
+NF1 RAS Signaling Pathway,PIK3CB,21,1
+NF1 RAS Signaling Pathway,PIK3CD,11,0
+NF1 RAS Signaling Pathway,PIK3R1,88,3
+NF1 RAS Signaling Pathway,PIK3R2,13,0
+NF1 RAS Signaling Pathway,PIK3R3,6,0
+NF1 RAS Signaling Pathway,PLA1A,0,0
+NF1 RAS Signaling Pathway,PLA2G10,2,0
+NF1 RAS Signaling Pathway,PLA2G12A,1,0
+NF1 RAS Signaling Pathway,PLA2G12B,0,0
+NF1 RAS Signaling Pathway,PLA2G1B,1,0
+NF1 RAS Signaling Pathway,PLA2G2A,4,0
+NF1 RAS Signaling Pathway,PLA2G2C,0,0
+NF1 RAS Signaling Pathway,PLA2G2D,3,0
+NF1 RAS Signaling Pathway,PLA2G2E,0,0
+NF1 RAS Signaling Pathway,PLA2G2F,0,0
+NF1 RAS Signaling Pathway,PLA2G3,0,0
+NF1 RAS Signaling Pathway,PLA2G4A,7,0
+NF1 RAS Signaling Pathway,PLA2G4B,1,0
+NF1 RAS Signaling Pathway,PLA2G4C,1,0
+NF1 RAS Signaling Pathway,PLA2G4D,1,0
+NF1 RAS Signaling Pathway,PLA2G4E,0,0
+NF1 RAS Signaling Pathway,PLA2G4F,1,0
+NF1 RAS Signaling Pathway,PLA2G5,3,0
+NF1 RAS Signaling Pathway,PLA2G6,0,0
+NF1 RAS Signaling Pathway,PLAAT3,0,0
+NF1 RAS Signaling Pathway,PLCE1,2,0
+NF1 RAS Signaling Pathway,PLCG1,9,0
+NF1 RAS Signaling Pathway,PLCG2,5,0
+NF1 RAS Signaling Pathway,PLD1,25,0
+NF1 RAS Signaling Pathway,PLD2,33,0
+NF1 RAS Signaling Pathway,PRKACA,9,1
+NF1 RAS Signaling Pathway,PRKACB,5,0
+NF1 RAS Signaling Pathway,PRKACG,2,0
+NF1 RAS Signaling Pathway,PRKCA,25,1
+NF1 RAS Signaling Pathway,PRKCB,12,4
+NF1 RAS Signaling Pathway,PRKCG,3,0
+NF1 RAS Signaling Pathway,PTPN11,34,1
+NF1 RAS Signaling Pathway,RAB5A,17,0
+NF1 RAS Signaling Pathway,RAB5B,3,0
+NF1 RAS Signaling Pathway,RAB5C,5,0
+NF1 RAS Signaling Pathway,RAC1,431,11
+NF1 RAS Signaling Pathway,RAC2,30,0
+NF1 RAS Signaling Pathway,RAC3,32,2
+NF1 RAS Signaling Pathway,RAF1,170,7
+NF1 RAS Signaling Pathway,RALA,20,0
+NF1 RAS Signaling Pathway,RALB,8,0
+NF1 RAS Signaling Pathway,RALBP1,7,1
+NF1 RAS Signaling Pathway,RALGDS,9,5
+NF1 RAS Signaling Pathway,RAP1A,24,0
+NF1 RAS Signaling Pathway,RAP1B,7,0
+NF1 RAS Signaling Pathway,RAPGEF5,0,0
+NF1 RAS Signaling Pathway,RASA1,11,0
+NF1 RAS Signaling Pathway,RASA2,3,1
+NF1 RAS Signaling Pathway,RASA3,4,1
+NF1 RAS Signaling Pathway,RASA4,2,0
+NF1 RAS Signaling Pathway,RASA4B,0,0
+NF1 RAS Signaling Pathway,RASAL1,3,0
+NF1 RAS Signaling Pathway,RASAL2,16,0
+NF1 RAS Signaling Pathway,RASAL3,0,0
+NF1 RAS Signaling Pathway,RASGRF1,4,1
+NF1 RAS Signaling Pathway,RASGRF2,7,2
+NF1 RAS Signaling Pathway,RASGRP1,9,1
+NF1 RAS Signaling Pathway,RASGRP2,2,0
+NF1 RAS Signaling Pathway,RASGRP3,2,0
+NF1 RAS Signaling Pathway,RASGRP4,2,0
+NF1 RAS Signaling Pathway,RASSF1,59,50
+NF1 RAS Signaling Pathway,RASSF5,3,0
+NF1 RAS Signaling Pathway,REL,73,2
+NF1 RAS Signaling Pathway,RELA,147,11
+NF1 RAS Signaling Pathway,RGL1,1,0
+NF1 RAS Signaling Pathway,RGL2,1,0
+NF1 RAS Signaling Pathway,RHOA,437,15
+NF1 RAS Signaling Pathway,RIN1,6,1
+NF1 RAS Signaling Pathway,RRAS,14,1
+NF1 RAS Signaling Pathway,RRAS2,9,0
+NF1 RAS Signaling Pathway,SHC1,19,0
+NF1 RAS Signaling Pathway,SHC2,1,0
+NF1 RAS Signaling Pathway,SHC3,2,0
+NF1 RAS Signaling Pathway,SHC4,4,0
+NF1 RAS Signaling Pathway,SHOC2,4,0
+NF1 RAS Signaling Pathway,SOS1,23,1
+NF1 RAS Signaling Pathway,SOS2,1,0
+NF1 RAS Signaling Pathway,STK4,6,1
+NF1 RAS Signaling Pathway,SYNGAP1,0,0
+NF1 RAS Signaling Pathway,TBK1,49,1
+NF1 RAS Signaling Pathway,TEK,19,1
+NF1 RAS Signaling Pathway,TGFA,19,2
+NF1 RAS Signaling Pathway,TIAM1,25,1
+NF1 RAS Signaling Pathway,VEGFA,628,18
+NF1 RAS Signaling Pathway,VEGFB,31,0
+NF1 RAS Signaling Pathway,VEGFC,254,2
+NF1 RAS Signaling Pathway,VEGFD,78,0
+NF1 RAS Signaling Pathway,ZAP70,17,0
+Oxytocin Signaling Pathway,ACTB,59,3
+Oxytocin Signaling Pathway,ACTG1,6,0
+Oxytocin Signaling Pathway,ADCY1,1,0
+Oxytocin Signaling Pathway,ADCY2,2,0
+Oxytocin Signaling Pathway,ADCY3,5,1
+Oxytocin Signaling Pathway,ADCY4,3,3
+Oxytocin Signaling Pathway,ADCY5,4,0
+Oxytocin Signaling Pathway,ADCY6,5,2
+Oxytocin Signaling Pathway,ADCY7,1,0
+Oxytocin Signaling Pathway,ADCY8,2,1
+Oxytocin Signaling Pathway,ADCY9,3,0
+Oxytocin Signaling Pathway,CACNA1C,6,1
+Oxytocin Signaling Pathway,CACNA1D,5,0
+Oxytocin Signaling Pathway,CACNA1F,1,0
+Oxytocin Signaling Pathway,CACNA1S,3,0
+Oxytocin Signaling Pathway,CACNA2D1,3,1
+Oxytocin Signaling Pathway,CACNA2D2,4,2
+Oxytocin Signaling Pathway,CACNA2D3,2,2
+Oxytocin Signaling Pathway,CACNA2D4,0,0
+Oxytocin Signaling Pathway,CACNB1,1,0
+Oxytocin Signaling Pathway,CACNB2,3,1
+Oxytocin Signaling Pathway,CACNB3,0,0
+Oxytocin Signaling Pathway,CACNB4,2,0
+Oxytocin Signaling Pathway,CACNG1,1,0
+Oxytocin Signaling Pathway,CACNG2,1,0
+Oxytocin Signaling Pathway,CACNG3,0,0
+Oxytocin Signaling Pathway,CACNG4,6,1
+Oxytocin Signaling Pathway,CACNG5,0,0
+Oxytocin Signaling Pathway,CACNG6,0,0
+Oxytocin Signaling Pathway,CACNG7,0,0
+Oxytocin Signaling Pathway,CACNG8,0,0
+Oxytocin Signaling Pathway,CALM1,4,1
+Oxytocin Signaling Pathway,CALM2,7,0
+Oxytocin Signaling Pathway,CALM3,1,0
+Oxytocin Signaling Pathway,CALML3,1,0
+Oxytocin Signaling Pathway,CALML4,0,0
+Oxytocin Signaling Pathway,CALML5,7,0
+Oxytocin Signaling Pathway,CALML6,0,0
+Oxytocin Signaling Pathway,CAMK1,0,0
+Oxytocin Signaling Pathway,CAMK1D,5,0
+Oxytocin Signaling Pathway,CAMK1G,0,0
+Oxytocin Signaling Pathway,CAMK2A,2,0
+Oxytocin Signaling Pathway,CAMK2B,3,1
+Oxytocin Signaling Pathway,CAMK2D,4,1
+Oxytocin Signaling Pathway,CAMK2G,2,0
+Oxytocin Signaling Pathway,CAMK4,2,0
+Oxytocin Signaling Pathway,CAMKK2,5,0
+Oxytocin Signaling Pathway,CCND1,663,30
+Oxytocin Signaling Pathway,CD38,77,1
+Oxytocin Signaling Pathway,CDKN1A,187,14
+Oxytocin Signaling Pathway,EEF2,32,2
+Oxytocin Signaling Pathway,EEF2K,41,1
+Oxytocin Signaling Pathway,EGFR,5491,105
+Oxytocin Signaling Pathway,ELK1,66,2
+Oxytocin Signaling Pathway,FOS,544,14
+Oxytocin Signaling Pathway,GNAI1,4,0
+Oxytocin Signaling Pathway,GNAI2,4,0
+Oxytocin Signaling Pathway,GNAI3,0,0
+Oxytocin Signaling Pathway,GNAO1,3,0
+Oxytocin Signaling Pathway,GNAQ,9,1
+Oxytocin Signaling Pathway,GNAS,30,1
+Oxytocin Signaling Pathway,GUCY1A1,0,0
+Oxytocin Signaling Pathway,GUCY1A2,0,0
+Oxytocin Signaling Pathway,GUCY1B1,0,0
+Oxytocin Signaling Pathway,HRAS,246,6
+Oxytocin Signaling Pathway,ITPR1,8,0
+Oxytocin Signaling Pathway,ITPR2,2,0
+Oxytocin Signaling Pathway,ITPR3,1,0
+Oxytocin Signaling Pathway,JMJD7-PLA2G4B,0,0
+Oxytocin Signaling Pathway,JUN,1053,28
+Oxytocin Signaling Pathway,KCNJ12,0,0
+Oxytocin Signaling Pathway,KCNJ14,0,0
+Oxytocin Signaling Pathway,KCNJ18,0,0
+Oxytocin Signaling Pathway,KCNJ2,2,0
+Oxytocin Signaling Pathway,KCNJ3,9,0
+Oxytocin Signaling Pathway,KCNJ4,0,0
+Oxytocin Signaling Pathway,KCNJ5,3,0
+Oxytocin Signaling Pathway,KCNJ6,5,0
+Oxytocin Signaling Pathway,KCNJ9,0,0
+Oxytocin Signaling Pathway,KRAS,615,25
+Oxytocin Signaling Pathway,MAP2K1,19,0
+Oxytocin Signaling Pathway,MAP2K2,3,0
+Oxytocin Signaling Pathway,MAP2K5,3,0
+Oxytocin Signaling Pathway,MAPK1,99,3
+Oxytocin Signaling Pathway,MAPK3,39,2
+Oxytocin Signaling Pathway,MAPK7,7,0
+Oxytocin Signaling Pathway,MEF2C,14,0
+Oxytocin Signaling Pathway,MYL6,4,1
+Oxytocin Signaling Pathway,MYL6B,2,0
+Oxytocin Signaling Pathway,MYL9,11,1
+Oxytocin Signaling Pathway,MYLK,12,1
+Oxytocin Signaling Pathway,MYLK2,3,0
+Oxytocin Signaling Pathway,MYLK3,1,0
+Oxytocin Signaling Pathway,MYLK4,2,0
+Oxytocin Signaling Pathway,NFATC1,49,1
+Oxytocin Signaling Pathway,NFATC2,9,0
+Oxytocin Signaling Pathway,NFATC3,11,1
+Oxytocin Signaling Pathway,NFATC4,5,0
+Oxytocin Signaling Pathway,NOS3,36,0
+Oxytocin Signaling Pathway,NPPA,2,0
+Oxytocin Signaling Pathway,NPR1,1,0
+Oxytocin Signaling Pathway,NPR2,0,0
+Oxytocin Signaling Pathway,NRAS,116,3
+Oxytocin Signaling Pathway,OXT,3,0
+Oxytocin Signaling Pathway,OXTR,11,1
+Oxytocin Signaling Pathway,PIK3CG,10,0
+Oxytocin Signaling Pathway,PIK3R5,2,0
+Oxytocin Signaling Pathway,PIK3R6,0,0
+Oxytocin Signaling Pathway,PLA2G4A,7,0
+Oxytocin Signaling Pathway,PLA2G4B,1,0
+Oxytocin Signaling Pathway,PLA2G4C,1,0
+Oxytocin Signaling Pathway,PLA2G4D,1,0
+Oxytocin Signaling Pathway,PLA2G4E,0,0
+Oxytocin Signaling Pathway,PLA2G4F,1,0
+Oxytocin Signaling Pathway,PLCB1,6,0
+Oxytocin Signaling Pathway,PLCB2,1,0
+Oxytocin Signaling Pathway,PLCB3,0,0
+Oxytocin Signaling Pathway,PLCB4,1,0
+Oxytocin Signaling Pathway,PPP1CA,5,0
+Oxytocin Signaling Pathway,PPP1CB,3,0
+Oxytocin Signaling Pathway,PPP1CC,4,0
+Oxytocin Signaling Pathway,PPP1R12A,3,0
+Oxytocin Signaling Pathway,PPP1R12B,2,0
+Oxytocin Signaling Pathway,PPP1R12C,0,0
+Oxytocin Signaling Pathway,PPP3CA,4,0
+Oxytocin Signaling Pathway,PPP3CB,1,0
+Oxytocin Signaling Pathway,PPP3CC,1,0
+Oxytocin Signaling Pathway,PPP3R1,0,0
+Oxytocin Signaling Pathway,PPP3R2,0,0
+Oxytocin Signaling Pathway,PRKAA1,9,0
+Oxytocin Signaling Pathway,PRKAA2,4,1
+Oxytocin Signaling Pathway,PRKAB1,3,0
+Oxytocin Signaling Pathway,PRKAB2,2,0
+Oxytocin Signaling Pathway,PRKACA,9,1
+Oxytocin Signaling Pathway,PRKACB,5,0
+Oxytocin Signaling Pathway,PRKACG,2,0
+Oxytocin Signaling Pathway,PRKAG1,0,0
+Oxytocin Signaling Pathway,PRKAG2,3,0
+Oxytocin Signaling Pathway,PRKAG3,2,0
+Oxytocin Signaling Pathway,PRKCA,25,1
+Oxytocin Signaling Pathway,PRKCB,12,4
+Oxytocin Signaling Pathway,PRKCG,3,0
+Oxytocin Signaling Pathway,PTGS2,137,11
+Oxytocin Signaling Pathway,RAF1,170,7
+Oxytocin Signaling Pathway,RCAN1,5,0
+Oxytocin Signaling Pathway,RGS2,13,2
+Oxytocin Signaling Pathway,RHOA,437,15
+Oxytocin Signaling Pathway,ROCK1,81,1
+Oxytocin Signaling Pathway,ROCK2,45,2
+Oxytocin Signaling Pathway,RYR1,12,0
+Oxytocin Signaling Pathway,RYR2,12,1
+Oxytocin Signaling Pathway,RYR3,4,0
+Oxytocin Signaling Pathway,SRC,1863,38
+Oxytocin Signaling Pathway,TRPM2,30,0
+Oxytocin in Brain Signaling Pathway,ACTB,59,3
+Oxytocin in Brain Signaling Pathway,ACTG1,6,0
+Oxytocin in Brain Signaling Pathway,ADCY1,1,0
+Oxytocin in Brain Signaling Pathway,ADCY2,2,0
+Oxytocin in Brain Signaling Pathway,ADCY3,5,1
+Oxytocin in Brain Signaling Pathway,ADCY4,3,3
+Oxytocin in Brain Signaling Pathway,ADCY5,4,0
+Oxytocin in Brain Signaling Pathway,ADCY6,5,2
+Oxytocin in Brain Signaling Pathway,ADCY7,1,0
+Oxytocin in Brain Signaling Pathway,ADCY8,2,1
+Oxytocin in Brain Signaling Pathway,ADCY9,3,0
+Oxytocin in Brain Signaling Pathway,CACNA1C,6,1
+Oxytocin in Brain Signaling Pathway,CACNA1D,5,0
+Oxytocin in Brain Signaling Pathway,CACNA1F,1,0
+Oxytocin in Brain Signaling Pathway,CACNA1S,3,0
+Oxytocin in Brain Signaling Pathway,CACNA2D1,3,1
+Oxytocin in Brain Signaling Pathway,CACNA2D2,4,2
+Oxytocin in Brain Signaling Pathway,CACNA2D3,2,2
+Oxytocin in Brain Signaling Pathway,CACNA2D4,0,0
+Oxytocin in Brain Signaling Pathway,CACNB1,1,0
+Oxytocin in Brain Signaling Pathway,CACNB2,3,1
+Oxytocin in Brain Signaling Pathway,CACNB3,0,0
+Oxytocin in Brain Signaling Pathway,CACNB4,2,0
+Oxytocin in Brain Signaling Pathway,CACNG1,1,0
+Oxytocin in Brain Signaling Pathway,CACNG2,1,0
+Oxytocin in Brain Signaling Pathway,CACNG3,0,0
+Oxytocin in Brain Signaling Pathway,CACNG4,6,1
+Oxytocin in Brain Signaling Pathway,CACNG5,0,0
+Oxytocin in Brain Signaling Pathway,CACNG6,0,0
+Oxytocin in Brain Signaling Pathway,CACNG7,0,0
+Oxytocin in Brain Signaling Pathway,CACNG8,0,0
+Oxytocin in Brain Signaling Pathway,CALM1,4,1
+Oxytocin in Brain Signaling Pathway,CALM2,7,0
+Oxytocin in Brain Signaling Pathway,CALM3,1,0
+Oxytocin in Brain Signaling Pathway,CALML3,1,0
+Oxytocin in Brain Signaling Pathway,CALML4,0,0
+Oxytocin in Brain Signaling Pathway,CALML5,7,0
+Oxytocin in Brain Signaling Pathway,CALML6,0,0
+Oxytocin in Brain Signaling Pathway,CAMK1,0,0
+Oxytocin in Brain Signaling Pathway,CAMK1D,5,0
+Oxytocin in Brain Signaling Pathway,CAMK1G,0,0
+Oxytocin in Brain Signaling Pathway,CAMK2A,2,0
+Oxytocin in Brain Signaling Pathway,CAMK2B,3,1
+Oxytocin in Brain Signaling Pathway,CAMK2D,4,1
+Oxytocin in Brain Signaling Pathway,CAMK2G,2,0
+Oxytocin in Brain Signaling Pathway,CAMK4,2,0
+Oxytocin in Brain Signaling Pathway,CAMKK2,5,0
+Oxytocin in Brain Signaling Pathway,CCND1,663,30
+Oxytocin in Brain Signaling Pathway,CD38,77,1
+Oxytocin in Brain Signaling Pathway,CDKN1A,187,14
+Oxytocin in Brain Signaling Pathway,EEF2,32,2
+Oxytocin in Brain Signaling Pathway,EEF2K,41,1
+Oxytocin in Brain Signaling Pathway,EGFR,5491,105
+Oxytocin in Brain Signaling Pathway,ELK1,66,2
+Oxytocin in Brain Signaling Pathway,FOS,544,14
+Oxytocin in Brain Signaling Pathway,GNAI1,4,0
+Oxytocin in Brain Signaling Pathway,GNAI2,4,0
+Oxytocin in Brain Signaling Pathway,GNAI3,0,0
+Oxytocin in Brain Signaling Pathway,GNAO1,3,0
+Oxytocin in Brain Signaling Pathway,GNAQ,9,1
+Oxytocin in Brain Signaling Pathway,GNAS,30,1
+Oxytocin in Brain Signaling Pathway,GUCY1A1,0,0
+Oxytocin in Brain Signaling Pathway,GUCY1A2,0,0
+Oxytocin in Brain Signaling Pathway,GUCY1B1,0,0
+Oxytocin in Brain Signaling Pathway,HRAS,246,6
+Oxytocin in Brain Signaling Pathway,ITPR1,8,0
+Oxytocin in Brain Signaling Pathway,ITPR2,2,0
+Oxytocin in Brain Signaling Pathway,ITPR3,1,0
+Oxytocin in Brain Signaling Pathway,JMJD7-PLA2G4B,0,0
+Oxytocin in Brain Signaling Pathway,JUN,1053,28
+Oxytocin in Brain Signaling Pathway,KCNJ12,0,0
+Oxytocin in Brain Signaling Pathway,KCNJ14,0,0
+Oxytocin in Brain Signaling Pathway,KCNJ18,0,0
+Oxytocin in Brain Signaling Pathway,KCNJ2,2,0
+Oxytocin in Brain Signaling Pathway,KCNJ3,9,0
+Oxytocin in Brain Signaling Pathway,KCNJ4,0,0
+Oxytocin in Brain Signaling Pathway,KCNJ5,3,0
+Oxytocin in Brain Signaling Pathway,KCNJ6,5,0
+Oxytocin in Brain Signaling Pathway,KCNJ9,0,0
+Oxytocin in Brain Signaling Pathway,KRAS,615,25
+Oxytocin in Brain Signaling Pathway,MAP2K1,19,0
+Oxytocin in Brain Signaling Pathway,MAP2K2,3,0
+Oxytocin in Brain Signaling Pathway,MAP2K5,3,0
+Oxytocin in Brain Signaling Pathway,MAPK1,99,3
+Oxytocin in Brain Signaling Pathway,MAPK3,39,2
+Oxytocin in Brain Signaling Pathway,MAPK7,7,0
+Oxytocin in Brain Signaling Pathway,MEF2C,14,0
+Oxytocin in Brain Signaling Pathway,MYL6,4,1
+Oxytocin in Brain Signaling Pathway,MYL6B,2,0
+Oxytocin in Brain Signaling Pathway,MYL9,11,1
+Oxytocin in Brain Signaling Pathway,MYLK,12,1
+Oxytocin in Brain Signaling Pathway,MYLK2,3,0
+Oxytocin in Brain Signaling Pathway,MYLK3,1,0
+Oxytocin in Brain Signaling Pathway,MYLK4,2,0
+Oxytocin in Brain Signaling Pathway,NFATC1,49,1
+Oxytocin in Brain Signaling Pathway,NFATC2,9,0
+Oxytocin in Brain Signaling Pathway,NFATC3,11,1
+Oxytocin in Brain Signaling Pathway,NFATC4,5,0
+Oxytocin in Brain Signaling Pathway,NOS3,36,0
+Oxytocin in Brain Signaling Pathway,NPPA,2,0
+Oxytocin in Brain Signaling Pathway,NPR1,1,0
+Oxytocin in Brain Signaling Pathway,NPR2,0,0
+Oxytocin in Brain Signaling Pathway,NRAS,116,3
+Oxytocin in Brain Signaling Pathway,OXT,3,0
+Oxytocin in Brain Signaling Pathway,OXTR,11,1
+Oxytocin in Brain Signaling Pathway,PIK3CG,10,0
+Oxytocin in Brain Signaling Pathway,PIK3R5,2,0
+Oxytocin in Brain Signaling Pathway,PIK3R6,0,0
+Oxytocin in Brain Signaling Pathway,PLA2G4A,7,0
+Oxytocin in Brain Signaling Pathway,PLA2G4B,1,0
+Oxytocin in Brain Signaling Pathway,PLA2G4C,1,0
+Oxytocin in Brain Signaling Pathway,PLA2G4D,1,0
+Oxytocin in Brain Signaling Pathway,PLA2G4E,0,0
+Oxytocin in Brain Signaling Pathway,PLA2G4F,1,0
+Oxytocin in Brain Signaling Pathway,PLCB1,6,0
+Oxytocin in Brain Signaling Pathway,PLCB2,1,0
+Oxytocin in Brain Signaling Pathway,PLCB3,0,0
+Oxytocin in Brain Signaling Pathway,PLCB4,1,0
+Oxytocin in Brain Signaling Pathway,PPP1CA,5,0
+Oxytocin in Brain Signaling Pathway,PPP1CB,3,0
+Oxytocin in Brain Signaling Pathway,PPP1CC,4,0
+Oxytocin in Brain Signaling Pathway,PPP1R12A,3,0
+Oxytocin in Brain Signaling Pathway,PPP1R12B,2,0
+Oxytocin in Brain Signaling Pathway,PPP1R12C,0,0
+Oxytocin in Brain Signaling Pathway,PPP3CA,4,0
+Oxytocin in Brain Signaling Pathway,PPP3CB,1,0
+Oxytocin in Brain Signaling Pathway,PPP3CC,1,0
+Oxytocin in Brain Signaling Pathway,PPP3R1,0,0
+Oxytocin in Brain Signaling Pathway,PPP3R2,0,0
+Oxytocin in Brain Signaling Pathway,PRKAA1,9,0
+Oxytocin in Brain Signaling Pathway,PRKAA2,4,1
+Oxytocin in Brain Signaling Pathway,PRKAB1,3,0
+Oxytocin in Brain Signaling Pathway,PRKAB2,2,0
+Oxytocin in Brain Signaling Pathway,PRKACA,9,1
+Oxytocin in Brain Signaling Pathway,PRKACB,5,0
+Oxytocin in Brain Signaling Pathway,PRKACG,2,0
+Oxytocin in Brain Signaling Pathway,PRKAG1,0,0
+Oxytocin in Brain Signaling Pathway,PRKAG2,3,0
+Oxytocin in Brain Signaling Pathway,PRKAG3,2,0
+Oxytocin in Brain Signaling Pathway,PRKCA,25,1
+Oxytocin in Brain Signaling Pathway,PRKCB,12,4
+Oxytocin in Brain Signaling Pathway,PRKCG,3,0
+Oxytocin in Brain Signaling Pathway,PTGS2,137,11
+Oxytocin in Brain Signaling Pathway,RAF1,170,7
+Oxytocin in Brain Signaling Pathway,RCAN1,5,0
+Oxytocin in Brain Signaling Pathway,RGS2,13,2
+Oxytocin in Brain Signaling Pathway,RHOA,437,15
+Oxytocin in Brain Signaling Pathway,ROCK1,81,1
+Oxytocin in Brain Signaling Pathway,ROCK2,45,2
+Oxytocin in Brain Signaling Pathway,RYR1,12,0
+Oxytocin in Brain Signaling Pathway,RYR2,12,1
+Oxytocin in Brain Signaling Pathway,RYR3,4,0
+Oxytocin in Brain Signaling Pathway,SRC,1863,38
+Oxytocin in Brain Signaling Pathway,TRPM2,30,0
+Synaptic Long Term Depression,ARAF,18,2
+Synaptic Long Term Depression,BRAF,344,14
+Synaptic Long Term Depression,CACNA1A,3,1
+Synaptic Long Term Depression,CRH,27,1
+Synaptic Long Term Depression,CRHR1,9,0
+Synaptic Long Term Depression,GNA11,7,4
+Synaptic Long Term Depression,GNA12,4,0
+Synaptic Long Term Depression,GNA13,9,0
+Synaptic Long Term Depression,GNAI1,4,0
+Synaptic Long Term Depression,GNAI2,4,0
+Synaptic Long Term Depression,GNAI3,0,0
+Synaptic Long Term Depression,GNAO1,3,0
+Synaptic Long Term Depression,GNAQ,9,1
+Synaptic Long Term Depression,GNAS,30,1
+Synaptic Long Term Depression,GNAZ,1,0
+Synaptic Long Term Depression,GRIA1,0,0
+Synaptic Long Term Depression,GRIA2,4,2
+Synaptic Long Term Depression,GRIA3,2,0
+Synaptic Long Term Depression,GRID2,1,0
+Synaptic Long Term Depression,GRM1,9,1
+Synaptic Long Term Depression,GUCY1A1,0,0
+Synaptic Long Term Depression,GUCY1A2,0,0
+Synaptic Long Term Depression,GUCY1B1,0,0
+Synaptic Long Term Depression,HRAS,246,6
+Synaptic Long Term Depression,IGF1,872,14
+Synaptic Long Term Depression,IGF1R,642,15
+Synaptic Long Term Depression,ITPR1,8,0
+Synaptic Long Term Depression,ITPR2,2,0
+Synaptic Long Term Depression,ITPR3,1,0
+Synaptic Long Term Depression,JMJD7-PLA2G4B,0,0
+Synaptic Long Term Depression,KRAS,615,25
+Synaptic Long Term Depression,LYN,57,1
+Synaptic Long Term Depression,MAP2K1,19,0
+Synaptic Long Term Depression,MAP2K2,3,0
+Synaptic Long Term Depression,MAPK1,99,3
+Synaptic Long Term Depression,MAPK3,39,2
+Synaptic Long Term Depression,NOS1,20,0
+Synaptic Long Term Depression,NRAS,116,3
+Synaptic Long Term Depression,PLA2G4A,7,0
+Synaptic Long Term Depression,PLA2G4B,1,0
+Synaptic Long Term Depression,PLA2G4C,1,0
+Synaptic Long Term Depression,PLA2G4D,1,0
+Synaptic Long Term Depression,PLA2G4E,0,0
+Synaptic Long Term Depression,PLA2G4F,1,0
+Synaptic Long Term Depression,PLCB1,6,0
+Synaptic Long Term Depression,PLCB2,1,0
+Synaptic Long Term Depression,PLCB3,0,0
+Synaptic Long Term Depression,PLCB4,1,0
+Synaptic Long Term Depression,PPP1R17,0,0
+Synaptic Long Term Depression,PPP2CA,11,0
+Synaptic Long Term Depression,PPP2CB,3,0
+Synaptic Long Term Depression,PPP2R1A,7,0
+Synaptic Long Term Depression,PPP2R1B,6,1
+Synaptic Long Term Depression,PRKCA,25,1
+Synaptic Long Term Depression,PRKCB,12,4
+Synaptic Long Term Depression,PRKCG,3,0
+Synaptic Long Term Depression,PRKG1,5,2
+Synaptic Long Term Depression,PRKG2,0,0
+Synaptic Long Term Depression,RAF1,170,7
+Synaptic Long Term Depression,RYR1,12,0
+Synaptic Long Term Potentiation,ADCY1,1,0
+Synaptic Long Term Potentiation,ADCY8,2,1
+Synaptic Long Term Potentiation,ARAF,18,2
+Synaptic Long Term Potentiation,ATF4,147,5
+Synaptic Long Term Potentiation,BRAF,344,14
+Synaptic Long Term Potentiation,CACNA1C,6,1
+Synaptic Long Term Potentiation,CALM1,4,1
+Synaptic Long Term Potentiation,CALM2,7,0
+Synaptic Long Term Potentiation,CALM3,1,0
+Synaptic Long Term Potentiation,CALML3,1,0
+Synaptic Long Term Potentiation,CALML4,0,0
+Synaptic Long Term Potentiation,CALML5,7,0
+Synaptic Long Term Potentiation,CALML6,0,0
+Synaptic Long Term Potentiation,CAMK2A,2,0
+Synaptic Long Term Potentiation,CAMK2B,3,1
+Synaptic Long Term Potentiation,CAMK2D,4,1
+Synaptic Long Term Potentiation,CAMK2G,2,0
+Synaptic Long Term Potentiation,CAMK4,2,0
+Synaptic Long Term Potentiation,CREBBP,39,5
+Synaptic Long Term Potentiation,EP300,67,8
+Synaptic Long Term Potentiation,GNAQ,9,1
+Synaptic Long Term Potentiation,GRIA1,0,0
+Synaptic Long Term Potentiation,GRIA2,4,2
+Synaptic Long Term Potentiation,GRIN1,4,0
+Synaptic Long Term Potentiation,GRIN2A,1,0
+Synaptic Long Term Potentiation,GRIN2B,6,3
+Synaptic Long Term Potentiation,GRIN2C,1,0
+Synaptic Long Term Potentiation,GRIN2D,3,0
+Synaptic Long Term Potentiation,GRM1,9,1
+Synaptic Long Term Potentiation,GRM5,1,0
+Synaptic Long Term Potentiation,HRAS,246,6
+Synaptic Long Term Potentiation,ITPR1,8,0
+Synaptic Long Term Potentiation,ITPR2,2,0
+Synaptic Long Term Potentiation,ITPR3,1,0
+Synaptic Long Term Potentiation,KRAS,615,25
+Synaptic Long Term Potentiation,MAP2K1,19,0
+Synaptic Long Term Potentiation,MAP2K2,3,0
+Synaptic Long Term Potentiation,MAPK1,99,3
+Synaptic Long Term Potentiation,MAPK3,39,2
+Synaptic Long Term Potentiation,NRAS,116,3
+Synaptic Long Term Potentiation,PLCB1,6,0
+Synaptic Long Term Potentiation,PLCB2,1,0
+Synaptic Long Term Potentiation,PLCB3,0,0
+Synaptic Long Term Potentiation,PLCB4,1,0
+Synaptic Long Term Potentiation,PPP1CA,5,0
+Synaptic Long Term Potentiation,PPP1CB,3,0
+Synaptic Long Term Potentiation,PPP1CC,4,0
+Synaptic Long Term Potentiation,PPP1R1A,1,0
+Synaptic Long Term Potentiation,PPP3CA,4,0
+Synaptic Long Term Potentiation,PPP3CB,1,0
+Synaptic Long Term Potentiation,PPP3CC,1,0
+Synaptic Long Term Potentiation,PPP3R1,0,0
+Synaptic Long Term Potentiation,PPP3R2,0,0
+Synaptic Long Term Potentiation,PRKACA,9,1
+Synaptic Long Term Potentiation,PRKACB,5,0
+Synaptic Long Term Potentiation,PRKACG,2,0
+Synaptic Long Term Potentiation,PRKCA,25,1
+Synaptic Long Term Potentiation,PRKCB,12,4
+Synaptic Long Term Potentiation,PRKCG,3,0
+Synaptic Long Term Potentiation,RAF1,170,7
+Synaptic Long Term Potentiation,RAP1A,24,0
+Synaptic Long Term Potentiation,RAP1B,7,0
+Synaptic Long Term Potentiation,RAPGEF3,2,0
+Synaptic Long Term Potentiation,RPS6KA1,6,1
+Synaptic Long Term Potentiation,RPS6KA2,7,0
+Synaptic Long Term Potentiation,RPS6KA3,5,0
+Synaptic Long Term Potentiation,RPS6KA6,3,0
