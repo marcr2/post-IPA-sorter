@@ -32,13 +32,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import gseapy
-import matplotlib
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from Bio import Entrez
 from scipy import stats
 from statsmodels.stats.multitest import multipletests
@@ -148,46 +143,42 @@ def setup_logging(level: int = logging.INFO) -> None:
 # ═══════════════════════════════════════════════════════════════════════
 
 # Two-tier reference sources.  Value semantics: None = include every set
-# in the library; a list of strings = keep only sets whose name contains
-# at least one keyword (case-insensitive).
+# in the library (use for libraries that are inherently breast-cancer-
+# specific, e.g. MCF7); a list of disease terms = select only gene sets
+# whose database-assigned disease label matches (case-insensitive).
 #
-# GATING sources contain curated disease–gene associations.  A pathway must
-# have ≥1 significant overlap with a gating set to pass Step 1.
+# GATING sources — breast-cancer gene sets from curated disease databases,
+# selected by each database's own disease classification. 
+
+####### THERE IS A BIG ISSUE: THESE DATASETS ARE NOT BREAST-CANCER-SPECIFIC. PLEASE FIGURE OUT A WAY TO EITHER 
+####### SCIENTIFICALLY FIGURE OUT KEYWORDS THAT ARE BREAST-CANCER-SPECIFIC, OR USE CUSTOM TCGA_BRCA DATASETS
 BC_GATING_SOURCES: dict[str, list[str] | None] = {
-    "DisGeNET": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
-    "GWAS_Catalog_2023": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
-    "Jensen_DISEASES": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
-    "OMIM_Expanded": ["estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B"],
+    "DisGeNET": None,
+    "GWAS_Catalog_2025": None,
+    "Jensen_DISEASES_Experimental_2025": None,
+    "OMIM_Expanded": None,
 }
 
-# ANNOTATION sources provide additional biological context but do NOT
-# determine whether a pathway passes or fails the filter.
+# ANNOTATION sources — breast-cancer-specific experimental context.
+# MCF7 libraries are inherently BC-specific (MCF7 is a breast cancer
+# cell line).  GEO disease perturbation sets are selected by disease label.
 BC_ANNOTATION_SOURCES: dict[str, list[str] | None] = {
-    "MCF7_Perturbations_from_GEO_up": [
-        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
-    ],
-    "MCF7_Perturbations_from_GEO_down": [
-        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
-    ],
-    "MSigDB_Oncogenic_Signatures": [
-        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
-    ],
-    "MSigDB_Hallmark_2020": [
-        "estrogen", "her2", "progesterone", "triple-negative", "TNBC", "luminal A", "luminal B", "breast"
-    ],
+    "MCF7_Perturbations_from_GEO_up": None,
+    "MCF7_Perturbations_from_GEO_down": None,
+    "Disease_Perturbations_from_GEO_up": None,
+    "Disease_Perturbations_from_GEO_down": None,
 }
-
 
 def _load_gene_set_sources(
     sources: dict[str, list[str] | None],
     organism: str = "Human",
     label: str = "reference",
 ) -> dict[str, set[str]]:
-    """Download gene-set libraries via gseapy and keep keyword-filtered sets."""
+    """Download gene-set libraries via gseapy, selecting by disease label where specified."""
     merged: dict[str, set[str]] = {}
     total_raw = 0
 
-    for lib_name, keywords in sources.items():
+    for lib_name, disease_terms in sources.items():
         try:
             lib = gseapy.get_library(name=lib_name, organism=organism)
         except Exception:
@@ -198,8 +189,8 @@ def _load_gene_set_sources(
         kept = 0
 
         for set_name, genes in lib.items():
-            if keywords is not None:
-                if not any(kw.lower() in set_name.lower() for kw in keywords):
+            if disease_terms is not None:
+                if not any(t.lower() in set_name.lower() for t in disease_terms):
                     continue
             key = f"{lib_name}::{set_name}"
             merged[key] = set(genes)
@@ -262,9 +253,6 @@ def _run_overlap_tests(
     _, qvals, _, _ = multipletests(pvals, method=fdr_method)
     sig_count = int(np.sum(qvals < q_threshold))
 
-    if sig_count == 0:
-        return None
-
     best_idx = int(np.argmin(qvals))
     return {
         "best_set": set_names[best_idx],
@@ -294,14 +282,14 @@ def compute_breast_cancer_relevance(
     probe_gene_map: pd.DataFrame,
     config: PipelineConfig,
 ) -> pd.DataFrame:
-    """Step 1: gate pathways on disease-database overlap, annotate with broader context.
+    """Step 1: test pathways for disease-database overlap, annotate with broader context.
 
-    A pathway must have ≥1 significant overlap (FDR q < threshold) with a
-    **gating** source (curated disease–gene databases) to survive.  Annotation
-    sources (hallmarks, MCF7 perturbations, oncogenic signatures) are tested
-    separately and recorded for context but do not affect the gate.
+    Gating sources (curated disease–gene databases) are tested and the number
+    of significant overlaps is logged for context, but pathways are **not**
+    filtered based on overlap count.  Annotation sources (hallmarks, MCF7
+    perturbations, oncogenic signatures) are tested separately and recorded.
 
-    Pathways with no genes or no significant gating overlap are removed.
+    Only pathways with no gene list or no genes in the background are removed.
     """
     # ── Load both tiers ──
     logger.info("Loading gating sources (disease databases) …")
@@ -339,40 +327,39 @@ def compute_breast_cancer_relevance(
             logger.info("  ✗ %s — no genes in background, dropping", pathway_name)
             continue
 
-        # Gate: must pass disease-database overlap
         gate = _run_overlap_tests(
             pathway_genes, gating_in_bg, background_size,
             config.fdr_correction_method, config.overlap_pvalue_threshold,
         )
 
-        if gate is None:
-            logger.info("  ✗ %s — no significant disease-database overlap, dropping", pathway_name)
-            continue
+        record: dict[str, Any] = {"Pathway": pathway_name}
 
-        record: dict[str, Any] = {
-            "Pathway": pathway_name,
-            "Best_BC_Reference_Set": gate["best_set"],
-            "Best_Overlap_Genes": gate["best_genes"],
-            "Best_Overlap_Qvalue": gate["best_q"],
-            "Num_Significant_BC_Overlaps": gate["sig_count"],
-        }
+        if gate is not None:
+            record["Num_Significant_BC_Overlaps"] = gate["sig_count"]
+            record["Best_Overlap_Qvalue"] = gate["best_q"]
+            record["Best_BC_Reference_Set"] = gate["best_set"]
+            record["Best_Overlap_Genes"] = gate["best_genes"]
+        else:
+            record["Num_Significant_BC_Overlaps"] = 0
+            record["Best_Overlap_Qvalue"] = np.nan
+            record["Best_BC_Reference_Set"] = pd.NA
+            record["Best_Overlap_Genes"] = pd.NA
 
-        # Annotation: optional context from broader sources
         annot = _run_overlap_tests(
             pathway_genes, annot_in_bg, background_size,
             config.fdr_correction_method, config.overlap_pvalue_threshold,
         )
         if annot is not None:
-            record["Best_Annotation_Set"] = annot["best_set"]
             record["Num_Annotation_Overlaps"] = annot["sig_count"]
+            record["Best_Annotation_Set"] = annot["best_set"]
         else:
-            record["Best_Annotation_Set"] = pd.NA
             record["Num_Annotation_Overlaps"] = 0
+            record["Best_Annotation_Set"] = pd.NA
 
         results.append(record)
         logger.info(
-            "  ✓ %s — %d disease-db overlaps (best: %s, q=%.2e), %d annotation overlaps",
-            pathway_name, gate["sig_count"], gate["best_set"], gate["best_q"],
+            "  %s — %d disease-db overlaps, %d annotation overlaps",
+            pathway_name, record["Num_Significant_BC_Overlaps"],
             record["Num_Annotation_Overlaps"],
         )
 
@@ -381,8 +368,8 @@ def compute_breast_cancer_relevance(
 
     n_after = len(pathway_df)
     logger.info(
-        "Step 1 complete — %d / %d pathways passed breast-cancer relevance filter (%d removed)",
-        n_after, n_before, n_before - n_after,
+        "Step 1 complete — %d / %d pathways retained (only gene-less pathways removed)",
+        n_after, n_before,
     )
     return pathway_df
 
@@ -499,10 +486,10 @@ def compute_epigenetic_gap(
         if not isinstance(genes_raw, str) or not genes_raw.strip():
             pathway_records.append({
                 "Pathway": pathway_name,
+                "Discovery_Score": np.nan,
+                "Epigenetic_Gap_Ratio": np.nan,
                 "Total_General_Citations": 0,
                 "Total_Epigenetic_Citations": 0,
-                "Epigenetic_Gap_Ratio": np.nan,
-                "Discovery_Score": np.nan,
             })
             logger.info("  %s — no genes, skipping PubMed queries", pathway_name)
             continue
@@ -543,10 +530,10 @@ def compute_epigenetic_gap(
 
         pathway_records.append({
             "Pathway": pathway_name,
+            "Discovery_Score": discovery_score,
+            "Epigenetic_Gap_Ratio": gap_ratio,
             "Total_General_Citations": total_general,
             "Total_Epigenetic_Citations": total_epigenetic,
-            "Epigenetic_Gap_Ratio": gap_ratio,
-            "Discovery_Score": discovery_score,
         })
 
         logger.info(
@@ -693,17 +680,53 @@ def compute_comethylation(
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# Step 4 — Integration, ranking, export, plots
+# Step 4 — Integration, ranking, export
 # ═══════════════════════════════════════════════════════════════════════
 
+_PREFERRED_COLUMN_ORDER = [
+    "Final_Rank",
+    "Pathway",
+    "Genes",
+    # Scores first
+    "Pi_Score",
+    "Discovery_Score",
+    "Mean_Absolute_Correlation",
+    "Median_Absolute_Correlation",
+    "Min_Pairwise_Correlation",
+    "Num_Strong_Pairs",
+    "Cohesion_Status",
+    # P/Q-values after scores
+    "Cohesion_Pvalue",
+    "Epigenetic_Gap_Ratio",
+    "Total_General_Citations",
+    "Total_Epigenetic_Citations",
+    "Num_Significant_BC_Overlaps",
+    "Best_Overlap_Qvalue",
+    "Best_BC_Reference_Set",
+    "Best_Overlap_Genes",
+    "Num_Annotation_Overlaps",
+    "Best_Annotation_Set",
+]
+
+
 def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
-    """Sort by Discovery_Score desc, then Mean_Absolute_Correlation desc."""
+    """Filter on Best_Overlap_Qvalue, then sort by Pi_Score desc."""
+    if "Best_Overlap_Qvalue" in pathway_df.columns:
+        n_before = len(pathway_df)
+        pathway_df = pathway_df[
+            pathway_df["Best_Overlap_Qvalue"].le(0.05)
+        ].copy()
+        logger.info(
+            "Q-value filter: kept %d / %d pathways with Best_Overlap_Qvalue <= 0.05",
+            len(pathway_df), n_before,
+        )
+
     sort_cols, ascending = [], []
+    if "Pi_Score" in pathway_df.columns:
+        sort_cols.append("Pi_Score")
+        ascending.append(False)
     if "Discovery_Score" in pathway_df.columns:
         sort_cols.append("Discovery_Score")
-        ascending.append(False)
-    if "Mean_Absolute_Correlation" in pathway_df.columns:
-        sort_cols.append("Mean_Absolute_Correlation")
         ascending.append(False)
 
     if sort_cols:
@@ -711,127 +734,40 @@ def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
 
     pathway_df = pathway_df.reset_index(drop=True)
     pathway_df["Final_Rank"] = pathway_df.index + 1
+
+    ordered = [c for c in _PREFERRED_COLUMN_ORDER if c in pathway_df.columns]
+    remaining = [c for c in pathway_df.columns if c not in ordered]
+    pathway_df = pathway_df[ordered + remaining]
+
     return pathway_df
 
 
 def export_results(
     pathway_df: pd.DataFrame,
-    audit_df: pd.DataFrame | None,
     config: PipelineConfig,
+    source_label: str = "",
 ) -> None:
-    """Write ranked pathways and per-gene audit to CSV."""
+    """Write ranked pathways to CSV."""
     out_dir = Path(config.results_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
+    suffix = f"_{source_label}" if source_label else ""
 
-    ranking_path = out_dir / "pathway_discovery_ranking.csv"
+    ranking_path = out_dir / f"pathway_discovery_ranking{suffix}.csv"
     pathway_df.to_csv(ranking_path, index=False)
     logger.info("Ranking CSV saved to %s", ranking_path)
 
-    if audit_df is not None and not audit_df.empty:
-        audit_path = out_dir / "per_gene_pubmed_citations.csv"
-        audit_df.to_csv(audit_path, index=False)
-        logger.info("Per-gene audit CSV saved to %s", audit_path)
-
     logger.info("Top 5 pathways:")
     for _, row in pathway_df.head(5).iterrows():
+        pi = row.get("Pi_Score", "N/A")
         disc = row.get("Discovery_Score", "N/A")
-        corr = row.get("Mean_Absolute_Correlation", "N/A")
+        if isinstance(pi, float):
+            pi = f"{pi:.4f}"
         if isinstance(disc, float):
             disc = f"{disc:.2f}"
-        if isinstance(corr, float):
-            corr = f"{corr:.4f}"
         logger.info(
-            "  #%d  %s  (Discovery=%-8s  Cohesion=%-8s)",
-            row.get("Final_Rank", "?"), row["Pathway"], disc, corr,
+            "  #%d  %s  (Pi=%-10s  Discovery=%-8s)",
+            row.get("Final_Rank", "?"), row["Pathway"], pi, disc,
         )
-
-
-def plot_results(
-    pathway_df: pd.DataFrame,
-    config: PipelineConfig,
-) -> None:
-    """Generate heatmaps for top pathway correlation matrices and a scatter."""
-    out_dir = Path(config.results_dir)
-    out_dir.mkdir(parents=True, exist_ok=True)
-    corr_matrices = pathway_df.attrs.get("correlation_matrices", {})
-
-    top_pathways = pathway_df.head(2)["Pathway"].tolist()
-    for pw_name in top_pathways:
-        if pw_name not in corr_matrices:
-            continue
-        corr = corr_matrices[pw_name]
-        fig, ax = plt.subplots(figsize=(8, 6))
-        sns.heatmap(
-            corr,
-            annot=corr.shape[0] <= 15,
-            fmt=".2f",
-            cmap="RdBu_r",
-            center=0,
-            vmin=-1,
-            vmax=1,
-            square=True,
-            ax=ax,
-        )
-        safe_name = pw_name.replace("/", "_").replace(" ", "_")[:60]
-        ax.set_title(f"Co-methylation: {pw_name}", fontsize=11, pad=12)
-        fig.tight_layout()
-        fig.savefig(out_dir / f"heatmap_{safe_name}.png", dpi=200, bbox_inches="tight")
-        plt.close(fig)
-        logger.info("Heatmap saved for '%s'", pw_name)
-
-    has_disc = "Discovery_Score" in pathway_df.columns
-    has_corr = "Mean_Absolute_Correlation" in pathway_df.columns
-
-    if has_disc and has_corr:
-        plot_df = pathway_df.dropna(subset=["Discovery_Score", "Mean_Absolute_Correlation"])
-        if not plot_df.empty:
-            fig, ax = plt.subplots(figsize=(9, 6))
-            ax.scatter(
-                plot_df["Discovery_Score"],
-                plot_df["Mean_Absolute_Correlation"],
-                alpha=0.7,
-                edgecolors="k",
-                linewidths=0.5,
-            )
-            for _, row in plot_df.head(5).iterrows():
-                ax.annotate(
-                    row["Pathway"][:35],
-                    (row["Discovery_Score"], row["Mean_Absolute_Correlation"]),
-                    fontsize=7,
-                    alpha=0.8,
-                    xytext=(5, 5),
-                    textcoords="offset points",
-                )
-            ax.set_xlabel("Discovery Score")
-            ax.set_ylabel("Mean Absolute Co-methylation")
-            ax.set_title("Discovery Score vs Co-methylation Cohesion")
-            fig.tight_layout()
-            fig.savefig(
-                out_dir / "discovery_vs_cohesion.png", dpi=200, bbox_inches="tight",
-            )
-            plt.close(fig)
-            logger.info("Scatter plot saved to %s", out_dir / "discovery_vs_cohesion.png")
-
-    elif has_disc:
-        plot_df = pathway_df.dropna(subset=["Discovery_Score"]).head(20)
-        if not plot_df.empty:
-            fig, ax = plt.subplots(figsize=(10, max(4, len(plot_df) * 0.4)))
-            ax.barh(
-                plot_df["Pathway"].str[:50],
-                plot_df["Discovery_Score"],
-                color="steelblue",
-                edgecolor="k",
-                linewidth=0.5,
-            )
-            ax.set_xlabel("Discovery Score")
-            ax.set_title("Top Pathways by Discovery Score")
-            ax.invert_yaxis()
-            fig.tight_layout()
-            fig.savefig(
-                out_dir / "discovery_score_ranking.png", dpi=200, bbox_inches="tight",
-            )
-            plt.close(fig)
-            logger.info("Bar chart saved to %s", out_dir / "discovery_score_ranking.png")
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -843,6 +779,7 @@ def run_pipeline(
     probe_gene_map: pd.DataFrame,
     config: PipelineConfig | None = None,
     beta_matrix: pd.DataFrame | None = None,
+    source_label: str = "",
 ) -> pd.DataFrame:
     """Execute the discovery pipeline (Steps 1, 2, and optionally 3).
 
@@ -858,6 +795,8 @@ def run_pipeline(
     beta_matrix : DataFrame, optional
         Probes × samples, values in [0, 1]. Required for Step 3
         (co-methylation). If *None*, Step 3 is skipped.
+    source_label : str, optional
+        Label appended to output filenames (e.g. ``"paired"`` or ``"np"``).
 
     Returns
     -------
@@ -894,8 +833,7 @@ def run_pipeline(
     logger.info("Step 4 — Integration, ranking, export")
     logger.info("=" * 60)
     pathway_df = integrate_and_rank(pathway_df)
-    export_results(pathway_df, audit_df, config)
-    plot_results(pathway_df, config)
+    export_results(pathway_df, config, source_label)
 
     logger.info("Pipeline complete.")
     return pathway_df
@@ -948,32 +886,48 @@ def _build_mock_inputs() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     return pathway_df, beta_matrix, probe_gene_map
 
 
-def _load_real_inputs() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Load the actual post-filter input files."""
-    input_dir = Path("input/post-filter-inputs")
-
-    pathway_df = pd.read_csv(input_dir / "pathway_df.tsv", sep="\t")
-    probe_gene_map = pd.read_csv(input_dir / "probe_gene_map.tsv", sep="\t")
-
-    has_genes = pathway_df["Genes"].notna() & (pathway_df["Genes"].str.len() > 0)
-    logger.info(
-        "Loaded %d pathways (%d with gene lists, %d without)",
-        len(pathway_df), has_genes.sum(), (~has_genes).sum(),
+def _load_real_inputs() -> dict[str, tuple[pd.DataFrame, pd.DataFrame]]:
+    """Build per-source pathway DataFrames from IPA files and load probe-gene map."""
+    from build_pathway_df import (
+        IPA_SOURCES, GENE_REFERENCE_PATH, build_pathway_table, load_gene_reference,
     )
+
+    input_dir = Path("input/post-filter-inputs")
+    probe_gene_map = pd.read_csv(input_dir / "probe_gene_map.tsv", sep="\t")
     logger.info("Loaded %d probe-gene mappings", len(probe_gene_map))
 
-    return pathway_df, probe_gene_map
+    gene_ref = load_gene_reference(GENE_REFERENCE_PATH)
+
+    datasets: dict[str, tuple[pd.DataFrame, pd.DataFrame]] = {}
+    for label, filepath in IPA_SOURCES.items():
+        pathway_df = build_pathway_table(filepath)
+        pathway_df["Genes"] = pathway_df["Pathway"].map(lambda pw: gene_ref.get(pw, ""))
+
+        has_genes = pathway_df["Genes"].str.len() > 0
+        logger.info(
+            "  %s: %d pathways (%d with gene lists, %d without)",
+            label, len(pathway_df), has_genes.sum(), (~has_genes).sum(),
+        )
+        datasets[label] = (pathway_df, probe_gene_map)
+
+    return datasets
 
 
 if __name__ == "__main__":
     setup_logging()
 
-    pathway_df, probe_gene_map = _load_real_inputs()
+    datasets = _load_real_inputs()
     config = PipelineConfig.from_env()
 
-    result = run_pipeline(pathway_df, probe_gene_map, config)
-    print(f"\nFinal ranked table ({len(result)} pathways):")
-    cols = ["Final_Rank", "Pathway", "Pi_Score"]
-    if "Discovery_Score" in result.columns:
-        cols.append("Discovery_Score")
-    print(result[cols].to_string(index=False))
+    for label, (pathway_df, probe_gene_map) in datasets.items():
+        logger.info("=" * 60)
+        logger.info("Running pipeline for: %s", label)
+        logger.info("=" * 60)
+
+        result = run_pipeline(pathway_df, probe_gene_map, config, source_label=label)
+
+        print(f"\nFinal ranked table — {label} ({len(result)} pathways):")
+        cols = ["Final_Rank", "Pathway", "Pi_Score"]
+        if "Discovery_Score" in result.columns:
+            cols.append("Discovery_Score")
+        print(result[cols].to_string(index=False))

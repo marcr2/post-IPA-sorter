@@ -1,12 +1,13 @@
-"""Build pathway_df.tsv and update probe_gene_map.tsv for the discovery pipeline.
+"""Build per-source pathway TSVs and update probe_gene_map.tsv for the discovery pipeline.
 
-Reads the two IPA CSV exports, finds overlapping pathways that pass the
-significance filters, computes Pi_Score, looks up gene lists from public
-pathway databases via gseapy, and converts Entrez IDs to HGNC symbols.
+Reads the two IPA CSV exports, processes each independently (no overlap
+intersection), computes Pi_Score, resolves gene lists from a pre-built
+reference (falling back to gseapy), and converts Entrez IDs to HGNC symbols.
 
 Outputs
 -------
-    input/post-filter-inputs/pathway_df.tsv
+    input/post-filter-inputs/pathway_df_paired.tsv
+    input/post-filter-inputs/pathway_df_np.tsv
     input/post-filter-inputs/probe_gene_map.tsv   (updated with HGNC symbols)
 """
 
@@ -36,10 +37,11 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ── IPA data paths ──────────────────────────────────────────────────
-IPA_FILES = {
-    "ny_np_strict": "input/dmp_data_IPA/dmp_ny_np_strict.csv",
-    "ny_paired_strict": "input/dmp_data_IPA/dmp_ny_paired_strict.csv",
+IPA_SOURCES = {
+    "paired": "input/dmp_data_IPA/dmp_ny_paired_strict.csv",
+    "np": "input/dmp_data_IPA/dmp_ny_np_strict.csv",
 }
+GENE_REFERENCE_PATH = Path("input/post-filter-inputs/pathway_df_with_sources.tsv")
 
 OUTPUT_DIR = Path("input/post-filter-inputs")
 P_THRESHOLD = 0.05
@@ -63,7 +65,7 @@ PATHWAY_LIBRARIES = [
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# 1. Load IPA data, filter, find overlap, compute Pi_Score
+# 1. Load IPA data, filter, compute Pi_Score
 # ═══════════════════════════════════════════════════════════════════════
 
 def load_and_filter_ipa(filepath: str) -> pd.DataFrame:
@@ -78,35 +80,22 @@ def load_and_filter_ipa(filepath: str) -> pd.DataFrame:
     return df
 
 
-def build_overlap_with_pi(ipa_files: dict[str, str]) -> pd.DataFrame:
-    """Find overlapping pathways and compute Pi_Score.
+def build_pathway_table(filepath: str) -> pd.DataFrame:
+    """Process a single IPA file: filter, deduplicate, compute Pi_Score.
 
-    For pathways in both datasets, picks the row with higher |z|
-    (ties broken by lower p), matching filter_initial.py's logic.
+    If a pathway appears more than once, keeps the row with the highest
+    |z| (ties broken by lowest p).
     """
-    frames: dict[str, pd.DataFrame] = {}
-    pathway_sets: dict[str, set[str]] = {}
-
-    for label, path in ipa_files.items():
-        df = load_and_filter_ipa(path)
-        frames[label] = df
-        pathway_sets[label] = set(df["Pathway"].str.strip())
-        logger.info("  %s: %d pathways pass filters", label, len(pathway_sets[label]))
-
-    overlap = set.intersection(*pathway_sets.values())
-    logger.info("Overlap: %d pathways", len(overlap))
-
-    combined = pd.concat(frames.values(), ignore_index=True)
-    combined = combined[combined["Pathway"].str.strip().isin(overlap)].copy()
-    combined["Pathway"] = combined["Pathway"].str.strip()
+    df = load_and_filter_ipa(filepath)
+    df["Pathway"] = df["Pathway"].str.strip()
 
     best: dict[str, dict[str, Any]] = {}
-    for _, row in combined.iterrows():
+    for _, row in df.iterrows():
         name = row["Pathway"]
-        z = abs(row["Activation z-score"])
+        z_abs = abs(row["Activation z-score"])
         p = row["P-value"]
-        if name not in best or z > abs(best[name]["z"]) or (
-            z == abs(best[name]["z"]) and p < best[name]["p"]
+        if name not in best or z_abs > abs(best[name]["z"]) or (
+            z_abs == abs(best[name]["z"]) and p < best[name]["p"]
         ):
             best[name] = {"z": row["Activation z-score"], "p": p}
 
@@ -117,6 +106,21 @@ def build_overlap_with_pi(ipa_files: dict[str, str]) -> pd.DataFrame:
         records.append({"Pathway": pathway, "Pi_Score": round(pi_score, 4)})
 
     return pd.DataFrame(records)
+
+
+def load_gene_reference(path: Path) -> dict[str, str]:
+    """Load pathway -> gene-list mapping from a pre-built reference TSV."""
+    if not path.exists():
+        logger.warning("Gene reference file not found: %s", path)
+        return {}
+    ref = pd.read_csv(path, sep="\t")
+    lookup: dict[str, str] = {}
+    for _, row in ref.iterrows():
+        genes = row.get("Genes", "")
+        if isinstance(genes, str) and genes.strip():
+            lookup[row["Pathway"]] = genes.strip()
+    logger.info("Loaded gene reference: %d pathways with gene lists", len(lookup))
+    return lookup
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -276,49 +280,63 @@ def main() -> None:
     email = os.getenv("ENTREZ_EMAIL", "your@email.com")
     api_key = os.getenv("ENTREZ_API_KEY") or None
 
-    # ── Step 1: overlapping pathways + Pi_Score ──
+    # ── Step 1: build per-source pathway tables ──
     logger.info("Loading IPA data and computing Pi_Scores …")
-    pathway_df = build_overlap_with_pi(IPA_FILES)
-    logger.info("  %d pathways with Pi_Scores", len(pathway_df))
+    source_tables: dict[str, pd.DataFrame] = {}
+    for label, path in IPA_SOURCES.items():
+        df = build_pathway_table(path)
+        source_tables[label] = df
+        logger.info("  %s: %d pathways pass filters", label, len(df))
 
-    # ── Step 2: download gene-set libraries ──
-    logger.info("Downloading pathway gene-set libraries …")
-    libraries = download_gene_set_libraries(PATHWAY_LIBRARIES)
-    name_index = build_name_index(libraries)
-    logger.info("  %d total gene sets indexed", len(name_index))
+    # ── Step 2: resolve gene lists (reference first, gseapy fallback) ──
+    gene_ref = load_gene_reference(GENE_REFERENCE_PATH)
 
-    # ── Step 3: match IPA pathways → gene lists ──
-    logger.info("Matching IPA pathway names to public databases …")
-    gene_lists: list[str] = []
-    match_sources: list[str] = []
-    unmatched: list[str] = []
+    all_pathways: set[str] = set()
+    for df in source_tables.values():
+        all_pathways.update(df["Pathway"].tolist())
 
-    for _, row in pathway_df.iterrows():
-        result = match_pathway(row["Pathway"], name_index)
-        if result is not None:
-            lib, set_name, genes, score = result
-            gene_lists.append(", ".join(sorted(genes)))
-            match_sources.append(f"{lib}::{set_name} ({score:.2f})")
-            logger.info("  ✓ %s → %s::%s (%.2f)", row["Pathway"], lib, set_name, score)
+    gene_map: dict[str, tuple[str, str]] = {}
+    unmatched_pathways: list[str] = []
+    for pw in sorted(all_pathways):
+        if pw in gene_ref:
+            gene_map[pw] = (gene_ref[pw], "reference_lookup")
         else:
-            gene_lists.append("")
-            match_sources.append("")
-            unmatched.append(row["Pathway"])
-            logger.warning("  ✗ %s — no match found", row["Pathway"])
+            unmatched_pathways.append(pw)
 
-    pathway_df["Genes"] = gene_lists
-    pathway_df["Match_Source"] = match_sources
-
-    matched = pathway_df["Genes"].str.len() > 0
     logger.info(
-        "Matched %d / %d pathways (%d unmatched)",
-        matched.sum(), len(pathway_df), len(unmatched),
+        "%d / %d pathways found in gene reference, %d need gseapy lookup",
+        len(gene_map), len(all_pathways), len(unmatched_pathways),
     )
 
-    if unmatched:
-        logger.info("Unmatched pathways:")
-        for name in unmatched:
-            logger.info("    %s", name)
+    if unmatched_pathways:
+        logger.info("Downloading pathway gene-set libraries for %d unmatched pathways …", len(unmatched_pathways))
+        libraries = download_gene_set_libraries(PATHWAY_LIBRARIES)
+        name_index = build_name_index(libraries)
+        logger.info("  %d total gene sets indexed", len(name_index))
+
+        for pw in unmatched_pathways:
+            result = match_pathway(pw, name_index)
+            if result is not None:
+                lib, set_name, genes, score = result
+                gene_map[pw] = (", ".join(sorted(genes)), f"{lib}::{set_name} ({score:.2f})")
+                logger.info("  ✓ %s → %s::%s (%.2f)", pw, lib, set_name, score)
+            else:
+                gene_map[pw] = ("", "")
+                logger.warning("  ✗ %s — no match found", pw)
+
+    # ── Step 3: apply gene mapping and write per-source outputs ──
+    for label, df in source_tables.items():
+        df["Genes"] = df["Pathway"].map(lambda pw: gene_map.get(pw, ("", ""))[0])
+        df["Match_Source"] = df["Pathway"].map(lambda pw: gene_map.get(pw, ("", ""))[1])
+
+        out_path = OUTPUT_DIR / f"pathway_df_{label}.tsv"
+        df[["Pathway", "Genes", "Pi_Score"]].to_csv(out_path, sep="\t", index=False)
+
+        matched = df["Genes"].str.len() > 0
+        logger.info(
+            "Wrote %s (%d pathways, %d with gene lists)",
+            out_path, len(df), matched.sum(),
+        )
 
     # ── Step 4: convert probe_gene_map Entrez → HGNC ──
     logger.info("Converting probe_gene_map Entrez IDs to HGNC symbols …")
@@ -345,18 +363,6 @@ def main() -> None:
         logger.info(
             "  %d / %d probes now have HGNC symbols", converted, len(probe_map),
         )
-
-    # ── Write outputs ──
-    out_pathway = OUTPUT_DIR / "pathway_df.tsv"
-    pathway_df[["Pathway", "Genes", "Pi_Score"]].to_csv(
-        out_pathway, sep="\t", index=False,
-    )
-    logger.info("Wrote %s (%d pathways)", out_pathway, len(pathway_df))
-
-    # Keep Match_Source as a side-reference file
-    pathway_df.to_csv(
-        OUTPUT_DIR / "pathway_df_with_sources.tsv", sep="\t", index=False,
-    )
 
     out_cols = ["Probe", "Gene"]
     if "Entrez_ID" in probe_map.columns:
