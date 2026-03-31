@@ -24,11 +24,14 @@ from .utils import download_file, ensure_dir, load_manifest, save_manifest, writ
 
 logger = logging.getLogger(__name__)
 
-# UCSC Xena GDC hub URLs
-XENA_HUB = "https://gdc.xenahubs.net"
-XENA_EXPRESSION_URL = f"{XENA_HUB}/download/TCGA-BRCA.htseq_counts.tsv.gz"
-XENA_PHENOTYPE_URL = f"{XENA_HUB}/download/TCGA-BRCA.GDC_phenotype.tsv.gz"
-XENA_METHYLATION_URL = f"{XENA_HUB}/download/TCGA-BRCA.methylation450.tsv.gz"
+# UCSC Xena GDC hub URLs (using direct xenabrowser.net URLs)
+XENA_EXPRESSION_URL = "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HiSeqV2.gz"
+XENA_PHENOTYPE_URL = "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/BRCA_clinicalMatrix"
+XENA_METHYLATION_URL = "https://tcga.xenahubs.net/download/TCGA.BRCA.sampleMap/HumanMethylation450.gz"
+
+# Alternative: GDC hub URLs (if TCGA hub fails)
+XENA_EXPRESSION_URL_ALT = "https://gdc.xenahubs.net/download/TCGA-BRCA.htseq_counts.tsv.gz"
+XENA_PHENOTYPE_URL_ALT = "https://gdc.xenahubs.net/download/TCGA-BRCA.GDC_phenotype.tsv.gz"
 
 # cBioPortal API
 CBIOPORTAL_API = "https://www.cbioportal.org/api"
@@ -45,7 +48,10 @@ def download_tcga_brca_expression(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Download TCGA-BRCA RNA-seq counts and phenotype data from UCSC Xena.
 
-    Uses the GDC harmonized data (hg38 aligned HTSeq counts).
+    Tries multiple download sources:
+    1. TCGA hub (tcga.xenahubs.net) - normalized RNA-seq
+    2. GDC hub (gdc.xenahubs.net) - if available
+    3. xenaPython API - if installed
 
     Parameters
     ----------
@@ -57,48 +63,121 @@ def download_tcga_brca_expression(
     Returns
     -------
     expression_df : pd.DataFrame
-        Gene expression matrix (genes × samples), HTSeq counts
+        Gene expression matrix (genes × samples), RNA-seq expression
     metadata_df : pd.DataFrame
         Sample metadata with columns including sample_type
         (Primary Tumor vs Solid Tissue Normal)
     """
     cache_dir = ensure_dir(cache_dir)
 
-    logger.info("Downloading TCGA-BRCA expression data from UCSC Xena GDC hub")
+    expr_path = cache_dir / "TCGA-BRCA.expression.tsv.gz"
+    pheno_path = cache_dir / "TCGA-BRCA.phenotype.tsv"
 
-    # Download expression counts
-    expr_path = cache_dir / "TCGA-BRCA.htseq_counts.tsv.gz"
-    download_file(XENA_EXPRESSION_URL, expr_path, force=force)
+    # Check cache first
+    if expr_path.exists() and pheno_path.exists() and not force:
+        logger.info("Loading cached TCGA-BRCA data from %s", cache_dir)
+        expression_df = pd.read_csv(expr_path, sep='\t', index_col=0, compression='gzip')
+        metadata_df = pd.read_csv(pheno_path, sep='\t')
+        logger.info("Expression matrix: %d genes × %d samples", *expression_df.shape)
+        logger.info("Metadata: %d samples", len(metadata_df))
+        return expression_df, metadata_df
 
-    # Download phenotype metadata
-    pheno_path = cache_dir / "TCGA-BRCA.GDC_phenotype.tsv.gz"
-    download_file(XENA_PHENOTYPE_URL, pheno_path, force=force)
+    logger.info("Downloading TCGA-BRCA expression data from UCSC Xena")
 
-    logger.info("Loading expression matrix (may take a minute)...")
-    expression_df = pd.read_csv(expr_path, sep='\t', index_col=0, compression='gzip')
+    # Try xenaPython API first (most reliable)
+    try:
+        import xenaPython as xena
+        logger.info("  Using xenaPython API...")
 
-    logger.info("Loading phenotype metadata...")
-    metadata_df = pd.read_csv(pheno_path, sep='\t', compression='gzip')
+        hub = "https://tcga.xenahubs.net"
+        dataset_expr = "TCGA.BRCA.sampleMap/HiSeqV2"
+        dataset_pheno = "TCGA.BRCA.sampleMap/BRCA_clinicalMatrix"
 
-    logger.info("Expression matrix: %d genes × %d samples", *expression_df.shape)
-    logger.info("Metadata: %d samples", len(metadata_df))
+        # Get sample list
+        samples = xena.dataset_samples(hub, dataset_expr, None)
+        logger.info("  Found %d samples", len(samples))
 
-    # Basic QC
-    if 'sample_type.samples' in metadata_df.columns:
-        sample_type_col = 'sample_type.samples'
-    elif 'sample_type' in metadata_df.columns:
-        sample_type_col = 'sample_type'
-    else:
-        logger.warning("Could not find sample_type column in metadata")
-        sample_type_col = None
+        # Get gene list
+        genes = xena.dataset_field(hub, dataset_expr)
+        logger.info("  Found %d genes", len(genes))
 
-    if sample_type_col:
-        type_counts = metadata_df[sample_type_col].value_counts()
-        logger.info("Sample type distribution:")
-        for sample_type, count in type_counts.items():
-            logger.info("  %s: %d", sample_type, count)
+        # Fetch expression data (this may take a while)
+        logger.info("  Fetching expression data (this may take several minutes)...")
+        expression_data = xena.dataset_gene_probe_avg(hub, dataset_expr, samples, genes)
 
-    return expression_df, metadata_df
+        # Convert to DataFrame
+        expression_df = pd.DataFrame(expression_data, index=genes, columns=samples)
+
+        # Fetch phenotype data
+        logger.info("  Fetching phenotype data...")
+        pheno_fields = xena.dataset_field(hub, dataset_pheno)
+        pheno_data = xena.dataset_fetch(hub, dataset_pheno, samples, pheno_fields)
+        metadata_df = pd.DataFrame(pheno_data, columns=pheno_fields)
+        metadata_df.insert(0, 'sample_id', samples)
+
+        # Save to cache
+        expression_df.to_csv(expr_path, sep='\t', compression='gzip')
+        metadata_df.to_csv(pheno_path, sep='\t', index=False)
+
+        logger.info("Expression matrix: %d genes × %d samples", *expression_df.shape)
+        logger.info("Metadata: %d samples", len(metadata_df))
+
+        return expression_df, metadata_df
+
+    except ImportError:
+        logger.warning("  xenaPython not installed - falling back to HTTP download")
+    except Exception as e:
+        logger.warning("  xenaPython API failed: %s - falling back to HTTP download", e)
+
+    # Fallback: Try direct HTTP download
+    logger.info("  Trying direct HTTP download...")
+
+    urls_to_try = [
+        (XENA_EXPRESSION_URL, XENA_PHENOTYPE_URL, "TCGA hub"),
+        (XENA_EXPRESSION_URL_ALT, XENA_PHENOTYPE_URL_ALT, "GDC hub"),
+    ]
+
+    for expr_url, pheno_url, source_name in urls_to_try:
+        try:
+            logger.info("  Attempting download from %s...", source_name)
+
+            # Download expression
+            download_file(expr_url, expr_path, force=True)
+
+            # Download phenotype
+            download_file(pheno_url, pheno_path, force=True)
+
+            # Load and return
+            logger.info("Loading expression matrix...")
+            if expr_path.suffix == '.gz':
+                expression_df = pd.read_csv(expr_path, sep='\t', index_col=0, compression='gzip')
+            else:
+                expression_df = pd.read_csv(expr_path, sep='\t', index_col=0)
+
+            logger.info("Loading phenotype metadata...")
+            if pheno_path.suffix == '.gz':
+                metadata_df = pd.read_csv(pheno_path, sep='\t', compression='gzip')
+            else:
+                metadata_df = pd.read_csv(pheno_path, sep='\t')
+
+            logger.info("Expression matrix: %d genes × %d samples", *expression_df.shape)
+            logger.info("Metadata: %d samples", len(metadata_df))
+
+            return expression_df, metadata_df
+
+        except Exception as e:
+            logger.warning("  Failed to download from %s: %s", source_name, e)
+            continue
+
+    # All download methods failed
+    raise RuntimeError(
+        "Failed to download TCGA-BRCA data from all sources. "
+        "Please check:\n"
+        "  1. Internet connection\n"
+        "  2. UCSC Xena may be temporarily down\n"
+        "  3. Try installing xenaPython: pip install xenaPython\n"
+        "  4. Check firewall/proxy settings"
+    )
 
 
 def compute_de_genes(
