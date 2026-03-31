@@ -8,3 +8,4 @@ seaborn>=0.12
 matplotlib>=3.7
 matplotlib-venn
 python-dotenv>=1.0
+requests>=2.28.0
