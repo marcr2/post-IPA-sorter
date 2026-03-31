@@ -223,25 +223,75 @@ def compute_de_genes(
     # Align sample names between expression and metadata
     # Xena sometimes uses different sample ID formats
     sample_ids = set(expression_df.columns)
-    metadata_df = metadata_df[metadata_df['submitter_id.samples'].isin(sample_ids)].copy()
+
+    # Find the sample ID column (different names in different hubs)
+    sample_id_col = None
+    for col in ['sampleID', 'sample', 'submitter_id.samples', 'sample_id', '_PATIENT']:
+        if col in metadata_df.columns:
+            sample_id_col = col
+            break
+
+    if sample_id_col is None:
+        # Use first column as sample ID
+        sample_id_col = metadata_df.columns[0]
+        logger.warning("Could not find standard sample ID column, using: %s", sample_id_col)
+
+    logger.info("Using sample ID column: %s", sample_id_col)
+
+    # Filter to samples in expression data
+    metadata_df = metadata_df[metadata_df[sample_id_col].isin(sample_ids)].copy()
 
     if len(metadata_df) == 0:
         logger.warning("No samples overlap between expression and metadata")
         return {}
 
     # Set index to sample ID for easy lookup
-    metadata_df = metadata_df.set_index('submitter_id.samples')
+    metadata_df = metadata_df.set_index(sample_id_col)
 
-    # Filter samples by type
-    tumor_mask = metadata_df[sample_type_col] == "Primary Tumor"
-    normal_mask = metadata_df[sample_type_col] == "Solid Tissue Normal"
+    # Find sample type column
+    sample_type_col_actual = None
+    for col in [sample_type_col, 'sample_type', 'sample_type.samples', '_PATIENT', 'sampleType']:
+        if col in metadata_df.columns:
+            sample_type_col_actual = col
+            break
+
+    if sample_type_col_actual is None:
+        logger.error("Could not find sample type column in metadata")
+        logger.info("Available columns: %s", list(metadata_df.columns))
+        return {}
+
+    logger.info("Using sample type column: %s", sample_type_col_actual)
+
+    # Check unique values to understand the data
+    unique_types = metadata_df[sample_type_col_actual].unique()
+    logger.info("Sample types found: %s", unique_types[:10])  # Show first 10
+
+    # Filter samples by type (handle different naming conventions)
+    tumor_mask = metadata_df[sample_type_col_actual].isin([
+        "Primary Tumor", "Primary solid Tumor", "Tumor", "tumor",
+        "01",  # TCGA sample type code for primary tumor
+    ])
+    normal_mask = metadata_df[sample_type_col_actual].isin([
+        "Solid Tissue Normal", "Normal", "normal", "Normal Tissue",
+        "11",  # TCGA sample type code for normal
+    ])
 
     # Apply subtype filter if specified
     if subtype is not None:
-        if subtype_col not in metadata_df.columns:
-            logger.warning("Subtype column '%s' not found in metadata", subtype_col)
+        # Find subtype column
+        subtype_col_actual = None
+        for col in [subtype_col, 'PAM50Call_RNAseq', 'BRCA_Subtype_PAM50', 'PAM50', 'Subtype']:
+            if col in metadata_df.columns:
+                subtype_col_actual = col
+                break
+
+        if subtype_col_actual is None:
+            logger.warning("Subtype column not found in metadata")
+            logger.info("Available columns: %s", [c for c in metadata_df.columns if 'subtype' in c.lower() or 'pam50' in c.lower()])
             return {}
-        tumor_mask = tumor_mask & (metadata_df[subtype_col] == subtype)
+
+        logger.info("Using subtype column: %s", subtype_col_actual)
+        tumor_mask = tumor_mask & (metadata_df[subtype_col_actual] == subtype)
 
     tumor_samples = metadata_df[tumor_mask].index.tolist()
     normal_samples = metadata_df[normal_mask].index.tolist()
