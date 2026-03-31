@@ -82,25 +82,25 @@ def plot_combined(
     all_y = np.concatenate([y_paired, y_all])
     all_labels = list(df_paired_r["pathway"]) + list(df_all_r["pathway"])
     ax_bars.set_yticks(all_y)
-    ax_bars.set_yticklabels(all_labels, fontsize=11)
+    ax_bars.set_yticklabels(all_labels, fontsize=32)
     ax_bars.set_ylim(-0.8, y_all[-1] + 0.8)
-    ax_bars.tick_params(axis="y", labelsize=11, pad=5)
+    ax_bars.tick_params(axis="y", labelsize=32, pad=5)
 
     ax_bars.xaxis.set_label_position("top")
     ax_bars.xaxis.tick_top()
-    ax_bars.set_xlabel("Z-score", fontsize=13, fontweight="bold")
-    ax_bars.tick_params(axis="x", labelsize=11, top=True, bottom=False)
+    ax_bars.set_xlabel("Z-score", fontsize=26, fontweight="bold")
+    ax_bars.tick_params(axis="x", labelsize=16, top=True, bottom=False)
 
     ax_scatter.set_xlabel(
-        r"$-\log_{10}$(p-value)", fontsize=13, fontweight="bold",
+        r"$-\log_{10}$(p-value)", fontsize=26, fontweight="bold",
     )
     ax_scatter.xaxis.set_label_position("bottom")
     ax_scatter.xaxis.tick_bottom()
-    ax_scatter.tick_params(axis="x", labelsize=11, top=False, bottom=True)
+    ax_scatter.tick_params(axis="x", labelsize=16, top=False, bottom=True)
 
     ax_scatter.legend(
         loc="upper left", bbox_to_anchor=(-0.35, -0.04),
-        fontsize=10, framealpha=0.9, frameon=False,
+        fontsize=16, framealpha=0.9, frameon=False,
     )
     ax_scatter.grid(axis="x", linestyle=":", alpha=0.3)
     ax_bars.grid(False)
