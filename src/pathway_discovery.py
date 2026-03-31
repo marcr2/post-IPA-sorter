@@ -150,23 +150,26 @@ def setup_logging(level: int = logging.INFO) -> None:
 # GATING sources — breast-cancer gene sets from curated disease databases,
 # selected by each database's own disease classification. 
 
-####### THERE IS A BIG ISSUE: THESE DATASETS ARE NOT BREAST-CANCER-SPECIFIC. PLEASE FIGURE OUT A WAY TO EITHER 
-####### SCIENTIFICALLY FIGURE OUT KEYWORDS THAT ARE BREAST-CANCER-SPECIFIC, OR USE CUSTOM TCGA_BRCA DATASETS
+# GATING sources — TCGA-BRCA derived gene sets.
+# These are inherently breast-cancer-specific by construction (derived from
+# BC tumor data), covering all molecular subtypes with expression, mutation,
+# and optionally methylation evidence.
+#
+# NOTE: Set to None to load from pre-built TCGA-BRCA gene sets in
+# data/reference_gene_sets/. If that directory is empty, call
+# build_tcga_brca_gene_sets() first.
 BC_GATING_SOURCES: dict[str, list[str] | None] = {
-    "DisGeNET": None,
-    "GWAS_Catalog_2025": None,
-    "Jensen_DISEASES_Experimental_2025": None,
-    "OMIM_Expanded": None,
+    "TCGA_BRCA_DERIVED": None,  # Loaded from data/reference_gene_sets/*.gmt
 }
 
 # ANNOTATION sources — breast-cancer-specific experimental context.
 # MCF7 libraries are inherently BC-specific (MCF7 is a breast cancer
-# cell line).  GEO disease perturbation sets are selected by disease label.
+# cell line, ER+/PR+/HER2- Luminal A). MSigDB Hallmark provides pathway
+# definitions (not disease associations) for biological context.
 BC_ANNOTATION_SOURCES: dict[str, list[str] | None] = {
     "MCF7_Perturbations_from_GEO_up": None,
     "MCF7_Perturbations_from_GEO_down": None,
-    "Disease_Perturbations_from_GEO_up": None,
-    "Disease_Perturbations_from_GEO_down": None,
+    "MSigDB_Hallmark_2020": None,
 }
 
 def _load_gene_set_sources(
@@ -174,11 +177,31 @@ def _load_gene_set_sources(
     organism: str = "Human",
     label: str = "reference",
 ) -> dict[str, set[str]]:
-    """Download gene-set libraries via gseapy, selecting by disease label where specified."""
+    """Load gene-set libraries from gseapy or local TCGA-BRCA .gmt files.
+
+    For the special library name "TCGA_BRCA_DERIVED", loads gene sets from
+    data/reference_gene_sets/*.gmt instead of querying Enrichr.
+    """
     merged: dict[str, set[str]] = {}
     total_raw = 0
 
     for lib_name, disease_terms in sources.items():
+        # Special handling for TCGA-BRCA derived gene sets
+        if lib_name == "TCGA_BRCA_DERIVED":
+            logger.info("  Loading TCGA-BRCA derived gene sets from local .gmt files...")
+            tcga_sets = _load_tcga_brca_gene_sets()
+            if not tcga_sets:
+                logger.warning("  No TCGA-BRCA gene sets found - run build_tcga_brca_gene_sets() first")
+                continue
+
+            for set_name, genes in tcga_sets.items():
+                merged[set_name] = set(genes)
+
+            logger.info("  TCGA_BRCA_DERIVED: %d gene sets loaded", len(tcga_sets))
+            total_raw += len(tcga_sets)
+            continue
+
+        # Standard Enrichr library loading
         try:
             lib = gseapy.get_library(name=lib_name, organism=organism)
         except Exception:
@@ -208,6 +231,60 @@ def _load_gene_set_sources(
     return merged
 
 
+def _load_tcga_brca_gene_sets() -> dict[str, list[str]]:
+    """Load TCGA-BRCA derived gene sets from local .gmt files.
+
+    Returns
+    -------
+    dict[str, list[str]]
+        Dict mapping gene-set names to gene lists
+    """
+    from pathlib import Path
+
+    gene_sets_dir = Path("data/reference_gene_sets")
+
+    if not gene_sets_dir.exists():
+        logger.warning("Gene sets directory does not exist: %s", gene_sets_dir)
+        return {}
+
+    # Check for manifest
+    manifest_path = gene_sets_dir / "manifest.json"
+    if not manifest_path.exists():
+        logger.warning("No manifest.json found - attempting to build TCGA-BRCA gene sets...")
+        try:
+            from data_acquisition import build_tcga_brca_gene_sets
+            gene_sets = build_tcga_brca_gene_sets(
+                cache_dir="data/tcga_brca",
+                output_dir=str(gene_sets_dir),
+                include_methylation=False,
+                rebuild=False,
+            )
+            return gene_sets
+        except ImportError:
+            logger.error("Could not import build_tcga_brca_gene_sets - install data_acquisition module")
+            return {}
+        except Exception as e:
+            logger.error("Failed to build TCGA-BRCA gene sets: %s", e)
+            return {}
+
+    # Load all .gmt files
+    all_gene_sets = {}
+    for gmt_file in gene_sets_dir.glob("*.gmt"):
+        try:
+            with open(gmt_file) as f:
+                for line in f:
+                    parts = line.strip().split('\t')
+                    if len(parts) < 3:
+                        continue
+                    set_name = parts[0]
+                    genes = parts[2:]  # Skip description field
+                    all_gene_sets[set_name] = genes
+        except Exception as e:
+            logger.warning("Failed to read %s: %s", gmt_file, e)
+
+    return all_gene_sets
+
+
 def _hypergeom_test(
     pathway_genes: set[str],
     reference_set_in_bg: set[str],
@@ -234,10 +311,32 @@ def _run_overlap_tests(
     background_size: int,
     fdr_method: str,
     q_threshold: float,
+    extract_metadata: bool = False,
 ) -> dict[str, Any] | None:
     """Test *pathway_genes* against every set in *reference_in_bg*.
 
     Returns a summary dict if ≥1 significant overlap exists, else None.
+
+    Parameters
+    ----------
+    pathway_genes : set[str]
+        Genes in the pathway being tested
+    reference_in_bg : dict[str, set[str]]
+        Reference gene sets restricted to background
+    background_size : int
+        Total background gene universe size
+    fdr_method : str
+        FDR correction method for multipletests
+    q_threshold : float
+        Q-value threshold for significance
+    extract_metadata : bool, default=False
+        If True, extract subtype and evidence type metadata from TCGA-BRCA set names
+
+    Returns
+    -------
+    dict or None
+        Summary dict with best_set, best_genes, best_q, sig_count, and optionally
+        sig_sets, subtype_coverage, evidence_types
     """
     pvals, set_names, overlaps = [], [], []
 
@@ -251,15 +350,57 @@ def _run_overlap_tests(
         return None
 
     _, qvals, _, _ = multipletests(pvals, method=fdr_method)
-    sig_count = int(np.sum(qvals < q_threshold))
+    sig_mask = qvals < q_threshold
+    sig_count = int(np.sum(sig_mask))
 
     best_idx = int(np.argmin(qvals))
-    return {
+    result = {
         "best_set": set_names[best_idx],
         "best_genes": ", ".join(sorted(overlaps[best_idx])) or pd.NA,
         "best_q": float(qvals[best_idx]),
         "sig_count": sig_count,
     }
+
+    # Extract additional metadata for TCGA-BRCA gating sources
+    if extract_metadata and sig_count > 0:
+        sig_set_names = [set_names[i] for i in range(len(set_names)) if sig_mask[i]]
+        result["sig_sets"] = ";".join(sig_set_names)
+
+        # Extract subtype coverage from set names
+        subtypes = set()
+        evidence_types = set()
+
+        for name in sig_set_names:
+            name_upper = name.upper()
+
+            # Extract subtype
+            if "LUMINAL_A" in name_upper or "LUMA" in name_upper:
+                subtypes.add("luminal_a")
+            elif "LUMINAL_B" in name_upper or "LUMB" in name_upper:
+                subtypes.add("luminal_b")
+            elif "BASAL" in name_upper:
+                subtypes.add("basal")
+            elif "HER2" in name_upper:
+                subtypes.add("her2")
+            elif "TCGA_BRCA_DE_" in name_upper:
+                subtypes.add("pan")
+            elif "TCGA_BRCA_RECURRENT" in name_upper:
+                subtypes.add("pan")
+            elif "TCGA_BRCA_HYPER" in name_upper or "TCGA_BRCA_HYPO" in name_upper:
+                subtypes.add("pan")
+
+            # Extract evidence type
+            if "_DE_" in name_upper or "LUMINAL" in name_upper or "BASAL" in name_upper or "HER2" in name_upper:
+                evidence_types.add("expression")
+            if "MUTATION" in name_upper:
+                evidence_types.add("mutation")
+            if "METH" in name_upper:
+                evidence_types.add("methylation")
+
+        result["subtype_coverage"] = ",".join(sorted(subtypes)) if subtypes else pd.NA
+        result["evidence_types"] = ",".join(sorted(evidence_types)) if evidence_types else pd.NA
+
+    return result
 
 
 def _restrict_to_background(
@@ -330,16 +471,31 @@ def compute_breast_cancer_relevance(
         gate = _run_overlap_tests(
             pathway_genes, gating_in_bg, background_size,
             config.fdr_correction_method, config.overlap_pvalue_threshold,
+            extract_metadata=True,  # Extract subtype and evidence type metadata
         )
 
         record: dict[str, Any] = {"Pathway": pathway_name}
 
         if gate is not None:
+            # New columns (primary)
+            record["bc_relevance_best_qval"] = gate["best_q"]
+            record["bc_relevance_hits"] = gate.get("sig_sets", gate["best_set"])
+            record["subtype_coverage"] = gate.get("subtype_coverage", pd.NA)
+            record["evidence_types"] = gate.get("evidence_types", pd.NA)
+
+            # Old columns (backward compatibility)
             record["Num_Significant_BC_Overlaps"] = gate["sig_count"]
             record["Best_Overlap_Qvalue"] = gate["best_q"]
             record["Best_BC_Reference_Set"] = gate["best_set"]
             record["Best_Overlap_Genes"] = gate["best_genes"]
         else:
+            # New columns
+            record["bc_relevance_best_qval"] = np.nan
+            record["bc_relevance_hits"] = pd.NA
+            record["subtype_coverage"] = pd.NA
+            record["evidence_types"] = pd.NA
+
+            # Old columns
             record["Num_Significant_BC_Overlaps"] = 0
             record["Best_Overlap_Qvalue"] = np.nan
             record["Best_BC_Reference_Set"] = pd.NA
@@ -348,20 +504,32 @@ def compute_breast_cancer_relevance(
         annot = _run_overlap_tests(
             pathway_genes, annot_in_bg, background_size,
             config.fdr_correction_method, config.overlap_pvalue_threshold,
+            extract_metadata=False,  # Annotation sources don't need metadata
         )
         if annot is not None:
+            record["annotation_hits"] = annot.get("sig_sets", annot["best_set"])
             record["Num_Annotation_Overlaps"] = annot["sig_count"]
             record["Best_Annotation_Set"] = annot["best_set"]
         else:
+            record["annotation_hits"] = pd.NA
             record["Num_Annotation_Overlaps"] = 0
             record["Best_Annotation_Set"] = pd.NA
 
         results.append(record)
-        logger.info(
-            "  %s — %d disease-db overlaps, %d annotation overlaps",
-            pathway_name, record["Num_Significant_BC_Overlaps"],
-            record["Num_Annotation_Overlaps"],
-        )
+
+        # Log result with new format
+        bc_hits = record.get("bc_relevance_hits", pd.NA)
+        n_bc_hits = record["Num_Significant_BC_Overlaps"]
+        n_annot_hits = record["Num_Annotation_Overlaps"]
+        subtype = record.get("subtype_coverage", "")
+        evidence = record.get("evidence_types", "")
+
+        log_msg = f"  {pathway_name} — {n_bc_hits} BC overlaps"
+        if n_bc_hits > 0 and subtype and not pd.isna(subtype):
+            log_msg += f" (subtypes: {subtype}; evidence: {evidence})"
+        log_msg += f", {n_annot_hits} annotation overlaps"
+
+        logger.info(log_msg)
 
     overlap_df = pd.DataFrame(results)
     pathway_df = pathway_df.merge(overlap_df, on="Pathway", how="inner")
@@ -700,6 +868,13 @@ _PREFERRED_COLUMN_ORDER = [
     "Epigenetic_Gap_Ratio",
     "Total_General_Citations",
     "Total_Epigenetic_Citations",
+    # New BC relevance columns (primary)
+    "bc_relevance_best_qval",
+    "bc_relevance_hits",
+    "subtype_coverage",
+    "evidence_types",
+    "annotation_hits",
+    # Old BC relevance columns (backward compatibility)
     "Num_Significant_BC_Overlaps",
     "Best_Overlap_Qvalue",
     "Best_BC_Reference_Set",
@@ -710,15 +885,18 @@ _PREFERRED_COLUMN_ORDER = [
 
 
 def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
-    """Filter on Best_Overlap_Qvalue, then sort by Pi_Score desc."""
-    if "Best_Overlap_Qvalue" in pathway_df.columns:
+    """Filter on bc_relevance_best_qval (or Best_Overlap_Qvalue), then sort by Pi_Score desc."""
+    # Use new column if available, fall back to old column for backward compatibility
+    qval_col = "bc_relevance_best_qval" if "bc_relevance_best_qval" in pathway_df.columns else "Best_Overlap_Qvalue"
+
+    if qval_col in pathway_df.columns:
         n_before = len(pathway_df)
         pathway_df = pathway_df[
-            pathway_df["Best_Overlap_Qvalue"].le(0.05)
+            pathway_df[qval_col].le(0.05)
         ].copy()
         logger.info(
-            "Q-value filter: kept %d / %d pathways with Best_Overlap_Qvalue <= 0.05",
-            len(pathway_df), n_before,
+            "Q-value filter: kept %d / %d pathways with %s <= 0.05",
+            len(pathway_df), n_before, qval_col,
         )
 
     sort_cols, ascending = [], []
