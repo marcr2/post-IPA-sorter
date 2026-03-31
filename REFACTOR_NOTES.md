@@ -285,27 +285,40 @@ These should fail to reach q < 0.05:
 - Best_Overlap_Qvalue distribution (expect tighter, more significant)
 - Subtype coverage (which subtypes are represented in hits?)
 
+## Phase 2: Design New Architecture ✅ COMPLETE
+
+See `DESIGN.md` for full architectural specification.
+
+**Summary**:
+- Defined TCGA-BRCA derived gene sets (expression, mutation, methylation)
+- Specified four source categories:
+  - Source A: Pan-cancer DE (TCGA_BRCA_DE_UP/DOWN)
+  - Source B: Subtype-specific DE (8 sets for 4 subtypes)
+  - Source C: Recurrent mutations (TCGA_BRCA_RECURRENT_MUTATIONS)
+  - Source D: Differentially methylated genes (optional)
+- Retained MCF7 and added MSigDB Hallmark as annotation sources
+- Removed all multi-disease databases from gating
+- Designed new output schema with bc_relevance_best_qval, subtype_coverage, evidence_types
+- Planned caching strategy and version tracking
+- Expected gating universe: 30,000+ → 15-20 sets (99.9% reduction)
+
 ## Next Steps
-
-### Phase 2: Design New Architecture
-
-- Define new source config structure
-- Specify TCGA-BRCA gene-set derivation parameters
-- Design metadata schema (tier, subtype, evidence type)
 
 ### Phase 3: Build TCGA-BRCA Module
 
-- Implement data download functions
-- Implement DE, mutation, methylation analysis
-- Write .gmt output
+- Implement data download functions (UCSC Xena, cBioPortal)
+- Implement DE analysis (pydeseq2 or Wilcoxon fallback)
+- Implement mutation frequency computation
+- Implement methylation analysis (optional)
+- Write .gmt output and manifest.json
 - Implement caching and version tracking
 
 ### Phase 4: Update Pipeline Integration
 
-- Replace source dicts
+- Replace BC_GATING_SOURCES and BC_ANNOTATION_SOURCES
 - Update Step 1 output schema
 - Update Step 4 gating logic
-- Add new output columns
+- Add new output columns with backward compatibility
 
 ### Phase 5: Validation
 
