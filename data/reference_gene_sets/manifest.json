@@ -1,0 +1,110 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-03-31T14:20:03.983777",
+  "tcga_brca_data_source": "UCSC_Xena_GDC_hub",
+  "gene_sets": {
+    "TCGA_BRCA_DE_UP": {
+      "n_genes": 536,
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_DE_DOWN": {
+      "n_genes": 1071,
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_LUMINAL_A_UP": {
+      "n_genes": 484,
+      "subtype": "LumA",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_LUMINAL_A_DOWN": {
+      "n_genes": 1095,
+      "subtype": "LumA",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_LUMINAL_B_UP": {
+      "n_genes": 614,
+      "subtype": "LumB",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_LUMINAL_B_DOWN": {
+      "n_genes": 1630,
+      "subtype": "LumB",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_BASAL_UP": {
+      "n_genes": 803,
+      "subtype": "Basal",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_BASAL_DOWN": {
+      "n_genes": 1387,
+      "subtype": "Basal",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_HER2_UP": {
+      "n_genes": 747,
+      "subtype": "Her2",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_HER2_DOWN": {
+      "n_genes": 1461,
+      "subtype": "Her2",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 0.5,
+        "padj": 0.05,
+        "mean_expr": 1.0
+      }
+    },
+    "TCGA_BRCA_RECURRENT_MUTATIONS": {
+      "n_genes": 11,
+      "min_frequency": 0.02,
+      "data_source": "cbioportal_pan_can_atlas_2018"
+    }
+  }
+}

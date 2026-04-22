@@ -1,0 +1,95 @@
+{
+  "version": "1.0.0",
+  "created_at": "2026-03-31T13:59:56.902533",
+  "tcga_brca_data_source": "UCSC_Xena_GDC_hub",
+  "gene_sets": {
+    "TCGA_BRCA_DE_UP": {
+      "n_genes": 2,
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_DE_DOWN": {
+      "n_genes": 5,
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_LUMINAL_A_UP": {
+      "n_genes": 2,
+      "subtype": "LumA",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_LUMINAL_A_DOWN": {
+      "n_genes": 3,
+      "subtype": "LumA",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_LUMINAL_B_UP": {
+      "n_genes": 2,
+      "subtype": "LumB",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_LUMINAL_B_DOWN": {
+      "n_genes": 24,
+      "subtype": "LumB",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_BASAL_UP": {
+      "n_genes": 0,
+      "subtype": "Basal",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_BASAL_DOWN": {
+      "n_genes": 18,
+      "subtype": "Basal",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_HER2_UP": {
+      "n_genes": 2,
+      "subtype": "Her2",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    },
+    "TCGA_BRCA_HER2_DOWN": {
+      "n_genes": 17,
+      "subtype": "Her2",
+      "method": "wilcoxon_rank_sum",
+      "thresholds": {
+        "log2fc": 1.0,
+        "padj": 0.05
+      }
+    }
+  }
+}

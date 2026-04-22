@@ -187,8 +187,10 @@ def compute_de_genes(
     subtype: str | None = None,
     logfc_threshold: float = 1.0,
     padj_threshold: float = 0.05,
+    mean_expression_threshold: float = 10.0,
     sample_type_col: str = "sample_type.samples",
     subtype_col: str = "paper_BRCA_Subtype_PAM50",
+    top_n: int | None = None,
 ) -> dict[str, list[str]]:
     """Compute differentially expressed genes between tumor and normal samples.
 
@@ -210,6 +212,13 @@ def compute_de_genes(
         Minimum |log2FC| for calling a gene DE
     padj_threshold : float, default=0.05
         Adjusted p-value threshold
+    mean_expression_threshold : float, default=10.0
+        Pre-filter genes by mean expression in either group.
+        NOTE: For Xena HiSeqV2 (log2-normalized), a smaller threshold (e.g. 1.0)
+        is more appropriate than a raw-counts threshold.
+    top_n : int | None, default=None
+        If set, cap each of the UP and DOWN lists to this many genes by
+        descending |log2FC| (reduces overly broad DE sets for gating).
     sample_type_col : str
         Column name for sample type in metadata_df
     subtype_col : str
@@ -313,10 +322,10 @@ def compute_de_genes(
     tumor_expr = expression_df[tumor_samples]
     normal_expr = expression_df[normal_samples]
 
-    # Filter low-count genes (keep genes with mean count ≥ 10 in either group)
+    # Filter low-expression genes (keep genes with mean ≥ threshold in either group)
     tumor_mean = tumor_expr.mean(axis=1)
     normal_mean = normal_expr.mean(axis=1)
-    keep_genes = (tumor_mean >= 10) | (normal_mean >= 10)
+    keep_genes = (tumor_mean >= mean_expression_threshold) | (normal_mean >= mean_expression_threshold)
 
     tumor_expr = tumor_expr[keep_genes]
     normal_expr = normal_expr[keep_genes]
@@ -366,6 +375,21 @@ def compute_de_genes(
         (de_results['log2fc'] < -logfc_threshold) &
         (de_results['padj'] < padj_threshold)
     ]['gene'].tolist()
+
+    if top_n is not None and top_n > 0:
+
+        def _take_top_by_abs_fc(genes: list[str]) -> list[str]:
+            if not genes:
+                return genes
+            sub = de_results[de_results["gene"].isin(genes)].copy()
+            if sub.empty:
+                return genes
+            sub = sub.assign(_abs_fc=sub["log2fc"].abs())
+            sub = sub.sort_values("_abs_fc", ascending=False)
+            return sub.head(top_n)["gene"].tolist()
+
+        sig_up = _take_top_by_abs_fc(sig_up)
+        sig_down = _take_top_by_abs_fc(sig_down)
 
     # Build output dict
     if subtype is None:
@@ -426,21 +450,36 @@ def download_tcga_brca_mutations(
     else:
         logger.info("Downloading TCGA-BRCA mutations from cBioPortal API")
 
-        # Get sample list
-        sample_list_url = f"{CBIOPORTAL_API}/sample-lists/{CBIOPORTAL_STUDY}_all"
-        response = requests.get(sample_list_url, timeout=60)
-        response.raise_for_status()
-        sample_list_data = response.json()
-        sample_ids = sample_list_data['sampleIds']
+        # For the REST endpoint used below, cBioPortal expects:
+        #   {"sampleListId": "...", "entrezGeneIds": [..]}
+        # not a raw list of sample IDs.
+        sample_list_id = f"{CBIOPORTAL_STUDY}_all"
 
-        logger.info("  Found %d samples in study", len(sample_ids))
+        # Restrict to key BC drivers so we don't have to enumerate all genes.
+        driver_symbols = [
+            "PIK3CA", "TP53", "CDH1", "GATA3", "MAP3K1", "MAP2K4",
+            "PTEN", "AKT1", "ERBB2", "ESR1", "NCOR1", "TBX3",
+        ]
 
-        # Fetch mutations for all samples
+        entrez_ids: list[int] = []
+        for sym in driver_symbols:
+            r = requests.get(f"{CBIOPORTAL_API}/genes", params={"keyword": sym}, timeout=60)
+            r.raise_for_status()
+            hits = r.json()
+            hit = next((h for h in hits if h.get("hugoGeneSymbol") == sym and isinstance(h.get("entrezGeneId"), int)), None)
+            if hit:
+                entrez_ids.append(int(hit["entrezGeneId"]))
+
+        entrez_ids = sorted(set(entrez_ids))
+        logger.info("  Using sample list: %s", sample_list_id)
+        logger.info("  Driver gene entrez IDs: %d", len(entrez_ids))
+
+        # Fetch mutations for selected driver genes
         mutations_url = f"{CBIOPORTAL_API}/molecular-profiles/{CBIOPORTAL_STUDY}_mutations/mutations/fetch"
 
         payload = {
-            "sampleIds": sample_ids,
-            "projection": "DETAILED",
+            "sampleListId": sample_list_id,
+            "entrezGeneIds": entrez_ids,
         }
 
         headers = {"Content-Type": "application/json"}
@@ -491,6 +530,25 @@ def compute_recurrently_mutated_genes(
             gene_col = col
         if col.lower() in ['sampleid', 'sample_id', 'sample']:
             sample_col = col
+
+    # If the REST endpoint returns only entrezGeneId (no hugoGeneSymbol), map it.
+    if gene_col is None and 'entrezGeneId' in mutations_df.columns:
+        try:
+            entrez_unique = sorted({int(x) for x in mutations_df['entrezGeneId'].dropna().unique().tolist() if str(x).isdigit()})
+            entrez_to_hugo: dict[int, str] = {}
+            for eid in entrez_unique:
+                r = requests.get(f"{CBIOPORTAL_API}/genes/{eid}", timeout=60)
+                if r.status_code == 200:
+                    j = r.json()
+                    sym = j.get("hugoGeneSymbol")
+                    if isinstance(sym, str) and sym:
+                        entrez_to_hugo[eid] = sym
+            if entrez_to_hugo:
+                mutations_df = mutations_df.copy()
+                mutations_df['hugoGeneSymbol'] = mutations_df['entrezGeneId'].map(lambda x: entrez_to_hugo.get(int(x)) if pd.notna(x) else None)
+                gene_col = 'hugoGeneSymbol'
+        except Exception:
+            pass
 
     if gene_col is None or sample_col is None:
         logger.error("Could not find gene or sample column in mutations DataFrame")
@@ -612,6 +670,7 @@ def build_tcga_brca_gene_sets(
     output_dir: str | Path = "data/reference_gene_sets",
     include_methylation: bool = False,
     rebuild: bool = False,
+    de_top_n: int | None = 200,
 ) -> dict[str, list[str]]:
     """Build all TCGA-BRCA derived gene sets.
 
@@ -630,6 +689,9 @@ def build_tcga_brca_gene_sets(
         WARNING: Large download (~2GB+)
     rebuild : bool, default=False
         If True, force re-download and recomputation even if cached
+    de_top_n : int | None, default=200
+        Cap DE UP/DOWN lists to this many genes by |log2FC| (None = no cap).
+        Recorded in manifest for reproducibility.
 
     Returns
     -------
@@ -670,6 +732,7 @@ def build_tcga_brca_gene_sets(
         "version": "1.0.0",
         "created_at": datetime.now().isoformat(),
         "tcga_brca_data_source": "UCSC_Xena_GDC_hub",
+        "de_top_n": de_top_n,
         "gene_sets": {},
     }
 
@@ -683,8 +746,10 @@ def build_tcga_brca_gene_sets(
         expression_df, metadata_df,
         comparison="tumor_vs_normal",
         subtype=None,
-        logfc_threshold=1.0,
+        logfc_threshold=0.5,
         padj_threshold=0.05,
+        mean_expression_threshold=1.0,
+        top_n=de_top_n,
     )
     all_gene_sets.update(de_pan)
 
@@ -692,7 +757,12 @@ def build_tcga_brca_gene_sets(
         manifest_data['gene_sets'][set_name] = {
             "n_genes": len(genes),
             "method": "wilcoxon_rank_sum",
-            "thresholds": {"log2fc": 1.0, "padj": 0.05},
+            "thresholds": {
+                "log2fc": 0.5,
+                "padj": 0.05,
+                "mean_expr": 1.0,
+                "top_n": de_top_n,
+            },
         }
 
     # 3. Compute subtype-specific DE
@@ -705,8 +775,10 @@ def build_tcga_brca_gene_sets(
                 expression_df, metadata_df,
                 comparison="tumor_vs_normal",
                 subtype=subtype,
-                logfc_threshold=1.0,
+                logfc_threshold=0.5,
                 padj_threshold=0.05,
+                mean_expression_threshold=1.0,
+                top_n=de_top_n,
             )
             all_gene_sets.update(de_subtype)
 
@@ -715,7 +787,12 @@ def build_tcga_brca_gene_sets(
                     "n_genes": len(genes),
                     "subtype": subtype,
                     "method": "wilcoxon_rank_sum",
-                    "thresholds": {"log2fc": 1.0, "padj": 0.05},
+                    "thresholds": {
+                        "log2fc": 0.5,
+                        "padj": 0.05,
+                        "mean_expr": 1.0,
+                        "top_n": de_top_n,
+                    },
                 }
         except Exception as e:
             logger.warning("  Failed to analyze %s: %s", subtype, e)

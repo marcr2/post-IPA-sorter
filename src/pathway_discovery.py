@@ -68,6 +68,17 @@ class PipelineConfig:
     species: str = "Human"
     results_dir: str = "results"
 
+    # Step 2 PubMed: pathways with bc_relevance_score > bc_step2_min_score (strict inequality)
+    bc_step2_min_score: float = 5.0
+    bc_q_gate: float = 1e-3
+    bc_k_gate: int = 3  # Lowered from 10 to allow specific, high-quality pathways
+    bc_require_mutation: bool = False
+    bc_w_q: float = 1.0
+    bc_w_k: float = 1.0
+    bc_w_sigcount: float = 0.5
+    bc_w_evidence: float = 0.5
+    bc_w_subtype: float = 0.3
+
     @classmethod
     def from_env(cls) -> PipelineConfig:
         """Build a config from environment variables / .env file."""
@@ -91,6 +102,26 @@ class PipelineConfig:
             kwargs["pi_weight"] = float(v)
         if v := os.getenv("GAP_WEIGHT"):
             kwargs["gap_weight"] = float(v)
+        if v := os.getenv("BC_STEP2_MIN_SCORE"):
+            kwargs["bc_step2_min_score"] = float(v)
+        elif v := os.getenv("BC_RELEVANCE_SCORE_THRESHOLD"):
+            kwargs["bc_step2_min_score"] = float(v)
+        if v := os.getenv("BC_Q_GATE"):
+            kwargs["bc_q_gate"] = float(v)
+        if v := os.getenv("BC_K_GATE"):
+            kwargs["bc_k_gate"] = int(v)
+        if v := os.getenv("BC_REQUIRE_MUTATION"):
+            kwargs["bc_require_mutation"] = v.strip().lower() in ("1", "true", "yes", "y")
+        if v := os.getenv("BC_W_Q"):
+            kwargs["bc_w_q"] = float(v)
+        if v := os.getenv("BC_W_K"):
+            kwargs["bc_w_k"] = float(v)
+        if v := os.getenv("BC_W_SIGCOUNT"):
+            kwargs["bc_w_sigcount"] = float(v)
+        if v := os.getenv("BC_W_EVIDENCE"):
+            kwargs["bc_w_evidence"] = float(v)
+        if v := os.getenv("BC_W_SUBTYPE"):
+            kwargs["bc_w_subtype"] = float(v)
 
         return cls(**kwargs)
 
@@ -100,7 +131,7 @@ def validate_inputs(
     beta_matrix: pd.DataFrame | None = None,
     probe_gene_map: pd.DataFrame | None = None,
 ) -> None:
-    """Check DataFrame schemas and value ranges, raising ValueError on failure."""
+    """Check DataFrame schemas and basic matrix sanity, raising ValueError on failure."""
     required_cols = {"Pathway", "Genes"}
     missing = required_cols - set(pathway_df.columns)
     if missing:
@@ -117,10 +148,12 @@ def validate_inputs(
 
     if beta_matrix is not None:
         vals = beta_matrix.select_dtypes(include=[np.number])
-        if vals.size > 0 and (vals.min().min() < -0.01 or vals.max().max() > 1.01):
-            raise ValueError(
-                "Beta matrix contains values outside the expected [0, 1] range"
-            )
+        if vals.size > 0:
+            arr = vals.to_numpy(dtype=float, copy=False)
+            if np.isinf(arr).any():
+                raise ValueError(
+                    "Beta matrix contains non-finite (+/-inf) values in numeric columns"
+                )
 
     if probe_gene_map is not None:
         required_map_cols = {"Probe", "Gene"}
@@ -335,16 +368,19 @@ def _run_overlap_tests(
     Returns
     -------
     dict or None
-        Summary dict with best_set, best_genes, best_q, sig_count, and optionally
-        sig_sets, subtype_coverage, evidence_types
+        Summary dict with best_set, best_genes, best_q, sig_count, best_k,
+        best_set_size, pathway_size_bg, and when sig_count > 0 sig_k_max,
+        sig_k_sum; with extract_metadata and sig_count > 0 also sig_sets,
+        subtype_coverage, evidence_types
     """
-    pvals, set_names, overlaps = [], [], []
+    pvals, set_names, overlaps, overlap_ks = [], [], [], []
 
     for set_name, gene_set_bg in reference_in_bg.items():
         k, pval = _hypergeom_test(pathway_genes, gene_set_bg, background_size)
         pvals.append(pval)
         set_names.append(set_name)
         overlaps.append(pathway_genes & gene_set_bg)
+        overlap_ks.append(k)
 
     if not pvals:
         return None
@@ -354,12 +390,21 @@ def _run_overlap_tests(
     sig_count = int(np.sum(sig_mask))
 
     best_idx = int(np.argmin(qvals))
+    best_k = int(overlap_ks[best_idx])
     result = {
         "best_set": set_names[best_idx],
         "best_genes": ", ".join(sorted(overlaps[best_idx])) or pd.NA,
         "best_q": float(qvals[best_idx]),
         "sig_count": sig_count,
+        "best_k": best_k,
+        "best_set_size": len(reference_in_bg[set_names[best_idx]]),
+        "pathway_size_bg": len(pathway_genes),
     }
+
+    if sig_count > 0:
+        sig_ks = [overlap_ks[i] for i in range(len(overlap_ks)) if sig_mask[i]]
+        result["sig_k_max"] = int(max(sig_ks))
+        result["sig_k_sum"] = int(sum(sig_ks))
 
     # Extract additional metadata for TCGA-BRCA gating sources
     if extract_metadata and sig_count > 0:
@@ -418,6 +463,58 @@ def _restrict_to_background(
     return restricted
 
 
+def _csv_field_tokens(val: Any) -> set[str]:
+    if val is None or (isinstance(val, (float, np.floating)) and np.isnan(val)):
+        return set()
+    try:
+        if pd.isna(val):
+            return set()
+    except (TypeError, ValueError):
+        pass
+    s = str(val).strip()
+    if not s:
+        return set()
+    return {x.strip() for x in s.split(",") if x.strip()}
+
+
+def compute_bc_relevance_score_and_pass(
+    gate: dict[str, Any] | None,
+    config: PipelineConfig,
+) -> tuple[float, bool]:
+    """Composite BC relevance score and strict pass flag for Step 2 gating."""
+    if gate is None:
+        return 0.0, False
+
+    best_q = float(gate["best_q"])
+    best_k = int(gate.get("best_k", 0))
+    sig_count = int(gate["sig_count"])
+    evidence = _csv_field_tokens(gate.get("evidence_types"))
+    subtype_n = len(_csv_field_tokens(gate.get("subtype_coverage")))
+
+    q_safe = max(best_q, 1e-300)
+    s_q = float(-np.log10(q_safe))
+    k_gate = max(config.bc_k_gate, 1)
+    s_k = min(best_k / k_gate, 3.0)
+
+    score = (
+        config.bc_w_q * s_q
+        + config.bc_w_k * s_k
+        + config.bc_w_sigcount * float(sig_count)
+        + config.bc_w_evidence * float(len(evidence))
+        + config.bc_w_subtype * float(subtype_n)
+    )
+
+    pass_q = best_q <= config.bc_q_gate
+    pass_k = best_k >= config.bc_k_gate
+    pass_expr = "expression" in evidence
+    pass_mut = (not config.bc_require_mutation) or ("mutation" in evidence)
+    # Pathway must have at least one evidence type (expression OR mutation)
+    pass_evidence = pass_expr or pass_mut
+    passed = pass_q and pass_k and pass_evidence and sig_count > 0
+
+    return score, passed
+
+
 def compute_breast_cancer_relevance(
     pathway_df: pd.DataFrame,
     probe_gene_map: pd.DataFrame,
@@ -425,10 +522,11 @@ def compute_breast_cancer_relevance(
 ) -> pd.DataFrame:
     """Step 1: test pathways for disease-database overlap, annotate with broader context.
 
-    Gating sources (curated disease–gene databases) are tested and the number
-    of significant overlaps is logged for context, but pathways are **not**
-    filtered based on overlap count.  Annotation sources (hallmarks, MCF7
-    perturbations, oncogenic signatures) are tested separately and recorded.
+    Gating sources (TCGA-BRCA derived sets) drive ``bc_relevance_score`` and
+    ``bc_relevance_pass`` (strict q/k/evidence gates). All pathways with genes
+    in the background are retained in the table. Step 2 (PubMed) runs only on
+    pathways with ``bc_relevance_score > bc_step2_min_score`` (default 5).
+    Annotation sources are tested and recorded without affecting the composite score.
 
     Only pathways with no gene list or no genes in the background are removed.
     """
@@ -482,6 +580,13 @@ def compute_breast_cancer_relevance(
             record["bc_relevance_hits"] = gate.get("sig_sets", gate["best_set"])
             record["subtype_coverage"] = gate.get("subtype_coverage", pd.NA)
             record["evidence_types"] = gate.get("evidence_types", pd.NA)
+            record["bc_relevance_best_k"] = gate.get("best_k", 0)
+            record["bc_relevance_best_set_size"] = gate.get("best_set_size", 0)
+            record["bc_relevance_pathway_genes_bg"] = gate.get("pathway_size_bg", len(pathway_genes))
+
+            bc_score, bc_pass = compute_bc_relevance_score_and_pass(gate, config)
+            record["bc_relevance_score"] = bc_score
+            record["bc_relevance_pass"] = bc_pass
 
             # Old columns (backward compatibility)
             record["Num_Significant_BC_Overlaps"] = gate["sig_count"]
@@ -494,6 +599,11 @@ def compute_breast_cancer_relevance(
             record["bc_relevance_hits"] = pd.NA
             record["subtype_coverage"] = pd.NA
             record["evidence_types"] = pd.NA
+            record["bc_relevance_best_k"] = 0
+            record["bc_relevance_best_set_size"] = 0
+            record["bc_relevance_pathway_genes_bg"] = len(pathway_genes)
+            record["bc_relevance_score"] = 0.0
+            record["bc_relevance_pass"] = False
 
             # Old columns
             record["Num_Significant_BC_Overlaps"] = 0
@@ -528,6 +638,10 @@ def compute_breast_cancer_relevance(
         if n_bc_hits > 0 and subtype and not pd.isna(subtype):
             log_msg += f" (subtypes: {subtype}; evidence: {evidence})"
         log_msg += f", {n_annot_hits} annotation overlaps"
+        log_msg += (
+            f" | bc_score={record.get('bc_relevance_score', 0):.3f} "
+            f"pass={record.get('bc_relevance_pass', False)}"
+        )
 
         logger.info(log_msg)
 
@@ -851,30 +965,36 @@ def compute_comethylation(
 # Step 4 — Integration, ranking, export
 # ═══════════════════════════════════════════════════════════════════════
 
-_PREFERRED_COLUMN_ORDER = [
+# Primary columns in ranking CSV (see integrate_and_rank)
+_LEAD_RANKING_COLUMNS = [
     "Final_Rank",
     "Pathway",
-    "Genes",
-    # Scores first
     "Pi_Score",
+    "q_value",
+    "bc_relevance_score",
     "Discovery_Score",
+    "Genes",
+]
+
+_TAIL_COLUMN_ORDER = [
     "Mean_Absolute_Correlation",
     "Median_Absolute_Correlation",
     "Min_Pairwise_Correlation",
     "Num_Strong_Pairs",
     "Cohesion_Status",
-    # P/Q-values after scores
     "Cohesion_Pvalue",
     "Epigenetic_Gap_Ratio",
     "Total_General_Citations",
     "Total_Epigenetic_Citations",
-    # New BC relevance columns (primary)
+    "bc_relevance_pass",
     "bc_relevance_best_qval",
+    "bc_relevance_best_k",
+    "bc_relevance_best_set_size",
+    "bc_relevance_pathway_genes_bg",
     "bc_relevance_hits",
     "subtype_coverage",
     "evidence_types",
     "annotation_hits",
-    # Old BC relevance columns (backward compatibility)
     "Num_Significant_BC_Overlaps",
     "Best_Overlap_Qvalue",
     "Best_BC_Reference_Set",
@@ -885,8 +1005,7 @@ _PREFERRED_COLUMN_ORDER = [
 
 
 def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
-    """Filter on bc_relevance_best_qval (or Best_Overlap_Qvalue), then sort by Pi_Score desc."""
-    # Use new column if available, fall back to old column for backward compatibility
+    """Filter on BC overlap q <= 0.05, sort by Pi_Score then bc_relevance_score, apply ranking column order."""
     qval_col = "bc_relevance_best_qval" if "bc_relevance_best_qval" in pathway_df.columns else "Best_Overlap_Qvalue"
 
     if qval_col in pathway_df.columns:
@@ -899,23 +1018,48 @@ def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
             len(pathway_df), n_before, qval_col,
         )
 
+    if "Pi_Score" not in pathway_df.columns:
+        pathway_df = pathway_df.copy()
+        pathway_df["Pi_Score"] = np.nan
+
+    if "bc_relevance_best_qval" in pathway_df.columns:
+        pathway_df = pathway_df.copy()
+        pathway_df["q_value"] = pathway_df["bc_relevance_best_qval"]
+    elif "Best_Overlap_Qvalue" in pathway_df.columns:
+        pathway_df = pathway_df.copy()
+        pathway_df["q_value"] = pathway_df["Best_Overlap_Qvalue"]
+    else:
+        pathway_df = pathway_df.copy()
+        pathway_df["q_value"] = np.nan
+
     sort_cols, ascending = [], []
     if "Pi_Score" in pathway_df.columns:
         sort_cols.append("Pi_Score")
         ascending.append(False)
-    if "Discovery_Score" in pathway_df.columns:
+    if "bc_relevance_score" in pathway_df.columns:
+        sort_cols.append("bc_relevance_score")
+        ascending.append(False)
+    elif "Discovery_Score" in pathway_df.columns:
         sort_cols.append("Discovery_Score")
         ascending.append(False)
 
     if sort_cols:
         pathway_df = pathway_df.sort_values(sort_cols, ascending=ascending)
+        logger.info(
+            "Rank sort order: %s (all descending)",
+            ", ".join(sort_cols),
+        )
 
     pathway_df = pathway_df.reset_index(drop=True)
     pathway_df["Final_Rank"] = pathway_df.index + 1
 
-    ordered = [c for c in _PREFERRED_COLUMN_ORDER if c in pathway_df.columns]
-    remaining = [c for c in pathway_df.columns if c not in ordered]
-    pathway_df = pathway_df[ordered + remaining]
+    lead = [c for c in _LEAD_RANKING_COLUMNS if c in pathway_df.columns]
+    tail_pref = [c for c in _TAIL_COLUMN_ORDER if c in pathway_df.columns]
+    seen = set(lead)
+    tail_pref = [c for c in tail_pref if c not in seen]
+    seen.update(tail_pref)
+    remaining = [c for c in pathway_df.columns if c not in seen]
+    pathway_df = pathway_df[lead + tail_pref + remaining]
 
     return pathway_df
 
@@ -971,8 +1115,10 @@ def run_pipeline(
     config : PipelineConfig, optional
         Pipeline parameters; uses defaults if not provided.
     beta_matrix : DataFrame, optional
-        Probes × samples, values in [0, 1]. Required for Step 3
-        (co-methylation). If *None*, Step 3 is skipped.
+        Probes × samples. May be Illumina **β** in ``[0, 1]`` or **Δβ** (signed
+        differences); Step 3 uses correlations on these values. Non-finite
+        ``inf`` values are rejected; ``NaN`` is allowed. If *None*, Step 3 is
+        skipped.
     source_label : str, optional
         Label appended to output filenames (e.g. ``"paired"`` or ``"np"``).
 
@@ -992,10 +1138,44 @@ def run_pipeline(
     logger.info("=" * 60)
     pathway_df = compute_breast_cancer_relevance(pathway_df, probe_gene_map, config)
 
+    eligible = pathway_df["bc_relevance_score"] > config.bc_step2_min_score
+    n_kept = int(eligible.sum())
+    logger.info(
+        "Step 2 gating: kept %d/%d pathways with bc_relevance_score > %s",
+        n_kept,
+        len(pathway_df),
+        config.bc_step2_min_score,
+    )
+
     logger.info("=" * 60)
     logger.info("Step 2 — PubMed literature gap mining")
     logger.info("=" * 60)
-    pathway_df, audit_df = compute_epigenetic_gap(pathway_df, config)
+    sub = pathway_df.loc[eligible].copy()
+    gap_cols = [
+        "Discovery_Score",
+        "Epigenetic_Gap_Ratio",
+        "Total_General_Citations",
+        "Total_Epigenetic_Citations",
+    ]
+    if sub.empty:
+        audit_df = pd.DataFrame(
+            columns=[
+                "Pathway",
+                "Gene",
+                "General_BC_Citations",
+                "Epigenetic_BC_Citations",
+            ]
+        )
+        for col in gap_cols:
+            pathway_df[col] = np.nan
+        logger.info("Step 2 — no eligible pathways; gap columns set to NaN")
+    else:
+        sub_scored, audit_df = compute_epigenetic_gap(sub, config)
+        pathway_df = pathway_df.merge(
+            sub_scored[["Pathway"] + gap_cols],
+            on="Pathway",
+            how="left",
+        )
 
     if beta_matrix is not None:
         logger.info("=" * 60)
