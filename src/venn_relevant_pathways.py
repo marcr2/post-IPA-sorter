@@ -36,10 +36,11 @@ def load_pathway_sets(
     return dict(sets)
 
 
-def main() -> None:
-    csv_path = "output/relevant_pathways_combined.csv"
+def main(out_dir: str | Path = "output") -> None:
+    out_dir = Path(out_dir)
+    csv_path = str(out_dir / "relevant_pathways_combined.csv")
     if not Path(csv_path).exists():
-        csv_path = "output/all_stat_sig_pathways.csv"
+        csv_path = str(out_dir / "all_stat_sig_pathways.csv")
     sets = load_pathway_sets(csv_path)
 
     a = sets.get("ny_np_strict", set()) or sets.get("dmp_ny_np_strict", set())
@@ -72,8 +73,8 @@ def main() -> None:
             lbl.set_fontweight("bold")
 
     fig.tight_layout()
-    output = "output/relevant_pathways_venn.png"
-    fig.savefig(output, dpi=300, bbox_inches="tight")
+    output = out_dir / "relevant_pathways_venn.png"
+    fig.savefig(str(output), dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Venn diagram saved to {output}")
 

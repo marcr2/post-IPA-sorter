@@ -66,7 +66,10 @@ class PipelineConfig:
     gap_weight: float = 1.0
 
     species: str = "Human"
-    results_dir: str = "results"
+    # Discovery outputs directory (ranking CSVs, etc.)
+    results_dir: str = "output"
+    # Shared on-disk cache directory (kept stable across runs)
+    cache_dir: str = "output/cache"
 
     # Step 2 PubMed: pathways with bc_relevance_score > bc_step2_min_score (strict inequality)
     bc_step2_min_score: float = 5.0
@@ -102,6 +105,10 @@ class PipelineConfig:
             kwargs["pi_weight"] = float(v)
         if v := os.getenv("GAP_WEIGHT"):
             kwargs["gap_weight"] = float(v)
+        if v := os.getenv("RESULTS_DIR"):
+            kwargs["results_dir"] = v
+        if v := os.getenv("CACHE_DIR"):
+            kwargs["cache_dir"] = v
         if v := os.getenv("BC_STEP2_MIN_SCORE"):
             kwargs["bc_step2_min_score"] = float(v)
         elif v := os.getenv("BC_RELEVANCE_SCORE_THRESHOLD"):
@@ -757,7 +764,7 @@ def compute_epigenetic_gap(
 
     Returns (updated pathway_df, per_gene_audit_df).
     """
-    cache = PubMedCache(Path(config.results_dir) / "cache")
+    cache = PubMedCache(Path(config.cache_dir))
     gene_records: list[dict[str, Any]] = []
     pathway_records: list[dict[str, Any]] = []
 

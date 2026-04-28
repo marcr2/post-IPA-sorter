@@ -5,6 +5,7 @@ import queue
 import threading
 import time
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Callable
 
@@ -12,6 +13,8 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from . import pipeline
+
+GENE_REF_DEFAULT_PATH = Path("input/post-filter-inputs/pathway_df_with_sources.tsv")
 
 
 @dataclass
@@ -48,7 +51,8 @@ class GuiApp(tk.Tk):
 
         self._csv_paths: list[Path] = []
         self._out_dir = Path("output")
-        self._results_dir = Path("results")
+        self._results_dir = Path("output")
+        self._last_run_name: str | None = None
 
         self._discovery_pathway_df: Path | None = None
         self._discovery_probe_map: Path | None = None
@@ -62,6 +66,7 @@ class GuiApp(tk.Tk):
 
         self._build_ui()
         self._install_logging_bridge()
+        self._prefill_discovery_pathway()
         self.after(80, self._drain_events)
 
     # ──────────────────────────────────────────────────────────────────────
@@ -115,9 +120,15 @@ class GuiApp(tk.Tk):
 
         ttk.Label(disc, text="Pathway TSV (needs Pathway + Genes columns):").grid(row=0, column=0, sticky="w")
         ttk.Entry(disc, textvariable=self._disc_pathway_var).grid(row=0, column=1, sticky="ew", padx=(6, 6))
-        ttk.Button(disc, text="Browse…", command=self._browse_disc_pathway).grid(row=0, column=2, sticky="e")
+        pw_btns = ttk.Frame(disc)
+        pw_btns.grid(row=0, column=2, sticky="e")
+        ttk.Button(pw_btns, text="Browse…", command=self._browse_disc_pathway).grid(row=0, column=0)
+        self._build_ref_btn = ttk.Button(
+            pw_btns, text="Auto-build…", command=self._build_gene_reference
+        )
+        self._build_ref_btn.grid(row=0, column=1, padx=(6, 0))
 
-        ttk.Label(disc, text="Probe→gene map TSV (Probe, Gene):").grid(row=1, column=0, sticky="w", pady=(6, 0))
+        ttk.Label(disc, text="Probe→gene map CSV/TSV (Probe, Gene):").grid(row=1, column=0, sticky="w", pady=(6, 0))
         ttk.Entry(disc, textvariable=self._disc_probe_var).grid(row=1, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
         ttk.Button(disc, text="Browse…", command=self._browse_disc_probe).grid(row=1, column=2, sticky="e", pady=(6, 0))
 
@@ -233,10 +244,83 @@ class GuiApp(tk.Tk):
             self._discovery_pathway_df = Path(p)
             self._disc_pathway_var.set(str(self._discovery_pathway_df))
 
+    def _prefill_discovery_pathway(self) -> None:
+        """If the default gene-reference TSV already exists, prefill the field."""
+        if self._disc_pathway_var.get().strip():
+            return
+        if GENE_REF_DEFAULT_PATH.is_file():
+            resolved = GENE_REF_DEFAULT_PATH.resolve()
+            self._disc_pathway_var.set(str(resolved))
+            self._discovery_pathway_df = resolved
+
+    def _build_gene_reference(self) -> None:
+        """Run src.build_gene_reference in a worker thread and auto-fill the field."""
+        if self._worker and self._worker.is_alive():
+            messagebox.showinfo("Busy", "A run is already in progress.")
+            return
+
+        ipa_paths = [Path(p) for p in self._csv_paths]
+
+        self._cancel.clear()
+        self._progress.start(12)
+        self._build_ref_btn.configure(state="disabled")
+
+        def _work() -> None:
+            try:
+                from .build_gene_reference import (
+                    GENE_REFERENCE_PATH,
+                    build_gene_reference,
+                )
+
+                if ipa_paths:
+                    self._events.put(
+                        (
+                            "structured",
+                            "[info] Auto-building gene reference from "
+                            f"{len(ipa_paths)} selected IPA CSV(s) → "
+                            f"{GENE_REFERENCE_PATH}\n",
+                        )
+                    )
+                else:
+                    self._events.put(
+                        (
+                            "structured",
+                            f"[info] Auto-building gene reference → {GENE_REFERENCE_PATH}\n",
+                        )
+                    )
+                out = build_gene_reference(
+                    out_path=GENE_REFERENCE_PATH,
+                    ipa_paths=ipa_paths or None,
+                )
+                resolved = Path(out).resolve()
+                self._events.put(("ui", f"disc_pathway|{resolved}"))
+                self._events.put(("structured", f"[ok] Built gene reference: {resolved}\n"))
+            except FileNotFoundError as exc:
+                self._events.put(
+                    (
+                        "structured",
+                        "[error] Auto-build could not find a pathway source:\n"
+                        f"{exc}\n",
+                    )
+                )
+            except Exception as exc:  # noqa: BLE001
+                self._events.put(
+                    ("structured", f"[error] Gene reference build failed: {exc}\n")
+                )
+            finally:
+                self._events.put(("ui", "build_ref_done"))
+                self._events.put(("ui", "run_finished"))
+
+        self._worker = threading.Thread(target=_work, daemon=True)
+        self._worker.start()
+
     def _browse_disc_probe(self) -> None:
         p = filedialog.askopenfilename(
-            title="Select probe→gene map TSV",
-            filetypes=[("TSV files", "*.tsv *.tab"), ("All files", "*.*")],
+            title="Select probe→gene map (CSV/TSV)",
+            filetypes=[
+                ("CSV/TSV files", "*.csv *.tsv *.tab"),
+                ("All files", "*.*"),
+            ],
         )
         if p:
             self._discovery_probe_map = Path(p)
@@ -260,6 +344,33 @@ class GuiApp(tk.Tk):
     # ──────────────────────────────────────────────────────────────────────
     # Actions
     # ──────────────────────────────────────────────────────────────────────
+    def _new_run_name(self, analysis_tag: str) -> str:
+        ts = datetime.now().strftime("%Y-%m-%d_%H%M%S_%f")
+        safe_tag = analysis_tag.strip().replace(" ", "-").replace("/", "-")
+        return f"{ts}_{safe_tag}"
+
+    def _prepare_run_dirs(self, which: str) -> None:
+        analysis_tag = {
+            "step1": "1",
+            "step2": "2",
+            "all": "all",
+            "all_full": "all",
+            "discovery": "discovery-only",
+        }.get(which, which)
+
+        run_name = self._new_run_name(analysis_tag)
+        self._last_run_name = run_name
+
+        # Always keep outputs/results separated, but share the same run folder name.
+        self._out_dir = Path("output") / run_name
+        base_results = Path(self._results_dir_var.get().strip() or "output")
+        self._results_dir = base_results / run_name
+
+        # Ensure folders exist up-front so "Open folder" works immediately.
+        self._out_dir.mkdir(parents=True, exist_ok=True)
+        self._results_dir.mkdir(parents=True, exist_ok=True)
+        self._results_dir_var.set(str(self._results_dir))
+
     def _start(self, which: str) -> None:
         if self._worker and self._worker.is_alive():
             messagebox.showinfo("Busy", "A run is already in progress.")
@@ -297,6 +408,7 @@ class GuiApp(tk.Tk):
                 messagebox.showerror("Input required", "Please select a probe→gene map TSV for the Discovery pipeline.")
                 return
 
+        self._prepare_run_dirs(which)
         self._cancel.clear()
         self._set_steps_pending()
         self._progress.start(12)
@@ -538,6 +650,8 @@ class GuiApp(tk.Tk):
                     text_var.set(text)
                 elif kind == "ui" and payload == "run_finished":
                     self._progress.stop()
+                elif kind == "ui" and payload == "build_ref_done":
+                    self._build_ref_btn.configure(state="normal")
                 elif kind == "ui" and payload.startswith("disc_pathway|"):
                     _, path = payload.split("|", 1)
                     if path.strip():

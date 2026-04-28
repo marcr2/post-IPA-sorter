@@ -208,6 +208,7 @@ def run_step2(
     """Step 2: combined CSV + Venn (multi-input), or discovery CSV only (single-input)."""
     from .build_combined_csv import build_combined_csv
     from . import venn_relevant_pathways
+    from . import zscore_pvalue_barplot
 
     started = time.time()
     outputs: dict[str, Path] = {}
@@ -234,9 +235,18 @@ def run_step2(
                 relevant_pathways_path=rel_pathways,
                 output_csv=combined_csv,
             )
-            venn_relevant_pathways.main()
+            venn_relevant_pathways.main(out_dir=out_dir)
             outputs["relevant_pathways_combined"] = combined_csv
             outputs["relevant_pathways_venn"] = out_dir / "relevant_pathways_venn.png"
+
+            # Z-score barplot from Step 1/2 overlapping pathways (no legacy input files).
+            overlapping = out_dir / "overlapping_stat_sig_pathways.csv"
+            if overlapping.is_file():
+                out_plot = out_dir / "zscore_pvalue_barplot.png"
+                zscore_pvalue_barplot.main(input_path=str(overlapping), output_path=str(out_plot))
+                outputs["zscore_pvalue_barplot"] = out_plot
+            else:
+                logger.info("Skipping z-score barplot (missing %s).", overlapping)
             ok = True
     except Exception:
         logger.exception("Step 2 failed")
@@ -307,20 +317,81 @@ def _normalize_pathway_df(df: "object") -> "object":
     return df
 
 
-def _normalize_probe_gene_map(df: "object") -> "object":
-    """Normalize probe→gene map schema and clean missing genes."""
+def _normalize_probe_gene_map(
+    df: "object",
+    *,
+    entrez_email: str | None = None,
+    entrez_api_key: str | None = None,
+) -> "object":
+    """Normalize probe→gene map schema and clean missing genes.
+
+    Accepts CSV/TSV inputs with either ``Probe``/``Gene`` or ``probe``/``gene``
+    columns (case-insensitive). If the ``Gene`` column contains Entrez IDs
+    (numeric tokens), converts them to HGNC symbols via NCBI Entrez.
+    """
     import pandas as pd
 
     if not isinstance(df, pd.DataFrame):
         return df
 
-    # Clean blank/whitespace genes to NA so downstream dropna() works as intended.
-    if "Gene" in df.columns:
-        # Use pandas' NA-aware string dtype; `.str.*` ops skip NA safely.
-        gene = df["Gene"].astype("string")
-        gene = gene.str.strip()
-        gene = gene.replace({"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA, "<NA>": pd.NA})
-        df["Gene"] = gene
+    # Canonicalize column names case-insensitively (probe→Probe, gene→Gene).
+    lower_map = {str(c).strip().lower(): c for c in df.columns}
+    rename: dict[str, str] = {}
+    if "Probe" not in df.columns and "probe" in lower_map:
+        rename[lower_map["probe"]] = "Probe"
+    if "Gene" not in df.columns and "gene" in lower_map:
+        rename[lower_map["gene"]] = "Gene"
+    if rename:
+        df = df.rename(columns=rename)
+
+    if "Gene" not in df.columns:
+        return df
+
+    gene = df["Gene"].astype("string")
+    gene = gene.str.strip()
+    gene = gene.replace(
+        {"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA, "<NA>": pd.NA}
+    )
+    df["Gene"] = gene
+
+    non_na = gene.dropna()
+    if non_na.empty:
+        return df
+
+    is_numeric = non_na.str.match(r"^\d+$")
+    frac_numeric = float(is_numeric.mean())
+    if frac_numeric >= 0.5:
+        import os
+
+        from .build_pathway_df import convert_entrez_to_symbols
+
+        email = entrez_email or os.getenv("ENTREZ_EMAIL", "") or "anonymous@example.com"
+        api_key = entrez_api_key or os.getenv("ENTREZ_API_KEY") or None
+        numeric_ids = sorted(set(non_na[is_numeric].tolist()))
+        logger.info(
+            "Probe→gene map: %d/%d values look like Entrez IDs; "
+            "converting to HGNC symbols via NCBI Entrez (%d unique).",
+            int(is_numeric.sum()),
+            len(non_na),
+            len(numeric_ids),
+        )
+        symbol_map = convert_entrez_to_symbols(numeric_ids, email, api_key)
+
+        def _map(v: object) -> object:
+            if isinstance(v, str) and v.isdigit():
+                return symbol_map.get(v, pd.NA)
+            return v
+
+        df["Gene"] = df["Gene"].map(_map)
+        converted = int(
+            df["Gene"]
+            .astype("string")
+            .dropna()
+            .map(lambda s: not s.isdigit())
+            .sum()
+        )
+        logger.info("  %d rows now carry HGNC symbols", converted)
+
     return df
 
 
@@ -358,7 +429,7 @@ def _normalize_beta_matrix(df: "object") -> "object | None":
 def run_discovery(
     pathway_df_path: str | Path,
     probe_gene_map_path: str | Path,
-    results_dir: str | Path = Path("results"),
+    results_dir: str | Path = Path("output"),
     entrez_email: str | None = None,
     entrez_api_key: str | None = None,
     beta_matrix_path: str | Path | None = None,
@@ -377,7 +448,11 @@ def run_discovery(
             raise FileNotFoundError(f"Missing probe→gene map TSV: {probe_gene_map_path}")
 
         pathway_df = _normalize_pathway_df(_read_table(pathway_df_path))
-        probe_gene_map = _normalize_probe_gene_map(_read_table(probe_gene_map_path))
+        probe_gene_map = _normalize_probe_gene_map(
+            _read_table(probe_gene_map_path),
+            entrez_email=entrez_email,
+            entrez_api_key=entrez_api_key,
+        )
 
         beta_matrix = None
         if beta_matrix_path is not None:
@@ -411,7 +486,7 @@ def run_discovery(
     out_dir = Path(results_dir)
     outputs = {
         "ranking_csv": out_dir / f"pathway_discovery_ranking{('_' + source_label) if source_label else ''}.csv",
-        "cache_dir": out_dir / "cache",
+        "cache_dir": Path(cfg.cache_dir),
     }
     metrics = {"ranked_pathways": n_out}
     return StepResult(

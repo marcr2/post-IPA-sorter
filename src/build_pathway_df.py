@@ -289,6 +289,17 @@ def main() -> None:
         logger.info("  %s: %d pathways pass filters", label, len(df))
 
     # ── Step 2: resolve gene lists (reference first, gseapy fallback) ──
+    if not GENE_REFERENCE_PATH.exists():
+        from src.build_gene_reference import build_gene_reference
+
+        logger.info("Gene reference missing; building %s …", GENE_REFERENCE_PATH)
+        try:
+            build_gene_reference(out_path=GENE_REFERENCE_PATH)
+        except FileNotFoundError as exc:
+            logger.warning(
+                "Could not auto-build gene reference (%s); continuing with gseapy fallback only.",
+                exc,
+            )
     gene_ref = load_gene_reference(GENE_REFERENCE_PATH)
 
     all_pathways: set[str] = set()
