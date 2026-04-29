@@ -1,9 +1,30 @@
 """DMP Data Matcher — identify intersecting pathways across CSV datasets.
 
-Reads 1–3 CSV/TSV IPA exports, computes set intersections (for one file the
-intersection is the full pathway set), writes ``stat_significant_pathways.csv``
-(Pathway, Z-score, P-value; sorted by |Z-score|), and for 2–3 files also writes
-auxiliary CSVs and Venn diagrams.
+Reads 1–3 CSV/TSV IPA exports, p-filters each, then emits two branches:
+
+  * ``z-scores`` — strict subset: rows with a numeric Activation z-score and
+    ``|Z| >= z_threshold``.
+  * ``all-pathways`` — every p-significant row, regardless of whether the
+    Z-score is present, missing, or below the magnitude threshold. This is
+    a superset of ``z-scores``.
+
+For each branch, the following are written:
+
+  * ``<file_label>_Pathways.csv`` — one CSV per input file with all
+    statistically significant pathways for that source (columns:
+    ``Pathway, Z-score, P-value, Molecules``; one row per pathway).
+  * ``overlapping_Pathways.csv`` — multi-input only. The intersection of
+    pathway names across sources, deduplicated to one row per pathway using
+    the source with the largest |Z-score| (tie-break: lower P-value).
+    Same column schema as the per-source files; this is the input fed to
+    the hypergeometric / discovery step.
+  * ``overlapping_pathways_venn.png`` — multi-input only.
+
+The two branches are emitted into separate subdirectories under the run's
+output folder:
+
+    <out_dir>/z-scores/
+    <out_dir>/all-pathways/
 """
 
 from __future__ import annotations
@@ -170,6 +191,39 @@ def load_pathways(filepath: str, p_threshold: float = 0.05) -> tuple[set[str], p
     return set(df["Pathway"]), df
 
 
+def split_by_zscore(
+    df: pd.DataFrame,
+    z_threshold: float = 1.5,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Derive the two analysis branches from a canonicalized, p-filtered frame.
+
+    Returns
+    -------
+    (z_df, all_df)
+        ``z_df``   — rows with numeric Activation z-score and ``|z| >= z_threshold``.
+        ``all_df`` — every p-significant row (full input, unchanged).
+
+    The ``all_df`` branch is a superset of ``z_df``: it includes pathways with
+    no Z-score, with sub-threshold |Z|, and with above-threshold |Z|.
+    """
+    z = pd.to_numeric(df["Activation z-score"], errors="coerce")
+    z_mask = z.notna() & (z.abs() >= z_threshold)
+    return df[z_mask].copy(), df.copy()
+
+
+def load_pathways_branched(
+    filepath: str,
+    p_threshold: float = 0.05,
+    z_threshold: float = 1.5,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Load + canonicalize + p-filter, then derive the two branches.
+
+    Returns ``(z_df, all_df)``; see :func:`split_by_zscore` for branch semantics.
+    """
+    _, df = load_pathways(filepath, p_threshold=p_threshold)
+    return split_by_zscore(df, z_threshold=z_threshold)
+
+
 # ---------------------------------------------------------------------------
 # Analysis
 # ---------------------------------------------------------------------------
@@ -210,119 +264,145 @@ def _z_p_row_beats(z_new: float, p_new: float, z_old: float, p_old: float) -> bo
     return p_new < p_old
 
 
-def save_stat_significant_pathways(
+_SCHEMA_COLUMNS: tuple[str, ...] = ("Pathway", "Z-score", "P-value", "Molecules")
+
+
+def _dedupe_best_per_pathway(df: pd.DataFrame) -> pd.DataFrame:
+    """Collapse a canonicalized DataFrame to one row per pathway.
+
+    Picks the row with the largest |Activation z-score| per pathway
+    (tie-break: lower P-value). Rows whose Activation z-score is NaN sort
+    last, so a NaN-Z row only wins when no Z-bearing row exists for that
+    pathway — the same rule applies whether the input is the strict z-score
+    branch or the all-pathways branch (where Z-bearing and NaN-Z rows
+    coexist).
+    """
+    if df.empty:
+        return df
+    work = df.copy()
+    work["_abs_z"] = pd.to_numeric(work["Activation z-score"], errors="coerce").abs()
+    work["_p"] = pd.to_numeric(work["P-value"], errors="coerce")
+    work = work.sort_values(
+        ["Pathway", "_abs_z", "_p"],
+        ascending=[True, False, True],
+        na_position="last",
+    )
+    work = work.drop_duplicates(subset=["Pathway"], keep="first")
+    return work.drop(columns=["_abs_z", "_p"])
+
+
+def _format_output_row(row: pd.Series) -> dict[str, object]:
+    """Project a canonicalized row into the on-disk schema."""
+    mol = row.get("Molecules", "")
+    if mol is None or (isinstance(mol, float) and pd.isna(mol)):
+        mol = ""
+    return {
+        "Pathway": str(row["Pathway"]).strip(),
+        "Z-score": pd.to_numeric(row.get("Activation z-score"), errors="coerce"),
+        "P-value": pd.to_numeric(row.get("P-value"), errors="coerce"),
+        "Molecules": str(mol).strip(),
+    }
+
+
+def save_per_source_pathways(
+    label: str,
+    df: pd.DataFrame,
+    output_path: str,
+) -> None:
+    """Write ``<label>_Pathways.csv`` for a single source.
+
+    Schema (one row per pathway):
+        ``Pathway, Z-score, P-value, Molecules``
+
+    Rows are sorted by |Z-score| descending (NaN |Z| sorts last) and then by
+    P-value ascending. The frame is the post-filter DataFrame for this
+    source (P-value cutoff already applied; for the z-scores branch
+    ``|Z| >= z_threshold`` is also applied upstream).
+    """
+    if df.empty:
+        out = pd.DataFrame(columns=list(_SCHEMA_COLUMNS))
+    else:
+        deduped = _dedupe_best_per_pathway(df)
+        rows = [_format_output_row(r) for _, r in deduped.iterrows()]
+        out = pd.DataFrame(rows, columns=list(_SCHEMA_COLUMNS))
+        if not out.empty:
+            out["_abs_z"] = pd.to_numeric(out["Z-score"], errors="coerce").abs()
+            out = out.sort_values(
+                ["_abs_z", "P-value"],
+                ascending=[False, True],
+                na_position="last",
+            ).drop(columns=["_abs_z"])
+
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    out.to_csv(target, index=False)
+    print(f"Per-source pathways CSV ({len(out)} rows) saved to {target} [{label}]")
+
+
+def save_overlapping_pathways(
     matches: set[str],
     dataframes: dict[str, pd.DataFrame],
     output_path: str,
 ) -> None:
-    """Write Pathway / Z-score / P-value for *matches*, one row per pathway.
+    """Write ``overlapping_Pathways.csv`` for the intersection of *matches*.
 
-    For each pathway, keeps the row with the largest |Activation z-score| across
-    all input tables (tie-break: lower P-value). Rows are sorted by |Z-score|
-    descending. Output is CSV unless *output_path* ends in .tsv/.tab.
+    For each pathway in *matches*, picks the single source row with the
+    largest |Activation z-score| across all input tables (tie-break: lower
+    P-value). Molecules come from that single best source.
+
+    Schema (one row per pathway):
+        ``Pathway, Z-score, P-value, Molecules``
+
+    Rows are sorted by |Z-score| descending. This is the file that feeds
+    the hypergeometric / discovery step downstream.
     """
-    best_z: dict[str, float] = {}
-    best_p: dict[str, float] = {}
+    best: dict[str, dict[str, object]] = {}
 
     for _label, df in dataframes.items():
+        if df.empty:
+            continue
         for _, row in df.iterrows():
             name = str(row["Pathway"]).strip()
             if name not in matches:
                 continue
-            z_raw = row["Activation z-score"]
-            p_raw = row["P-value"]
+            z_raw = row.get("Activation z-score")
+            p_raw = row.get("P-value")
             zf = float(z_raw) if pd.notna(z_raw) else float("nan")
             pf = float(p_raw) if pd.notna(p_raw) else float("nan")
-            if name not in best_z:
-                best_z[name] = zf
-                best_p[name] = pf
-            elif _z_p_row_beats(zf, pf, best_z[name], best_p[name]):
-                best_z[name] = zf
-                best_p[name] = pf
+            mol_val = row.get("Molecules", "")
+            if mol_val is None or (isinstance(mol_val, float) and pd.isna(mol_val)):
+                mol_val = ""
+            cand = {
+                "z": zf,
+                "p": pf,
+                "molecules": str(mol_val).strip(),
+            }
+            cur = best.get(name)
+            if cur is None or _z_p_row_beats(zf, pf, float(cur["z"]), float(cur["p"])):
+                best[name] = cand
 
-    out_df = pd.DataFrame(
-        [{"Pathway": nm, "Z-score": best_z[nm], "P-value": best_p[nm]} for nm in matches],
-    )
-    out_df["_abs_z"] = pd.to_numeric(out_df["Z-score"], errors="coerce").abs()
-    out_df = out_df.sort_values(
-        ["_abs_z", "P-value"],
-        ascending=[False, True],
-        na_position="last",
-    ).drop(columns=["_abs_z"])
+    rows = [
+        {
+            "Pathway": name,
+            "Z-score": cand["z"],
+            "P-value": cand["p"],
+            "Molecules": cand["molecules"],
+        }
+        for name, cand in best.items()
+    ]
+    out_df = pd.DataFrame(rows, columns=list(_SCHEMA_COLUMNS))
+    if not out_df.empty:
+        out_df["_abs_z"] = pd.to_numeric(out_df["Z-score"], errors="coerce").abs()
+        out_df = out_df.sort_values(
+            ["_abs_z", "P-value"],
+            ascending=[False, True],
+            na_position="last",
+        ).drop(columns=["_abs_z"])
 
-    print(f"\n{'='*60}")
-    print(f" Statistically significant pathways ({len(out_df)} rows, sorted by |Z-score|)")
-    print(f"{'='*60}")
-    for _, r in out_df.iterrows():
-        print(f"  - {r['Pathway']}  z={r['Z-score']}  p={r['P-value']}")
-    print()
-
-    out = Path(output_path)
-    sep = "\t" if out.suffix.lower() in {".tsv", ".tab"} else ","
-    out_df.to_csv(out, sep=sep, index=False, encoding="utf-8")
-    print(f"Results saved to {out}")
-
-
-def save_all_pathways(
-    dataframes: dict[str, pd.DataFrame],
-    output_path: str,
-) -> None:
-    """Build a long-format CSV of every pathway (deduplicated per source)."""
-    rows: list[dict] = []
-
-    for label, df in dataframes.items():
-        pathway_col = [c for c in df.columns if c.strip().lower().rstrip("s") == "pathway"][0]
-        pval_col = next((c for c in df.columns if c.strip().lower().replace("-", "") == "pvalue"), None)
-        zscore_col = next((c for c in df.columns if "z-score" in c.lower() or "z_score" in c.lower()), None)
-
-        for _, row in df.iterrows():
-            z = pd.to_numeric(row.get(zscore_col), errors="coerce") if zscore_col else float("nan")
-            rows.append({
-                "pathway": row[pathway_col],
-                "activation_z_score": z,
-                "absolute_z_score": abs(z) if pd.notna(z) else float("nan"),
-                "source": label,
-                "p_value": row.get(pval_col) if pval_col else float("nan"),
-            })
-
-    result = pd.DataFrame(rows).sort_values(["pathway", "source"]).reset_index(drop=True)
-
-    unique_pathways = result["pathway"].nunique()
-    out = Path(output_path)
-    result.to_csv(out, index=False)
-    print(f"All pathways CSV ({len(result)} rows, {unique_pathways} unique) saved to {out}")
-
-
-def save_intersecting_csv(
-    matches: set[str],
-    dataframes: dict[str, pd.DataFrame],
-    output_path: str,
-) -> None:
-    """Build a long-format CSV for intersecting pathways with one row per
-    pathway–source combination."""
-    rows: list[dict] = []
-
-    for label, df in dataframes.items():
-        pathway_col = [c for c in df.columns if c.strip().lower().rstrip("s") == "pathway"][0]
-        pval_col = next((c for c in df.columns if c.strip().lower().replace("-", "") == "pvalue"), None)
-        zscore_col = next((c for c in df.columns if "z-score" in c.lower() or "z_score" in c.lower()), None)
-
-        sub = df[df[pathway_col].isin(matches)]
-        for _, row in sub.iterrows():
-            z = pd.to_numeric(row.get(zscore_col), errors="coerce") if zscore_col else float("nan")
-            rows.append({
-                "pathway": row[pathway_col],
-                "activation_z_score": z,
-                "absolute_z_score": abs(z) if pd.notna(z) else float("nan"),
-                "source": label,
-                "p_value": row.get(pval_col) if pval_col else float("nan"),
-            })
-
-    result = pd.DataFrame(rows).sort_values(["pathway", "source"]).reset_index(drop=True)
-
-    out = Path(output_path)
-    result.to_csv(out, index=False)
-    print(f"Intersecting pathways CSV ({len(result)} rows) saved to {out}")
+    target = Path(output_path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    out_df.to_csv(target, index=False)
+    print(f"Overlapping pathways CSV ({len(out_df)} rows) saved to {target}")
 
 
 # ---------------------------------------------------------------------------
@@ -389,12 +469,74 @@ def generate_venn(sets: dict[str, set[str]], output_path: str) -> None:
 # Orchestration
 # ---------------------------------------------------------------------------
 
-def main(csv_paths: list[str], out_dir: str | Path = "output") -> None:
-    """Load CSV/TSV IPA exports, find intersections, and produce outputs.
+BRANCH_NAMES: tuple[str, str] = ("z-scores", "all-pathways")
 
-    With a single input file, only ``stat_significant_pathways.csv`` is written (no Venn
-    diagrams or auxiliary CSVs). With 2–3 files, full comparison outputs are
-    produced.
+
+def _emit_branch_outputs(
+    branch_label: str,
+    dataframes: dict[str, pd.DataFrame],
+    branch_dir: Path,
+    single: bool,
+) -> None:
+    """Write per-branch Step 1 artifacts to *branch_dir*.
+
+    Always writes one ``<file_label>_Pathways.csv`` per input source.
+    For 2–3 inputs, additionally writes ``overlapping_Pathways.csv`` and
+    ``overlapping_pathways_venn.png``.
+    """
+    branch_dir.mkdir(parents=True, exist_ok=True)
+
+    pathway_sets: dict[str, set[str]] = {
+        label: set(df["Pathway"]) for label, df in dataframes.items()
+    }
+
+    print(f"\n--- Branch: {branch_label} ---")
+    for label, s in pathway_sets.items():
+        print(f"  {label}: {len(s)} pathways")
+
+    for label, df in dataframes.items():
+        save_per_source_pathways(
+            label,
+            df,
+            str(branch_dir / f"{label}_Pathways.csv"),
+        )
+
+    if single:
+        print(
+            f"  Single input ({branch_label}): wrote <file>_Pathways.csv "
+            f"(skipping overlap CSV and Venn).",
+        )
+        return
+
+    if pathway_sets and any(pathway_sets.values()):
+        matches = find_intersections(pathway_sets)
+    else:
+        matches = set()
+
+    save_overlapping_pathways(
+        matches,
+        dataframes,
+        str(branch_dir / "overlapping_Pathways.csv"),
+    )
+    generate_venn(pathway_sets, str(branch_dir / "overlapping_pathways_venn.png"))
+
+
+def main(
+    csv_paths: list[str],
+    out_dir: str | Path = "output",
+    *,
+    p_threshold: float = 0.05,
+    z_threshold: float = 1.5,
+) -> None:
+    """Load CSV/TSV IPA exports, derive the two analysis branches, and produce
+    per-branch outputs.
+
+    Each input is canonicalized once and filtered by P-value, then routed into:
+
+      * ``z-scores`` — rows with numeric Z and ``|Z| >= z_threshold``
+      * ``all-pathways`` — every p-significant row (with or without Z-score)
+
+    Both branches are written to ``<out_dir>/z-scores/`` and ``<out_dir>/all-pathways/``.
     """
     if not 1 <= len(csv_paths) <= 3:
         raise ValueError("Please provide 1, 2 or 3 CSV/TSV file paths.")
@@ -403,27 +545,22 @@ def main(csv_paths: list[str], out_dir: str | Path = "output") -> None:
     out.mkdir(parents=True, exist_ok=True)
     single = len(csv_paths) == 1
 
-    pathway_sets: dict[str, set[str]] = {}
-    dataframes: dict[str, pd.DataFrame] = {}
+    z_dataframes: dict[str, pd.DataFrame] = {}
+    all_dataframes: dict[str, pd.DataFrame] = {}
     for fp in csv_paths:
         label = Path(fp).stem
-        pathway_sets[label], dataframes[label] = load_pathways(fp)
-        print(f"Loaded {len(pathway_sets[label]):>4} pathways from {label}")
-
-    matches = find_intersections(pathway_sets)
-
-    save_stat_significant_pathways(matches, dataframes, str(out / "stat_significant_pathways.csv"))
-    if single:
-        print(
-            "\nSingle input: wrote stat_significant_pathways.csv only "
-            "(skipping Venn diagrams and stat-sig CSVs).\n"
+        z_df, all_df = load_pathways_branched(
+            fp, p_threshold=p_threshold, z_threshold=z_threshold,
         )
-        return
+        z_dataframes[label] = z_df
+        all_dataframes[label] = all_df
+        print(
+            f"Loaded {label}: {len(z_df):>4} z-score rows "
+            f"(|z| >= {z_threshold}), {len(all_df):>4} total rows"
+        )
 
-    generate_venn(pathway_sets, str(out / "pathways_venn.png"))
-    save_all_pathways(dataframes, str(out / "all_stat_sig_pathways.csv"))
-    save_intersecting_csv(matches, dataframes, str(out / "overlapping_stat_sig_pathways.csv"))
-    generate_venn(pathway_sets, str(out / "stat_sig_pathways_venn.png"))
+    _emit_branch_outputs("z-scores", z_dataframes, out / "z-scores", single)
+    _emit_branch_outputs("all-pathways", all_dataframes, out / "all-pathways", single)
 
 
 # ---------------------------------------------------------------------------
@@ -432,17 +569,42 @@ def main(csv_paths: list[str], out_dir: str | Path = "output") -> None:
 
 def cli() -> None:
     parser = argparse.ArgumentParser(
-        description="Identify intersecting pathways across 1–3 CSV/TSV files.",
+        description=(
+            "Identify intersecting pathways across 1–3 CSV/TSV files. "
+            "Outputs are split into z-scores/ and all-pathways/ subdirectories."
+        ),
     )
     parser.add_argument(
         "csv_files",
         nargs="+",
         help="Paths to 1, 2 or 3 CSV/TSV files containing a 'Pathway' column.",
     )
+    parser.add_argument(
+        "--out-dir",
+        default="output",
+        help="Output directory (will contain z-scores/ and all-pathways/).",
+    )
+    parser.add_argument(
+        "--p-threshold",
+        type=float,
+        default=0.05,
+        help="Keep rows with P-value < threshold (default: 0.05).",
+    )
+    parser.add_argument(
+        "--z-threshold",
+        type=float,
+        default=1.5,
+        help="z-scores branch keeps |Z| >= threshold (default: 1.5).",
+    )
     args = parser.parse_args()
 
     try:
-        main(args.csv_files)
+        main(
+            args.csv_files,
+            out_dir=args.out_dir,
+            p_threshold=float(args.p_threshold),
+            z_threshold=float(args.z_threshold),
+        )
     except (FileNotFoundError, KeyError, ValueError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         sys.exit(1)

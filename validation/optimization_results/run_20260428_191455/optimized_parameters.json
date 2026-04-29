@@ -1,0 +1,10 @@
+{
+  "bc_step2_min_score": 2.5,
+  "bc_q_gate": 0.005,
+  "bc_k_gate": 3,
+  "bc_w_q": 1.0,
+  "bc_w_k": 1.0,
+  "bc_w_sigcount": 0.5,
+  "bc_w_evidence": 1.0,
+  "bc_w_subtype": 0.3
+}

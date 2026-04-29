@@ -1,0 +1,47 @@
+{
+  "n_positive": 8,
+  "n_negative": 12,
+  "current_parameters": {
+    "bc_step2_min_score": 2.5,
+    "bc_q_gate": 0.005,
+    "bc_k_gate": 3,
+    "bc_w_q": 1.0,
+    "bc_w_k": 1.0,
+    "bc_w_sigcount": 0.5,
+    "bc_w_evidence": 0.5,
+    "bc_w_subtype": 0.3
+  },
+  "current_metrics": {
+    "n_positive": 8,
+    "n_negative": 12,
+    "pos_score_mean": 4.629906053415128,
+    "pos_score_median": 5.503719530164947,
+    "neg_score_mean": 2.271681751999228,
+    "neg_score_median": 1.6011729984861378,
+    "score_separation": 3.902546531678809,
+    "roc_auc": 0.7239583333333334,
+    "threshold_used": 2.5,
+    "q_gate_used": 0.005,
+    "step2_threshold_sensitivity": 0.75,
+    "step2_threshold_specificity": 0.75,
+    "full_gate_sensitivity": 0.375,
+    "full_gate_specificity": 0.9166666666666666
+  },
+  "roc_optimal_threshold": {
+    "bc_step2_min_score": 4.133864795318293,
+    "sensitivity": 0.75,
+    "specificity": 0.75
+  },
+  "grid_best": {
+    "bc_q_gate": 0.0001,
+    "bc_k_gate": 2,
+    "bc_step2_min_score": 2.5,
+    "step2_sensitivity": 0.75,
+    "step2_specificity": 0.75,
+    "step2_f1": 0.7058823529411765,
+    "full_gate_sensitivity": 0.375,
+    "full_gate_specificity": 0.9166666666666666,
+    "auc": 0.7239583333333334,
+    "score_separation": 4.143186490282974
+  }
+}

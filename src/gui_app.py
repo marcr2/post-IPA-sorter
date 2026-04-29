@@ -60,7 +60,7 @@ class GuiApp(tk.Tk):
 
         self._steps = {
             "step1": UiStepState("Step 1: Intersect pathways"),
-            "step2": UiStepState("Step 2: Combined CSV + Venn"),
+            "step2": UiStepState("Step 2: Combined CSV"),
             "discovery": UiStepState("Discovery: Hypergeometric + PubMed (optional co-methylation)"),
         }
 
@@ -102,7 +102,8 @@ class GuiApp(tk.Tk):
         ttk.Button(runbox, text="1–2 only", command=lambda: self._start("all")).grid(row=0, column=2, padx=(0, 6))
         ttk.Button(runbox, text="Run All", command=lambda: self._start("all_full")).grid(row=0, column=3, padx=(0, 6))
         ttk.Button(runbox, text="Run Discovery", command=lambda: self._start("discovery")).grid(row=0, column=4, padx=(0, 6))
-        ttk.Button(runbox, text="Cancel", command=self._request_cancel).grid(row=0, column=5)
+        ttk.Button(runbox, text="Network…", command=self._open_network_dialog).grid(row=0, column=5, padx=(0, 6))
+        ttk.Button(runbox, text="Cancel", command=self._request_cancel).grid(row=0, column=6)
 
         self._progress = ttk.Progressbar(controls, mode="indeterminate")
         self._progress.grid(row=0, column=1, sticky="e")
@@ -366,9 +367,13 @@ class GuiApp(tk.Tk):
         base_results = Path(self._results_dir_var.get().strip() or "output")
         self._results_dir = base_results / run_name
 
-        # Ensure folders exist up-front so "Open folder" works immediately.
+        # Ensure folders + per-branch subfolders exist up-front so
+        # "Open folder" works immediately and outputs land deterministically.
         self._out_dir.mkdir(parents=True, exist_ok=True)
         self._results_dir.mkdir(parents=True, exist_ok=True)
+        for branch in ("z-scores", "all-pathways"):
+            (self._out_dir / branch).mkdir(parents=True, exist_ok=True)
+            (self._results_dir / branch).mkdir(parents=True, exist_ok=True)
         self._results_dir_var.set(str(self._results_dir))
 
     def _start(self, which: str) -> None:
@@ -381,25 +386,6 @@ class GuiApp(tk.Tk):
                 messagebox.showerror("Input required", "Please select 1 to 3 CSV/TSV files first.")
                 return
         self._discovery_snapshot = None
-        if which == "all_full":
-            pw = self._disc_pathway_var.get().strip()
-            pr = self._disc_probe_var.get().strip()
-            if not pw or not pr:
-                if not messagebox.askokcancel(
-                    "Run All",
-                    "Pathway TSV and probe→gene map are not both set.\n\n"
-                    "Run All will run steps 1–2 only (no Discovery).\n\n"
-                    "Continue?",
-                ):
-                    return
-            self._discovery_snapshot = {
-                "pathway": pw,
-                "probe": pr,
-                "beta": self._disc_beta_var.get().strip() or None,
-                "results_dir": self._results_dir_var.get().strip() or "results",
-                "entrez_email": self._entrez_email.get().strip() or None,
-                "entrez_api_key": self._entrez_key.get().strip() or None,
-            }
         if which == "discovery":
             if not self._disc_pathway_var.get().strip():
                 messagebox.showerror("Input required", "Please select a pathway TSV for the Discovery pipeline.")
@@ -408,7 +394,31 @@ class GuiApp(tk.Tk):
                 messagebox.showerror("Input required", "Please select a probe→gene map TSV for the Discovery pipeline.")
                 return
 
+        # Important: prepare per-run directories before snapshotting discovery settings.
+        # Otherwise Discovery may write into the base output folder rather than the run folder.
         self._prepare_run_dirs(which)
+
+        if which == "all_full":
+            pr = self._disc_probe_var.get().strip()
+            if not pr:
+                if not messagebox.askokcancel(
+                    "Run All",
+                    "Probe→gene map is not set.\n\n"
+                    "Run All will run steps 1–2 only (no Discovery).\n\n"
+                    "Continue?",
+                ):
+                    return
+            # Pathway TSV input is auto-built per-branch by Step 2; the GUI
+            # field is only used as a fallback for the manual Discovery button.
+            self._discovery_snapshot = {
+                "pathway": self._disc_pathway_var.get().strip(),
+                "probe": pr,
+                "beta": self._disc_beta_var.get().strip() or None,
+                # Use the freshly computed per-run results directory.
+                "results_dir": str(self._results_dir),
+                "entrez_email": self._entrez_email.get().strip() or None,
+                "entrez_api_key": self._entrez_key.get().strip() or None,
+            }
         self._cancel.clear()
         self._set_steps_pending()
         self._progress.start(12)
@@ -420,11 +430,15 @@ class GuiApp(tk.Tk):
         self._cancel.set()
         self._events.put(("structured", "[cancel] Cancellation requested. Current step will finish, then stop.\n"))
 
-    def _push_discovery_input_path_if_single(self) -> None:
-        """After Step 2 with one IPA file, point Discovery at pathway_discovery_input.csv (has Pi_Score)."""
-        if len(self._csv_paths) != 1:
-            return
-        pin = (self._out_dir / "pathway_discovery_input.csv").resolve()
+    def _push_discovery_input_path_if_present(self) -> None:
+        """After Step 1, point Discovery at the z-scores branch's
+        Step-1 output. Multi-input runs use ``overlapping_Pathways.csv``;
+        single-input runs use the lone ``<file_label>_Pathways.csv``. The GUI
+        runs Discovery for both branches automatically in Run All.
+        """
+        pin = pipeline.resolve_branch_discovery_input(
+            self._out_dir, "z-scores", list(self._csv_paths),
+        ).resolve()
         if not pin.is_file():
             return
         self._events.put(("ui", f"disc_pathway|{pin}"))
@@ -435,17 +449,18 @@ class GuiApp(tk.Tk):
         try:
             if which == "step1":
                 self._run_step("step1", lambda: pipeline.run_step1(self._csv_paths, self._out_dir))
+                if self._steps["step1"].status == "ok":
+                    self._push_discovery_input_path_if_present()
             elif which == "step2":
                 self._run_step(
                     "step2",
                     lambda: pipeline.run_step2(
                         self._csv_paths,
-                        self._out_dir / "stat_significant_pathways.csv",
                         self._out_dir,
                     ),
                 )
                 if self._steps["step2"].status == "ok":
-                    self._push_discovery_input_path_if_single()
+                    self._push_discovery_input_path_if_present()
             elif which == "discovery":
                 results_dir = Path(self._results_dir_var.get().strip() or "results")
                 beta = self._disc_beta_var.get().strip() or None
@@ -467,7 +482,6 @@ class GuiApp(tk.Tk):
                         "step2",
                         lambda: pipeline.run_step2(
                             self._csv_paths,
-                            self._out_dir / "stat_significant_pathways.csv",
                             self._out_dir,
                         ),
                     ),
@@ -479,7 +493,7 @@ class GuiApp(tk.Tk):
                     if not self._steps[key].status == "ok":
                         return
                     if key == "step2":
-                        self._push_discovery_input_path_if_single()
+                        self._push_discovery_input_path_if_present()
             elif which == "all_full":
                 for key, fn in (
                     ("step1", lambda: pipeline.run_step1(self._csv_paths, self._out_dir)),
@@ -487,7 +501,6 @@ class GuiApp(tk.Tk):
                         "step2",
                         lambda: pipeline.run_step2(
                             self._csv_paths,
-                            self._out_dir / "stat_significant_pathways.csv",
                             self._out_dir,
                         ),
                     ),
@@ -500,45 +513,107 @@ class GuiApp(tk.Tk):
                         self._mark_discovery_skipped_if_pending()
                         return
                     if key == "step2":
-                        self._push_discovery_input_path_if_single()
+                        self._push_discovery_input_path_if_present()
                 if self._cancel.is_set():
                     self._set_step_status("discovery", "skip", "cancelled before Discovery")
                     return
                 snap = self._discovery_snapshot or {}
-                pw, pr = snap.get("pathway", "") or "", snap.get("probe", "") or ""
-                if pw.strip() and pr.strip():
-                    results_dir = Path((snap.get("results_dir") or "results").strip())
-                    beta = snap.get("beta")
-                    beta = beta.strip() if isinstance(beta, str) and beta.strip() else None
-                    self._run_step(
-                        "discovery",
-                        lambda: pipeline.run_discovery(
-                            pathway_df_path=pw.strip(),
-                            probe_gene_map_path=pr.strip(),
-                            beta_matrix_path=beta,
-                            results_dir=results_dir,
-                            entrez_email=snap.get("entrez_email") or None,
-                            entrez_api_key=snap.get("entrez_api_key") or None,
-                        ),
-                    )
+                pr = snap.get("probe", "") or ""
+                if pr.strip():
+                    self._run_branched_discovery(snap)
                 else:
                     self._events.put(
                         (
                             "structured",
-                            "[info] Discovery skipped: set pathway TSV and probe→gene map, "
+                            "[info] Discovery skipped: set probe→gene map, "
                             "then use Run All again or Run Discovery.\n",
                         )
                     )
                     self._set_step_status(
                         "discovery",
                         "skip",
-                        "skipped (set pathway + probe for Discovery)",
+                        "skipped (set probe→gene map for Discovery)",
                     )
             else:
                 self._events.put(("structured", f"[error] Unknown action: {which}\n"))
         finally:
             self._discovery_snapshot = None
             self._events.put(("ui", "run_finished"))
+
+    def _run_branched_discovery(self, snap: dict[str, str | None]) -> None:
+        """Run the discovery pipeline once per branch (z-scores → Pi, all-pathways → q).
+
+        Each branch reads its Step-1 output: ``overlapping_Pathways.csv`` for
+        multi-input runs, or the lone ``<file_label>_Pathways.csv`` for single
+        input. Outputs are written into the matching ``results_dir/<branch>/``
+        as ``discovery_pathways.csv``.
+        """
+        out_dir = self._out_dir
+        base_results = Path((snap.get("results_dir") or "output").strip())
+        beta = snap.get("beta")
+        beta = beta.strip() if isinstance(beta, str) and beta.strip() else None
+        probe = (snap.get("probe") or "").strip()
+
+        branches: tuple[tuple[str, str], ...] = (
+            ("z-scores", "pi"),
+            ("all-pathways", "q"),
+        )
+
+        any_ran = False
+        any_failed = False
+        for branch, ranking_mode in branches:
+            if self._cancel.is_set():
+                self._set_step_status(
+                    "discovery", "cancel", f"cancelled before {branch}",
+                )
+                return
+
+            disc_input = pipeline.resolve_branch_discovery_input(
+                out_dir, branch, list(self._csv_paths),
+            ).resolve()
+            if not disc_input.is_file():
+                self._events.put(
+                    (
+                        "structured",
+                        f"[info] Discovery skipped for {branch} — "
+                        f"missing {disc_input}.\n",
+                    )
+                )
+                continue
+
+            results_dir = base_results / branch
+            self._events.put(
+                (
+                    "structured",
+                    f"[info] Discovery ({branch}, ranking={ranking_mode}) "
+                    f"→ {results_dir}/discovery_pathways.csv\n",
+                )
+            )
+            self._run_step(
+                "discovery",
+                lambda d=disc_input, rd=results_dir, rm=ranking_mode: pipeline.run_discovery(
+                    pathway_df_path=str(d),
+                    probe_gene_map_path=probe,
+                    beta_matrix_path=beta,
+                    results_dir=rd,
+                    entrez_email=snap.get("entrez_email") or None,
+                    entrez_api_key=snap.get("entrez_api_key") or None,
+                    ranking_mode=rm,
+                    output_basename="discovery_pathways",
+                ),
+            )
+            any_ran = True
+            if self._steps["discovery"].status != "ok":
+                any_failed = True
+
+        if not any_ran:
+            self._set_step_status(
+                "discovery",
+                "skip",
+                "no discovery inputs found in either branch",
+            )
+        elif not any_failed:
+            self._set_step_status("discovery", "ok", "z-scores + all-pathways")
 
     def _run_step(self, key: str, fn: Callable[[], pipeline.StepResult]) -> None:
         self._set_step_status(key, "running", "")
@@ -614,6 +689,22 @@ class GuiApp(tk.Tk):
             subprocess.Popen(["xdg-open", str(out)])
         except Exception as exc:
             messagebox.showerror("Open failed", str(exc))
+
+    def _open_network_dialog(self) -> None:
+        """Open the Network Construction dialog as a Toplevel."""
+        from . import network_dialog
+
+        try:
+            dlg = network_dialog.NetworkDialog(
+                self,
+                run_dir=self._out_dir,
+                results_dir=self._results_dir,
+                events=self._events,
+            )
+            dlg.transient(self)
+            dlg.focus_set()
+        except Exception as exc:
+            messagebox.showerror("Network dialog failed", str(exc))
 
     def _open_results_folder(self) -> None:
         out = Path(self._results_dir_var.get().strip() or "results").resolve()

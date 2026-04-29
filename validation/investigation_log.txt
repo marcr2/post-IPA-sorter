@@ -1,0 +1,247 @@
+2026-04-28 18:50:15,990 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:20,230 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:23,430 - src.pathway_discovery - WARNING - Could not load library 'MSigDB_Hallmark_2020' — skipping
+2026-04-28 18:50:23,464 - investigate - INFO - [1/42] q_gate=1e-04  k_gate=2
+2026-04-28 18:50:24,550 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:25,671 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:28,870 - src.pathway_discovery - WARNING - Could not load library 'MSigDB_Hallmark_2020' — skipping
+2026-04-28 18:50:28,902 - investigate - INFO - [2/42] q_gate=1e-04  k_gate=3
+2026-04-28 18:50:32,071 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:33,191 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:37,430 - src.pathway_discovery - WARNING - Could not load library 'MSigDB_Hallmark_2020' — skipping
+2026-04-28 18:50:37,457 - investigate - INFO - [3/42] q_gate=1e-04  k_gate=4
+2026-04-28 18:50:38,551 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:39,670 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:40,791 - src.pathway_discovery - WARNING - Could not load library 'MSigDB_Hallmark_2020' — skipping
+2026-04-28 18:50:40,818 - investigate - INFO - [4/42] q_gate=1e-04  k_gate=5
+2026-04-28 18:50:42,950 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:46,242 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:46,403 - investigate - INFO - [5/42] q_gate=1e-04  k_gate=7
+2026-04-28 18:50:46,576 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:46,749 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:46,910 - investigate - INFO - [6/42] q_gate=1e-04  k_gate=10
+2026-04-28 18:50:47,069 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:47,230 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:47,391 - investigate - INFO - [7/42] q_gate=1e-04  k_gate=15
+2026-04-28 18:50:47,549 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:47,716 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:47,869 - investigate - INFO - [8/42] q_gate=1e-03  k_gate=2
+2026-04-28 18:50:48,036 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:48,196 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:48,349 - investigate - INFO - [9/42] q_gate=1e-03  k_gate=3
+2026-04-28 18:50:48,508 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:48,668 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:48,825 - investigate - INFO - [10/42] q_gate=1e-03  k_gate=4
+2026-04-28 18:50:48,990 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:49,165 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:49,330 - investigate - INFO - [11/42] q_gate=1e-03  k_gate=5
+2026-04-28 18:50:49,488 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:49,644 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:49,807 - investigate - INFO - [12/42] q_gate=1e-03  k_gate=7
+2026-04-28 18:50:49,964 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:50,133 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:50,293 - investigate - INFO - [13/42] q_gate=1e-03  k_gate=10
+2026-04-28 18:50:50,471 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:50,641 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:50,799 - investigate - INFO - [14/42] q_gate=1e-03  k_gate=15
+2026-04-28 18:50:50,961 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:51,120 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:51,285 - investigate - INFO - [15/42] q_gate=5e-03  k_gate=2
+2026-04-28 18:50:51,457 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:51,617 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:51,773 - investigate - INFO - [16/42] q_gate=5e-03  k_gate=3
+2026-04-28 18:50:51,941 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:52,114 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:52,268 - investigate - INFO - [17/42] q_gate=5e-03  k_gate=4
+2026-04-28 18:50:52,427 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:52,584 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:52,743 - investigate - INFO - [18/42] q_gate=5e-03  k_gate=5
+2026-04-28 18:50:52,912 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:53,077 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:53,228 - investigate - INFO - [19/42] q_gate=5e-03  k_gate=7
+2026-04-28 18:50:53,397 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:53,565 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:53,716 - investigate - INFO - [20/42] q_gate=5e-03  k_gate=10
+2026-04-28 18:50:53,880 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:54,040 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:54,202 - investigate - INFO - [21/42] q_gate=5e-03  k_gate=15
+2026-04-28 18:50:54,356 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:54,512 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:54,668 - investigate - INFO - [22/42] q_gate=1e-02  k_gate=2
+2026-04-28 18:50:54,824 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:54,989 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:55,152 - investigate - INFO - [23/42] q_gate=1e-02  k_gate=3
+2026-04-28 18:50:55,308 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:55,470 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:55,620 - investigate - INFO - [24/42] q_gate=1e-02  k_gate=4
+2026-04-28 18:50:55,779 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:55,945 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:56,100 - investigate - INFO - [25/42] q_gate=1e-02  k_gate=5
+2026-04-28 18:50:56,270 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:56,433 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:56,591 - investigate - INFO - [26/42] q_gate=1e-02  k_gate=7
+2026-04-28 18:50:56,759 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:56,929 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:57,087 - investigate - INFO - [27/42] q_gate=1e-02  k_gate=10
+2026-04-28 18:50:57,252 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:57,417 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:57,571 - investigate - INFO - [28/42] q_gate=1e-02  k_gate=15
+2026-04-28 18:50:57,745 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:57,900 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:58,057 - investigate - INFO - [29/42] q_gate=2e-02  k_gate=2
+2026-04-28 18:50:58,225 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:58,384 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:58,542 - investigate - INFO - [30/42] q_gate=2e-02  k_gate=3
+2026-04-28 18:50:58,713 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:58,868 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:59,024 - investigate - INFO - [31/42] q_gate=2e-02  k_gate=4
+2026-04-28 18:50:59,179 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:59,335 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:59,490 - investigate - INFO - [32/42] q_gate=2e-02  k_gate=5
+2026-04-28 18:50:59,657 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:50:59,824 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:50:59,985 - investigate - INFO - [33/42] q_gate=2e-02  k_gate=7
+2026-04-28 18:51:00,144 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:00,308 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:00,464 - investigate - INFO - [34/42] q_gate=2e-02  k_gate=10
+2026-04-28 18:51:00,623 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:00,789 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:00,946 - investigate - INFO - [35/42] q_gate=2e-02  k_gate=15
+2026-04-28 18:51:01,108 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:01,281 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:01,433 - investigate - INFO - [36/42] q_gate=5e-02  k_gate=2
+2026-04-28 18:51:01,600 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:01,761 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:01,917 - investigate - INFO - [37/42] q_gate=5e-02  k_gate=3
+2026-04-28 18:51:02,081 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:02,248 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:02,409 - investigate - INFO - [38/42] q_gate=5e-02  k_gate=4
+2026-04-28 18:51:02,572 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:02,744 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:02,905 - investigate - INFO - [39/42] q_gate=5e-02  k_gate=5
+2026-04-28 18:51:03,069 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:03,236 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:03,391 - investigate - INFO - [40/42] q_gate=5e-02  k_gate=7
+2026-04-28 18:51:03,564 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:03,737 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:03,895 - investigate - INFO - [41/42] q_gate=5e-02  k_gate=10
+2026-04-28 18:51:04,056 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:04,220 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+2026-04-28 18:51:04,382 - investigate - INFO - [42/42] q_gate=5e-02  k_gate=15
+2026-04-28 18:51:04,557 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_up' — skipping
+2026-04-28 18:51:04,720 - src.pathway_discovery - WARNING - Could not load library 'MCF7_Perturbations_from_GEO_down' — skipping
+==============================================================================
+bc_relevance_score THRESHOLD INVESTIGATION
+==============================================================================
+
+Control set: 8 positives, 12 negatives (20 total pathways)
+
+Loading probe-gene map ...
+  Background gene universe: 20530 unique genes
+
+Current pipeline parameters (from .env / defaults):
+  bc_step2_min_score = 2.5
+  bc_q_gate         = 0.005
+  bc_k_gate         = 3
+  bc_w_q            = 1.0
+  bc_w_k            = 1.0
+  bc_w_sigcount     = 0.5
+  bc_w_evidence     = 0.5
+  bc_w_subtype      = 0.3
+
+──────────────────────────────────────────────────────────────────────────────
+PART 1 — score every control with the current parameters
+──────────────────────────────────────────────────────────────────────────────
+
+Per-pathway scores (current parameters):
+                         Pathway    Label  bc_relevance_score  bc_relevance_pass  bc_relevance_best_qval  bc_relevance_best_k  Num_Significant_BC_Overlaps
+       RANDOM_NEGATIVE_GENESET_A negative           15.034369               True            2.921668e-08                    9                            5
+            KEGG_GLIOMA_MAP05214 negative            8.290290               True            1.022610e-06                    3                            1
+   KEGG_PROSTATE_CANCER_MAP05215 negative            5.551120              False            2.603434e-04                    2                            1
+MUSCLE_CONTRACTION_KEGG_HSA04260 negative            4.395513              False            3.725239e-02                    5                            1
+     TASTE_TRANSDUCTION_HSA04742 negative            4.139667              False            3.116492e-02                    4                            1
+          OLFACTORY_TRANSDUCTION negative            2.576221              False            1.231531e-01                    5                            0
+       RANDOM_NEGATIVE_GENESET_B negative            1.528642              False            2.960449e-01                    3                            0
+ KEGG_PANCREATIC_CANCER_HSA05212 negative            1.360403              False            9.395721e-02                    1                            0
+       KEGG_RENAL_CELL_CARCINOMA negative            1.334180              False            9.980524e-02                    1                            0
+   KEGG_HEPATOCELLULAR_CARCINOMA negative            1.263916              False            1.173322e-01                    1                            0
+      ALZHEIMERS_DISEASE_PATHWAY negative            0.000000              False            1.000000e+00                    0                            0
+      PARKINSONS_DISEASE_PATHWAY negative            0.000000              False            1.000000e+00                    0                            0
+     KEGG_BREAST_CANCER_HSA05224 positive           11.867221               True            1.257320e-09                    5                            1
+ REACTOME_ESR_MEDIATED_SIGNALING positive           10.701094               True            8.555388e-09                    4                            1
+     REACTOME_SIGNALING_BY_ERBB2 positive            7.736997               True            3.655970e-06                    3                            1
+ HALLMARK_ESTROGEN_RESPONSE_LATE positive            6.425866              False            7.483998e-03                   12                            1
+ BRCA1_BRCA2_DNA_DAMAGE_RESPONSE positive            4.887516              False            1.199914e-02                    5                            1
+HALLMARK_ESTROGEN_RESPONSE_EARLY positive            4.444198              False            3.330190e-03                    2                            1
+HALLMARK_PI3K_AKT_MTOR_SIGNALING positive            3.870623              False            1.247508e-02                    2                            1
+            HALLMARK_P53_PATHWAY positive            0.000000              False            1.000000e+00                    0                            0
+
+Full table saved → validation/optimization_results/investigation_scores_current.csv
+
+Summary at current parameters:
+  n_positive                          = 8
+  n_negative                          = 12
+  pos_score_mean                      = 6.2417
+  pos_score_median                    = 5.6567
+  neg_score_mean                      = 3.7895
+  neg_score_median                    = 2.0524
+  score_separation                    = 3.6043
+  roc_auc                             = 0.7083
+  threshold_used                      = 2.5000
+  q_gate_used                         = 0.0050
+  step2_threshold_sensitivity         = 0.8750
+  step2_threshold_specificity         = 0.5000
+  full_gate_sensitivity               = 0.3750
+  full_gate_specificity               = 0.8333
+──────────────────────────────────────────────────────────────────────────────
+PART 2 — data-driven optimum threshold from ROC
+──────────────────────────────────────────────────────────────────────────────
+
+ROC-optimal bc_step2_min_score (Youden's J)  = 4.444
+  → sensitivity at that threshold              = 0.750
+  → specificity at that threshold              = 0.750
+──────────────────────────────────────────────────────────────────────────────
+PART 3 — grid search over (bc_q_gate, bc_k_gate, bc_step2_min_score)
+──────────────────────────────────────────────────────────────────────────────
+
+Grid results saved → validation/optimization_results/investigation_grid_results.csv
+Total combinations evaluated: 378
+
+Top 10 combinations by step-2 F1 (then score separation):
+ bc_q_gate  bc_k_gate  bc_step2_min_score  step2_sensitivity  step2_specificity  step2_f1  full_gate_sensitivity  full_gate_specificity      auc  score_separation
+    0.0001          4                 4.0               0.75               0.75  0.705882                  0.250               0.916667 0.708333          3.729260
+    0.0010          4                 4.0               0.75               0.75  0.705882                  0.250               0.916667 0.708333          3.729260
+    0.0050          4                 4.0               0.75               0.75  0.705882                  0.250               0.916667 0.708333          3.729260
+    0.0100          4                 4.0               0.75               0.75  0.705882                  0.375               0.916667 0.708333          3.729260
+    0.0200          4                 4.0               0.75               0.75  0.705882                  0.500               0.916667 0.708333          3.729260
+    0.0500          4                 4.0               0.75               0.75  0.705882                  0.500               0.750000 0.708333          3.729260
+    0.0001          5                 4.0               0.75               0.75  0.705882                  0.125               0.916667 0.708333          3.455046
+    0.0010          5                 4.0               0.75               0.75  0.705882                  0.125               0.916667 0.708333          3.455046
+    0.0050          5                 4.0               0.75               0.75  0.705882                  0.125               0.916667 0.708333          3.455046
+    0.0100          5                 4.0               0.75               0.75  0.705882                  0.250               0.916667 0.708333          3.455046
+
+Best grid combination:
+  bc_q_gate           = 0.0001
+  bc_k_gate           = 4
+  bc_step2_min_score  = 4.0
+  step2 sensitivity   = 0.750
+  step2 specificity   = 0.750
+  step2 F1            = 0.706
+  full-gate sens/spec = 0.250 / 0.917
+  AUC                 = 0.708
+  score separation    = 3.729
+
+Current-parameter row from the grid:
+  bc_q_gate           = 0.005
+  bc_k_gate           = 3
+  bc_step2_min_score  = 2.5
+  step2 sensitivity   = 0.875
+  step2 specificity   = 0.500
+  step2 F1            = 0.667
+  full-gate sens/spec = 0.375 / 0.833
+  AUC                 = 0.708
+  score separation    = 3.604
+
+Δ vs best:  F1 +0.039   separation +0.125
+
+Summary JSON saved → validation/optimization_results/investigation_summary.json

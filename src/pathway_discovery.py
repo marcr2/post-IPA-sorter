@@ -72,15 +72,34 @@ class PipelineConfig:
     cache_dir: str = "output/cache"
 
     # Step 2 PubMed: pathways with bc_relevance_score > bc_step2_min_score (strict inequality)
-    bc_step2_min_score: float = 5.0
-    bc_q_gate: float = 1e-3
-    bc_k_gate: int = 3  # Lowered from 10 to allow specific, high-quality pathways
+    bc_step2_min_score: float = 2.5
+    bc_q_gate: float = 0.0001
+    bc_k_gate: int = 2  # Lowered from 10 to allow specific, high-quality pathways
     bc_require_mutation: bool = False
-    bc_w_q: float = 1.0
-    bc_w_k: float = 1.0
+    bc_w_q: float = 1
+    bc_w_k: float = 1
     bc_w_sigcount: float = 0.5
     bc_w_evidence: float = 0.5
     bc_w_subtype: float = 0.3
+    # Cap on the -log10(best_q) term in compute_bc_relevance_score_and_pass.
+    # Mirrors the way s_k is already capped at 3.0 — without this, a single
+    # huge gating set (e.g. TCGA_BRCA_DE_DOWN with ~1000 genes) can drive
+    # s_q to 7+ and inflate scores for pathways that hit it by chance.
+    bc_s_q_cap: float = 4
+    # Truncate TCGA-BRCA differential-expression gating sets to their
+    # top-N entries (the GMT files preserve wilcoxon rank order). Set to
+    # 0 / None to disable. Applied only to *_DE_*, *_UP, *_DOWN sets.
+    # Disabled by default — the audit showed top_n trimming hurt several
+    # legitimate positives (HALLMARK_ESTROGEN_LATE, BRCA1_BRCA2) more
+    # than it helped negatives. ``bc_max_gene_set_size`` does the same
+    # job by simply dropping the noisiest large sets.
+    bc_de_set_top_n: int = 0
+    # Hard upper bound on gating gene-set size, applied after the DE
+    # truncation. Sets larger than this are dropped entirely. Default
+    # 1000 drops every TCGA-BRCA *_DOWN set (DE_DOWN=1071, LUMINAL_A_DOWN
+    # =1095, …) which the investigation showed were driving spurious hits
+    # for hemoglobin/random gene lists. Set to 0 / None to disable.
+    bc_max_gene_set_size: int = 1000
 
     @classmethod
     def from_env(cls) -> PipelineConfig:
@@ -129,6 +148,12 @@ class PipelineConfig:
             kwargs["bc_w_evidence"] = float(v)
         if v := os.getenv("BC_W_SUBTYPE"):
             kwargs["bc_w_subtype"] = float(v)
+        if v := os.getenv("BC_S_Q_CAP"):
+            kwargs["bc_s_q_cap"] = float(v)
+        if v := os.getenv("BC_DE_SET_TOP_N"):
+            kwargs["bc_de_set_top_n"] = int(v)
+        if v := os.getenv("BC_MAX_GENE_SET_SIZE"):
+            kwargs["bc_max_gene_set_size"] = int(v)
 
         return cls(**kwargs)
 
@@ -212,18 +237,42 @@ BC_ANNOTATION_SOURCES: dict[str, list[str] | None] = {
     "MSigDB_Hallmark_2020": None,
 }
 
+def _is_de_set_name(set_name: str) -> bool:
+    """Return True if a gating set name looks like a TCGA-BRCA DE/UP/DOWN set.
+
+    These are the sets whose GMT files preserve wilcoxon rank order and
+    that benefit from top-N truncation. Mutation / methylation sets are
+    excluded so they remain at their natural (typically small) size.
+    """
+    upper = set_name.upper()
+    if "MUTATION" in upper or "METH" in upper or "HYPER" in upper or "HYPO" in upper:
+        return False
+    return ("_DE_" in upper) or upper.endswith("_UP") or upper.endswith("_DOWN")
+
+
 def _load_gene_set_sources(
     sources: dict[str, list[str] | None],
     organism: str = "Human",
     label: str = "reference",
+    config: PipelineConfig | None = None,
 ) -> dict[str, set[str]]:
     """Load gene-set libraries from gseapy or local TCGA-BRCA .gmt files.
 
     For the special library name "TCGA_BRCA_DERIVED", loads gene sets from
     data/reference_gene_sets/*.gmt instead of querying Enrichr.
+
+    When ``config`` is provided, two trimming steps are applied to the
+    TCGA-BRCA gating sets:
+
+    * ``config.bc_de_set_top_n``  truncates DE/UP/DOWN sets to their
+      top-N entries (the GMT files preserve wilcoxon rank order).
+    * ``config.bc_max_gene_set_size``  drops any remaining set larger
+      than this cap.
     """
     merged: dict[str, set[str]] = {}
     total_raw = 0
+    top_n = int(getattr(config, "bc_de_set_top_n", 0) or 0)
+    max_size = int(getattr(config, "bc_max_gene_set_size", 0) or 0)
 
     for lib_name, disease_terms in sources.items():
         # Special handling for TCGA-BRCA derived gene sets
@@ -234,10 +283,30 @@ def _load_gene_set_sources(
                 logger.warning("  No TCGA-BRCA gene sets found - run build_tcga_brca_gene_sets() first")
                 continue
 
+            kept = 0
+            dropped = 0
             for set_name, genes in tcga_sets.items():
-                merged[set_name] = set(genes)
+                trimmed = list(genes)
+                if top_n > 0 and _is_de_set_name(set_name) and len(trimmed) > top_n:
+                    logger.info(
+                        "    truncate %s: %d → top %d genes",
+                        set_name, len(trimmed), top_n,
+                    )
+                    trimmed = trimmed[:top_n]
+                if max_size > 0 and len(trimmed) > max_size:
+                    logger.info(
+                        "    drop %s (%d genes > max %d)",
+                        set_name, len(trimmed), max_size,
+                    )
+                    dropped += 1
+                    continue
+                merged[set_name] = set(trimmed)
+                kept += 1
 
-            logger.info("  TCGA_BRCA_DERIVED: %d gene sets loaded", len(tcga_sets))
+            logger.info(
+                "  TCGA_BRCA_DERIVED: %d gene sets loaded (%d dropped)",
+                kept, dropped,
+            )
             total_raw += len(tcga_sets)
             continue
 
@@ -499,7 +568,9 @@ def compute_bc_relevance_score_and_pass(
     subtype_n = len(_csv_field_tokens(gate.get("subtype_coverage")))
 
     q_safe = max(best_q, 1e-300)
-    s_q = float(-np.log10(q_safe))
+    s_q_raw = float(-np.log10(q_safe))
+    s_q_cap = float(config.bc_s_q_cap) if config.bc_s_q_cap and config.bc_s_q_cap > 0 else float("inf")
+    s_q = min(s_q_raw, s_q_cap)
     k_gate = max(config.bc_k_gate, 1)
     s_k = min(best_k / k_gate, 3.0)
 
@@ -539,12 +610,16 @@ def compute_breast_cancer_relevance(
     """
     # ── Load both tiers ──
     logger.info("Loading gating sources (disease databases) …")
-    gating_sets = _load_gene_set_sources(BC_GATING_SOURCES, config.species, "gating")
+    gating_sets = _load_gene_set_sources(
+        BC_GATING_SOURCES, config.species, "gating", config=config,
+    )
     if not gating_sets:
         raise RuntimeError("Step 1 failed: no gating gene sets available")
 
     logger.info("Loading annotation sources …")
-    annot_sets = _load_gene_set_sources(BC_ANNOTATION_SOURCES, config.species, "annotation")
+    annot_sets = _load_gene_set_sources(
+        BC_ANNOTATION_SOURCES, config.species, "annotation", config=config,
+    )
 
     # ── Restrict to background ──
     background_genes = set(probe_gene_map["Gene"].dropna().unique())
@@ -1011,11 +1086,39 @@ _TAIL_COLUMN_ORDER = [
 ]
 
 
-def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
-    """Filter on BC overlap q <= 0.05, sort by Pi_Score then bc_relevance_score, apply ranking column order."""
+RANKING_MODES = ("pi", "q")
+
+
+def integrate_and_rank(
+    pathway_df: pd.DataFrame,
+    ranking_mode: str = "pi",
+    *,
+    filter_by_qvalue: bool = True,
+) -> pd.DataFrame:
+    """Optionally filter on BC overlap q <= 0.05 and rank pathways.
+
+    Parameters
+    ----------
+    ranking_mode : {"pi", "q"}, default "pi"
+        ``"pi"`` (z-scores branch): sort by ``Pi_Score`` desc, then
+        ``bc_relevance_score`` (or ``Discovery_Score``) desc.
+        ``"q"`` (all-pathways branch): sort by ``q_value`` ascending (more
+        significant first), then ``bc_relevance_score`` desc, then
+        ``Discovery_Score`` desc. ``Pi_Score`` is preserved (NaN allowed) so
+        the on-disk schema stays consistent across branches.
+    filter_by_qvalue : bool, default True
+        When True (the default used for the headline ranking outputs), drop
+        pathways whose BC-overlap q-value exceeds 0.05. When False, every
+        input pathway is kept so callers can emit an unfiltered ORA dump.
+    """
+    if ranking_mode not in RANKING_MODES:
+        raise ValueError(
+            f"ranking_mode must be one of {RANKING_MODES}, got {ranking_mode!r}"
+        )
+
     qval_col = "bc_relevance_best_qval" if "bc_relevance_best_qval" in pathway_df.columns else "Best_Overlap_Qvalue"
 
-    if qval_col in pathway_df.columns:
+    if filter_by_qvalue and qval_col in pathway_df.columns:
         n_before = len(pathway_df)
         pathway_df = pathway_df[
             pathway_df[qval_col].le(0.05)
@@ -1039,22 +1142,36 @@ def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
         pathway_df = pathway_df.copy()
         pathway_df["q_value"] = np.nan
 
-    sort_cols, ascending = [], []
-    if "Pi_Score" in pathway_df.columns:
-        sort_cols.append("Pi_Score")
-        ascending.append(False)
-    if "bc_relevance_score" in pathway_df.columns:
-        sort_cols.append("bc_relevance_score")
-        ascending.append(False)
-    elif "Discovery_Score" in pathway_df.columns:
-        sort_cols.append("Discovery_Score")
-        ascending.append(False)
+    sort_cols: list[str] = []
+    ascending: list[bool] = []
+    if ranking_mode == "pi":
+        if "Pi_Score" in pathway_df.columns:
+            sort_cols.append("Pi_Score")
+            ascending.append(False)
+        if "bc_relevance_score" in pathway_df.columns:
+            sort_cols.append("bc_relevance_score")
+            ascending.append(False)
+        elif "Discovery_Score" in pathway_df.columns:
+            sort_cols.append("Discovery_Score")
+            ascending.append(False)
+    else:  # ranking_mode == "q"
+        if "q_value" in pathway_df.columns:
+            sort_cols.append("q_value")
+            ascending.append(True)
+        if "bc_relevance_score" in pathway_df.columns:
+            sort_cols.append("bc_relevance_score")
+            ascending.append(False)
+        if "Discovery_Score" in pathway_df.columns:
+            sort_cols.append("Discovery_Score")
+            ascending.append(False)
 
     if sort_cols:
         pathway_df = pathway_df.sort_values(sort_cols, ascending=ascending)
         logger.info(
-            "Rank sort order: %s (all descending)",
+            "Rank sort order (%s): %s (asc=%s)",
+            ranking_mode,
             ", ".join(sort_cols),
+            ", ".join(str(a) for a in ascending),
         )
 
     pathway_df = pathway_df.reset_index(drop=True)
@@ -1071,21 +1188,91 @@ def integrate_and_rank(pathway_df: pd.DataFrame) -> pd.DataFrame:
     return pathway_df
 
 
+_DIRECTION_LABELS: tuple[tuple[str, str], ...] = (
+    ("activated", "ACTIVATED"),
+    ("inhibited", "INHIBITED"),
+)
+
+
+def split_by_direction(pathway_df: pd.DataFrame) -> dict[str, pd.DataFrame]:
+    """Split a ranking DataFrame by Pi_Score sign into activated / inhibited / neutral.
+
+    Activated (Pi_Score > 0) preserves the input descending Pi_Score order so the
+    strongest upregulated signal is at the top. Inhibited (Pi_Score < 0) is
+    re-sorted by Pi_Score ascending so the strongest downregulated signal is at
+    the top. Neutral covers exact zero / NaN Pi_Score (significant by p-value
+    but non-directional).
+
+    Each returned frame has Final_Rank re-numbered from 1.
+    """
+    if pathway_df.empty or "Pi_Score" not in pathway_df.columns:
+        return {}
+
+    pi = pd.to_numeric(pathway_df["Pi_Score"], errors="coerce")
+
+    groups: dict[str, pd.DataFrame] = {
+        "activated": pathway_df.loc[pi > 0].copy(),
+        "inhibited": pathway_df.loc[pi < 0].copy(),
+        "neutral": pathway_df.loc[(pi == 0) | pi.isna()].copy(),
+    }
+
+    if not groups["inhibited"].empty:
+        sort_cols = ["Pi_Score"]
+        ascending = [True]
+        if "bc_relevance_score" in groups["inhibited"].columns:
+            sort_cols.append("bc_relevance_score")
+            ascending.append(False)
+        groups["inhibited"] = groups["inhibited"].sort_values(sort_cols, ascending=ascending)
+
+    out: dict[str, pd.DataFrame] = {}
+    for label, sub in groups.items():
+        if sub.empty:
+            continue
+        sub = sub.reset_index(drop=True)
+        if "Final_Rank" in sub.columns:
+            sub["Final_Rank"] = sub.index + 1
+        out[label] = sub
+    return out
+
+
 def export_results(
     pathway_df: pd.DataFrame,
     config: PipelineConfig,
     source_label: str = "",
+    *,
+    output_basename: str = "pathway_discovery_ranking",
 ) -> None:
-    """Write ranked pathways to CSV."""
+    """Write ranked pathways to CSV (combined + activated/inhibited splits).
+
+    The combined CSV preserves all results in a single ranking. The split CSVs
+    keep the same columns but separate pathways by Pi_Score direction so the
+    biological interpretation stays clear: activated pathways represent
+    upregulated signal (primary discovery focus) and inhibited pathways
+    represent downregulated signal (distinct biological meaning). Neutral
+    pathways (Pi_Score == 0 or NaN) are kept in the combined ranking only and
+    are not split out into a separate CSV.
+
+    Output filenames follow ``<output_basename>[_<source_label>][_<DIRECTION>].csv``.
+    """
     out_dir = Path(config.results_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     suffix = f"_{source_label}" if source_label else ""
 
-    ranking_path = out_dir / f"pathway_discovery_ranking{suffix}.csv"
+    ranking_path = out_dir / f"{output_basename}{suffix}.csv"
     pathway_df.to_csv(ranking_path, index=False)
     logger.info("Ranking CSV saved to %s", ranking_path)
 
-    logger.info("Top 5 pathways:")
+    splits = split_by_direction(pathway_df)
+    for label, token in _DIRECTION_LABELS:
+        sub = splits.get(label)
+        if sub is None or sub.empty:
+            logger.info("  %s: 0 pathways (no split CSV written)", token)
+            continue
+        path = out_dir / f"{output_basename}{suffix}_{token}.csv"
+        sub.to_csv(path, index=False)
+        logger.info("  %s: %d pathways → %s", token, len(sub), path)
+
+    logger.info("Top 5 pathways (combined):")
     for _, row in pathway_df.head(5).iterrows():
         pi = row.get("Pi_Score", "N/A")
         disc = row.get("Discovery_Score", "N/A")
@@ -1098,6 +1285,30 @@ def export_results(
             row.get("Final_Rank", "?"), row["Pathway"], pi, disc,
         )
 
+    activated = splits.get("activated")
+    if activated is not None and not activated.empty:
+        logger.info("Top 5 ACTIVATED pathways (Pi_Score > 0):")
+        for _, row in activated.head(5).iterrows():
+            pi = row.get("Pi_Score", "N/A")
+            if isinstance(pi, float):
+                pi = f"{pi:.4f}"
+            logger.info(
+                "  #%d  %s  (Pi=%s)",
+                row.get("Final_Rank", "?"), row["Pathway"], pi,
+            )
+
+    inhibited = splits.get("inhibited")
+    if inhibited is not None and not inhibited.empty:
+        logger.info("Top 5 INHIBITED pathways (Pi_Score < 0):")
+        for _, row in inhibited.head(5).iterrows():
+            pi = row.get("Pi_Score", "N/A")
+            if isinstance(pi, float):
+                pi = f"{pi:.4f}"
+            logger.info(
+                "  #%d  %s  (Pi=%s)",
+                row.get("Final_Rank", "?"), row["Pathway"], pi,
+            )
+
 
 # ═══════════════════════════════════════════════════════════════════════
 # Orchestrator
@@ -1109,6 +1320,9 @@ def run_pipeline(
     config: PipelineConfig | None = None,
     beta_matrix: pd.DataFrame | None = None,
     source_label: str = "",
+    *,
+    ranking_mode: str = "pi",
+    output_basename: str = "pathway_discovery_ranking",
 ) -> pd.DataFrame:
     """Execute the discovery pipeline (Steps 1, 2, and optionally 3).
 
@@ -1128,6 +1342,13 @@ def run_pipeline(
         skipped.
     source_label : str, optional
         Label appended to output filenames (e.g. ``"paired"`` or ``"np"``).
+    ranking_mode : {"pi", "q"}, default "pi"
+        Final-stage ranking strategy. Use ``"pi"`` for the z-scores branch
+        (Pi-based ordering) and ``"q"`` for the all-pathways branch (q-value
+        based ordering).
+    output_basename : str, default "pathway_discovery_ranking"
+        Basename for the ranking CSVs (e.g. ``"discovery_pathways"`` produces
+        ``discovery_pathways.csv`` plus ``discovery_pathways_<DIRECTION>.csv``).
 
     Returns
     -------
@@ -1197,8 +1418,28 @@ def run_pipeline(
     logger.info("=" * 60)
     logger.info("Step 4 — Integration, ranking, export")
     logger.info("=" * 60)
-    pathway_df = integrate_and_rank(pathway_df)
-    export_results(pathway_df, config, source_label)
+
+    out_dir = Path(config.results_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    suffix = f"_{source_label}" if source_label else ""
+
+    # Unfiltered ORA dump: every input pathway with all computed columns.
+    # This bypasses the bc_relevance_score gate (rows excluded from Step 2 keep
+    # NaN gap columns) and the q <= 0.05 filter applied to the headline ranking.
+    all_ranked = integrate_and_rank(
+        pathway_df,
+        ranking_mode=ranking_mode,
+        filter_by_qvalue=False,
+    )
+    all_ora_path = out_dir / f"all_ora_pathways{suffix}.csv"
+    all_ranked.to_csv(all_ora_path, index=False)
+    logger.info(
+        "All ORA pathways CSV (unfiltered, %d rows) saved to %s",
+        len(all_ranked), all_ora_path,
+    )
+
+    pathway_df = integrate_and_rank(pathway_df, ranking_mode=ranking_mode)
+    export_results(pathway_df, config, source_label, output_basename=output_basename)
 
     logger.info("Pipeline complete.")
     return pathway_df

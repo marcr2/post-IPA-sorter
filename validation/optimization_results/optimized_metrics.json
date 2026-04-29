@@ -1,0 +1,47 @@
+{
+  "positive_pass_rate": 0.21052631578947367,
+  "negative_pass_rate": 0.08333333333333333,
+  "positive_count": 19,
+  "negative_count": 12,
+  "positive_pass_count": 4,
+  "negative_pass_count": 1,
+  "sensitivity": 0.21052631578947367,
+  "specificity": 0.9166666666666666,
+  "precision": 0.8,
+  "f1_score": 0.3333333333333333,
+  "accuracy": 0.4838709677419355,
+  "confusion_matrix": [
+    [
+      11,
+      1
+    ],
+    [
+      15,
+      4
+    ]
+  ],
+  "true_positives": 4,
+  "false_positives": 1,
+  "true_negatives": 11,
+  "false_negatives": 15,
+  "roc_auc": 0.4385964912280702,
+  "positive_scores": {
+    "mean": 2.5271658097282157,
+    "median": 0.6666666666666666,
+    "std": 3.4452423935289724,
+    "min": 0.0,
+    "max": 12.0,
+    "q25": 0.0,
+    "q75": 4.657410493049513
+  },
+  "negative_scores": {
+    "mean": 2.3050391852525247,
+    "median": 1.299048005645285,
+    "std": 2.596682512629404,
+    "min": 0.0,
+    "max": 7.20898999132027,
+    "q25": 0.7086561667713921,
+    "q75": 2.681582870657976
+  },
+  "score_separation": 0.22212662447569098
+}
