@@ -25,7 +25,7 @@ import time
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterable
 
 from dotenv import load_dotenv
 
@@ -44,6 +44,24 @@ logger = logging.getLogger(__name__)
 # ═══════════════════════════════════════════════════════════════════════
 # Step 0 — Configuration, validation, logging
 # ═══════════════════════════════════════════════════════════════════════
+
+def _default_context_weights() -> dict[str, float]:
+    return {
+        "TSS200": 1.0,
+        "TSS1500": 0.9,
+        "5'UTR": 0.7,
+        "1stExon": 0.7,
+        "Body": 0.4,
+        "3'UTR": 0.2,
+        "Intergenic": 0.2,
+        "ExonBnd": 0.5,
+        "DEFAULT": 0.5,
+        "Island": 1.0,
+        "Shore": 0.7,
+        "Shelf": 0.4,
+        "OpenSea": 0.2,
+    }
+
 
 @dataclass
 class PipelineConfig:
@@ -101,6 +119,41 @@ class PipelineConfig:
     # for hemoglobin/random gene lists. Set to 0 / None to disable.
     bc_max_gene_set_size: int = 1000
 
+    # ── v2 scoring engine ──
+    # v1: legacy additive ORA-derived score (compute_bc_relevance_score_and_pass)
+    # v2: multiplicative GSEA + topology + bio penalty score
+    bc_score_engine: str = "v2"  # {"v1","v2"}
+
+    # ── GSEA prerank ──
+    gsea_min_size: int = 5
+    gsea_max_size: int = 500
+    gsea_permutation_n: int = 1000
+    gsea_weight: float = 1.0
+    gsea_seed: int = 42
+
+    # ── v2 statistical strength caps ──
+    bc_neg_log_q_cap: float = 6.0
+    bc_nes_cap: float = 3.0
+
+    # ── v2 biological penalty ──
+    bc_pen_subtype_alpha: float = 0.6
+    bc_pen_evidence_alpha: float = 0.6
+    bc_pen_annotation_alpha: float = 0.4
+    bc_pen_floor: float = 0.05
+
+    # ── topology multiplier ──
+    topo_enabled: bool = True
+    topo_metric: str = "out_degree_centrality"  # {out_degree_centrality, betweenness, root_distance}
+    topo_alpha: float = 0.5
+    topo_score_cutoff: float = 0.7
+    topo_use_signed: bool = True
+
+    # ── genomic context + Δβ ingestion ──
+    context_weights: dict[str, float] = field(default_factory=_default_context_weights)
+    probe_aggregation: str = "weighted_mean"  # {"weighted_mean","weighted_signed_max"}
+    deltabeta_path: str | None = None
+    probe_context_path: str | None = None
+
     @classmethod
     def from_env(cls) -> PipelineConfig:
         """Build a config from environment variables / .env file."""
@@ -154,6 +207,54 @@ class PipelineConfig:
             kwargs["bc_de_set_top_n"] = int(v)
         if v := os.getenv("BC_MAX_GENE_SET_SIZE"):
             kwargs["bc_max_gene_set_size"] = int(v)
+
+        if v := os.getenv("BC_SCORE_ENGINE"):
+            kwargs["bc_score_engine"] = v.strip().lower()
+        if v := os.getenv("GSEA_MIN_SIZE"):
+            kwargs["gsea_min_size"] = int(v)
+        if v := os.getenv("GSEA_MAX_SIZE"):
+            kwargs["gsea_max_size"] = int(v)
+        if v := os.getenv("GSEA_PERMUTATION_N"):
+            kwargs["gsea_permutation_n"] = int(v)
+        if v := os.getenv("GSEA_WEIGHT"):
+            kwargs["gsea_weight"] = float(v)
+        if v := os.getenv("GSEA_SEED"):
+            kwargs["gsea_seed"] = int(v)
+        if v := os.getenv("BC_NEG_LOG_Q_CAP"):
+            kwargs["bc_neg_log_q_cap"] = float(v)
+        if v := os.getenv("BC_NES_CAP"):
+            kwargs["bc_nes_cap"] = float(v)
+        if v := os.getenv("BC_PEN_SUBTYPE_ALPHA"):
+            kwargs["bc_pen_subtype_alpha"] = float(v)
+        if v := os.getenv("BC_PEN_EVIDENCE_ALPHA"):
+            kwargs["bc_pen_evidence_alpha"] = float(v)
+        if v := os.getenv("BC_PEN_ANNOTATION_ALPHA"):
+            kwargs["bc_pen_annotation_alpha"] = float(v)
+        if v := os.getenv("BC_PEN_FLOOR"):
+            kwargs["bc_pen_floor"] = float(v)
+        if v := os.getenv("TOPO_ENABLED"):
+            kwargs["topo_enabled"] = v.strip().lower() in ("1", "true", "yes", "y")
+        if v := os.getenv("TOPO_METRIC"):
+            kwargs["topo_metric"] = v.strip()
+        if v := os.getenv("TOPO_ALPHA"):
+            kwargs["topo_alpha"] = float(v)
+        if v := os.getenv("TOPO_SCORE_CUTOFF"):
+            kwargs["topo_score_cutoff"] = float(v)
+        if v := os.getenv("TOPO_USE_SIGNED"):
+            kwargs["topo_use_signed"] = v.strip().lower() in ("1", "true", "yes", "y")
+        if v := os.getenv("CONTEXT_WEIGHTS_JSON"):
+            try:
+                obj = json.loads(v)
+                if isinstance(obj, dict):
+                    kwargs["context_weights"] = {str(k): float(val) for k, val in obj.items()}
+            except Exception:
+                logger.warning("Invalid CONTEXT_WEIGHTS_JSON; ignoring")
+        if v := os.getenv("PROBE_AGGREGATION"):
+            kwargs["probe_aggregation"] = v.strip()
+        if v := os.getenv("DELTABETA_PATH"):
+            kwargs["deltabeta_path"] = v
+        if v := os.getenv("PROBE_CONTEXT_PATH"):
+            kwargs["probe_context_path"] = v
 
         return cls(**kwargs)
 
@@ -553,6 +654,406 @@ def _csv_field_tokens(val: Any) -> set[str]:
     return {x.strip() for x in s.split(",") if x.strip()}
 
 
+# ═══════════════════════════════════════════════════════════════════════
+# Step 1a — Genomic context + ranking metric (v2)
+# ═══════════════════════════════════════════════════════════════════════
+
+_REFGENE_LABELS = {
+    "TSS200",
+    "TSS1500",
+    "5'UTR",
+    "1stExon",
+    "Body",
+    "3'UTR",
+    "ExonBnd",
+    "Intergenic",
+}
+_CPG_LABELS = {"Island", "Shore", "Shelf", "OpenSea"}
+
+
+def context_weight(contexts: Iterable[str], table: dict[str, float]) -> float:
+    """Multiplicative genomic-context weight for one probe."""
+    cs = {c.strip() for c in contexts if isinstance(c, str) and c.strip()}
+    refg = cs & _REFGENE_LABELS
+    cpgs = cs & _CPG_LABELS
+    default_gene = float(table.get("DEFAULT", 0.5))
+    w_gene = max((float(table.get(c, default_gene)) for c in refg), default=default_gene)
+    # Missing CpG relation is treated as neutral (1.0), not a penalty.
+    w_cpg = max((float(table.get(c, 1.0)) for c in cpgs), default=1.0)
+    return float(w_gene * w_cpg)
+
+
+def _read_probe_keyed_table(path: str | Path) -> pd.DataFrame:
+    p = Path(path)
+    if not p.is_file():
+        raise FileNotFoundError(p)
+    sep = "\t" if p.suffix.lower() in {".tsv", ".tab"} else ","
+    return pd.read_csv(p, sep=sep)
+
+
+def read_probe_deltabeta(path: str | Path) -> pd.DataFrame:
+    """Read a probe-keyed Δβ table into DataFrame[Probe, deltaBeta]."""
+    from . import network_construction
+
+    df = _read_probe_keyed_table(path)
+    if "Probe" not in df.columns:
+        raise ValueError("deltabeta table must include column 'Probe'")
+    candidates = network_construction.detect_numeric_columns(path, exclude_id_like=True)
+    value_col = None
+    for c in ("deltaBeta", "delta_beta", "DeltaBeta", "delta"):
+        if c in df.columns:
+            value_col = c
+            break
+    if value_col is None:
+        value_col = candidates[0] if candidates else None
+    if value_col is None:
+        raise ValueError("Could not detect deltaBeta numeric column in deltabeta table")
+    out = df[["Probe", value_col]].copy()
+    out = out.rename(columns={value_col: "deltaBeta"})
+    out["deltaBeta"] = pd.to_numeric(out["deltaBeta"], errors="coerce")
+    out = out.dropna(subset=["Probe"])
+    return out
+
+
+def read_probe_context(path: str | Path) -> pd.DataFrame:
+    """Read a probe-context sidecar into DataFrame[Probe, RefGene_Group, CpG_Relation]."""
+    df = _read_probe_keyed_table(path)
+    if "Probe" not in df.columns:
+        raise ValueError("probe context table must include column 'Probe'")
+    keep: list[str] = ["Probe"]
+    for col in ("RefGene_Group", "RefGene Group", "RefGeneGroup"):
+        if col in df.columns:
+            df = df.rename(columns={col: "RefGene_Group"})
+            keep.append("RefGene_Group")
+            break
+    for col in ("CpG_Relation", "CpG Relation", "CpGRelation", "Relation_to_UCSC_CpG_Island"):
+        if col in df.columns:
+            df = df.rename(columns={col: "CpG_Relation"})
+            keep.append("CpG_Relation")
+            break
+    if "RefGene_Group" not in df.columns and "CpG_Relation" not in df.columns:
+        raise ValueError("probe context table must include 'RefGene_Group' and/or 'CpG_Relation'")
+    return df[keep].copy()
+
+
+def _split_context_field(val: object) -> list[str]:
+    if val is None:
+        return []
+    try:
+        if pd.isna(val):
+            return []
+    except Exception:
+        pass
+    s = str(val).strip()
+    if not s:
+        return []
+    # Illumina annotations typically use ';' separators, but allow commas too.
+    s = s.replace(",", ";")
+    return [x.strip() for x in s.split(";") if x.strip()]
+
+
+def build_probe_level_metric(
+    deltabeta_df: pd.DataFrame,
+    probe_gene_map: pd.DataFrame,
+    context_weights: dict[str, float],
+    *,
+    probe_context_path: str | Path | None = None,
+) -> pd.DataFrame:
+    """Join probe-level Δβ + genomic context into a probe-gene metric table."""
+    if "Probe" not in deltabeta_df.columns or "deltaBeta" not in deltabeta_df.columns:
+        raise ValueError("deltabeta_df must have columns ['Probe','deltaBeta']")
+    if "Probe" not in probe_gene_map.columns or "Gene" not in probe_gene_map.columns:
+        raise ValueError("probe_gene_map must have columns ['Probe','Gene']")
+
+    ctx_df: pd.DataFrame | None = None
+    if {"RefGene_Group", "CpG_Relation"} & set(probe_gene_map.columns):
+        cols = ["Probe"]
+        if "RefGene_Group" in probe_gene_map.columns:
+            cols.append("RefGene_Group")
+        if "CpG_Relation" in probe_gene_map.columns:
+            cols.append("CpG_Relation")
+        ctx_df = probe_gene_map[cols].drop_duplicates("Probe")
+    elif probe_context_path is not None:
+        ctx_df = read_probe_context(probe_context_path)
+
+    base = deltabeta_df.merge(
+        probe_gene_map[["Probe", "Gene"]].dropna().drop_duplicates(),
+        on="Probe",
+        how="inner",
+    )
+    if ctx_df is not None:
+        base = base.merge(ctx_df, on="Probe", how="left")
+
+    def _w(row: pd.Series) -> float:
+        contexts: list[str] = []
+        if "RefGene_Group" in row:
+            contexts.extend(_split_context_field(row.get("RefGene_Group")))
+        if "CpG_Relation" in row:
+            contexts.extend(_split_context_field(row.get("CpG_Relation")))
+        return context_weight(contexts, context_weights) if contexts else float(context_weights.get("DEFAULT", 0.5))
+
+    base = base.copy()
+    base["deltaBeta"] = pd.to_numeric(base["deltaBeta"], errors="coerce")
+    base = base.dropna(subset=["Gene", "deltaBeta"])
+    base["w_c"] = base.apply(_w, axis=1)
+    base["weighted_delta"] = base["w_c"].astype(float) * base["deltaBeta"].astype(float)
+    return base[["Probe", "Gene", "deltaBeta", "w_c", "weighted_delta"]].copy()
+
+
+def build_gene_ranking(
+    probe_table: pd.DataFrame,
+    *,
+    aggregation: str = "weighted_mean",
+) -> pd.Series:
+    """Aggregate probes to genes; return gene-indexed ranking metric sorted descending."""
+    if probe_table.empty:
+        return pd.Series(dtype=float)
+    df = probe_table.copy()
+    df["Gene"] = df["Gene"].astype("string").str.upper()
+    df = df.dropna(subset=["Gene"])
+    if aggregation == "weighted_signed_max":
+        df["abs_weighted"] = (df["weighted_delta"].astype(float)).abs()
+        idx = df.groupby("Gene")["abs_weighted"].idxmax()
+        out = df.loc[idx].set_index("Gene")["weighted_delta"].astype(float)
+    else:  # weighted_mean
+        eps = 1e-12
+        num = df.groupby("Gene")["weighted_delta"].sum()
+        den = df.groupby("Gene")["w_c"].sum().astype(float) + eps
+        out = (num / den).astype(float)
+    out = out.replace([np.inf, -np.inf], np.nan).dropna()
+    out = out.sort_values(ascending=False)
+    out.name = "rank_metric"
+    return out
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Step 1b — GSEA prerank (v2)
+# ═══════════════════════════════════════════════════════════════════════
+
+
+def run_gsea_step1(
+    rnk: pd.Series,
+    gene_sets: dict[str, list[str]],
+    config: PipelineConfig,
+) -> pd.DataFrame:
+    """Run GSEA prerank and return standardized per-pathway columns."""
+    rnk = rnk.dropna()
+    if rnk.empty or not gene_sets:
+        return pd.DataFrame(
+            columns=[
+                "Pathway",
+                "bc_es",
+                "bc_nes",
+                "bc_gsea_pval",
+                "bc_gsea_qval",
+                "bc_leading_edge",
+            ]
+        )
+    rnk = rnk.sort_values(ascending=False)
+    pre = gseapy.prerank(
+        rnk=rnk,
+        gene_sets=gene_sets,
+        weighted_score_type=config.gsea_weight,
+        min_size=config.gsea_min_size,
+        max_size=config.gsea_max_size,
+        permutation_num=config.gsea_permutation_n,
+        seed=config.gsea_seed,
+        no_plot=True,
+        verbose=False,
+        outdir=None,
+    )
+    df = pre.res2d.reset_index(drop=True).rename(
+        columns={
+            "Term": "Pathway",
+            "ES": "bc_es",
+            "NES": "bc_nes",
+            "NOM p-val": "bc_gsea_pval",
+            "FDR q-val": "bc_gsea_qval",
+            "Lead_genes": "bc_leading_edge",
+        }
+    )
+    keep = ["Pathway", "bc_es", "bc_nes", "bc_gsea_pval", "bc_gsea_qval", "bc_leading_edge"]
+    for col in keep:
+        if col not in df.columns:
+            df[col] = np.nan if col != "Pathway" else pd.NA
+    return df[keep].copy()
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Step 1c — Topology multiplier (v2)
+# ═══════════════════════════════════════════════════════════════════════
+
+
+def _root_distance_weights(g: "object") -> dict[str, float]:
+    import networkx as nx
+
+    if not isinstance(g, nx.DiGraph) or len(g) == 0:
+        return {}
+    sources = [n for n in g.nodes if g.in_degree(n) == 0]
+    if not sources:
+        sources = list(g.nodes)
+    raw: dict[str, float] = {}
+    for n in g.nodes:
+        best = None
+        for s in sources:
+            try:
+                d = nx.shortest_path_length(g, s, n)
+            except Exception:
+                continue
+            best = d if best is None else min(best, d)
+        raw[n] = 1.0 / (1.0 + float(best if best is not None else 1e9))
+    return raw
+
+
+def compute_topology_weights(
+    pathway_genes: list[str],
+    *,
+    edges: list["object"],
+    metric: str = "out_degree_centrality",
+    use_signed: bool = True,
+) -> dict[str, float]:
+    """Per-gene topology weight in [0, 1] on the pathway-induced directed graph."""
+    import networkx as nx
+
+    genes = [g.upper() for g in pathway_genes if isinstance(g, str) and g.strip()]
+    g = nx.DiGraph()
+    g.add_nodes_from(genes)
+    gene_set = set(genes)
+
+    for e in edges or []:
+        try:
+            a = str(getattr(e, "a")).upper()
+            b = str(getattr(e, "b")).upper()
+        except Exception:
+            continue
+        if a not in gene_set or b not in gene_set:
+            continue
+
+        directed = bool(getattr(e, "directed", False))
+        acting_on = getattr(e, "acting_on", None)
+        if directed and acting_on:
+            tgt = str(acting_on).upper()
+            src = a if tgt == b else b
+        else:
+            src, tgt = a, b
+
+        itype = str(getattr(e, "interaction_type", "") or "")
+        sign = -1.0 if (use_signed and itype == "inhibition") else 1.0
+        g.add_edge(src, tgt, weight=sign)
+
+    if len(g) == 0:
+        return {x.upper(): 0.0 for x in pathway_genes}
+
+    if metric == "betweenness":
+        raw = nx.betweenness_centrality(g)
+    elif metric == "root_distance":
+        raw = _root_distance_weights(g)
+    else:  # out degree (centrality)
+        if use_signed:
+            raw = {n: abs(g.out_degree(n, weight="weight")) for n in g.nodes}
+        else:
+            raw = nx.out_degree_centrality(g)
+
+    if not raw:
+        return {x.upper(): 0.0 for x in pathway_genes}
+    mx = max(raw.values()) or 1.0
+    return {str(n).upper(): float(v) / float(mx) for n, v in raw.items()}
+
+
+def pathway_topology_multiplier(
+    weights: dict[str, float],
+    leading_edge: list[str],
+    alpha: float,
+) -> float:
+    if not leading_edge:
+        return float(1.0 - alpha)
+    vals = [float(weights.get(g.upper(), 0.0)) for g in leading_edge if isinstance(g, str) and g.strip()]
+    if not vals:
+        return float(1.0 - alpha)
+    return float((1.0 - alpha) + alpha * (sum(vals) / len(vals)))
+
+
+def _fetch_pathway_edges(genes_union: list[str], cfg: PipelineConfig) -> list["object"]:
+    from . import network_construction
+
+    genes = [g.upper() for g in genes_union if isinstance(g, str) and g.strip()]
+    if not genes:
+        return []
+
+    cache_root = Path(cfg.cache_dir) / "networks"
+    cache = network_construction.NetworkCache(cache_root)
+
+    edges: list[network_construction.Edge] = []
+    edges.extend(
+        network_construction.fetch_string_edges(
+            genes,
+            direct_only=False,
+            score_cutoff=cfg.topo_score_cutoff,
+            cache=cache,
+            species=9606,
+            timeout_s=30.0,
+            max_per_call=200,
+        )
+    )
+    edges.extend(
+        network_construction.fetch_string_actions(
+            genes,
+            score_cutoff=cfg.topo_score_cutoff,
+            cache=cache,
+            cache_root=cache_root,
+            species=9606,
+            timeout_s=30.0,
+            max_per_call=200,
+        )
+    )
+    acc_map = network_construction.fetch_uniprot_accessions(genes, cache=cache, timeout_s=20.0)
+    edges.extend(
+        network_construction.fetch_reactome_edges(
+            genes,
+            cache=cache,
+            timeout_s=30.0,
+            accession_map=acc_map,
+        )
+    )
+    return edges
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Step 1d — Multiplicative BC relevance (v2)
+# ═══════════════════════════════════════════════════════════════════════
+
+
+def compute_bc_relevance_v2(
+    *,
+    gsea_row: pd.Series,
+    gate: dict[str, Any] | None,
+    annotation_hits: int,
+    topology_multiplier: float,
+    config: PipelineConfig,
+) -> dict[str, float]:
+    q = float(gsea_row.get("bc_gsea_qval", 1.0) or 1.0)
+    nes = float(gsea_row.get("bc_nes", 0.0) or 0.0)
+
+    s_q = min(-np.log10(q + 1e-12), float(config.bc_neg_log_q_cap)) / float(config.bc_neg_log_q_cap)
+    s_n = min(abs(nes), float(config.bc_nes_cap)) / float(config.bc_nes_cap)
+    s_stat = float(s_q * s_n)
+
+    n_sub = len(_csv_field_tokens(gate.get("subtype_coverage") if gate else None))
+    n_evi = len(_csv_field_tokens(gate.get("evidence_types") if gate else None))
+    c_sub = 1.0 - float(np.exp(-float(config.bc_pen_subtype_alpha) * n_sub))
+    c_evi = 1.0 - float(np.exp(-float(config.bc_pen_evidence_alpha) * n_evi))
+    c_ann = 1.0 - float(np.exp(-float(config.bc_pen_annotation_alpha) * float(annotation_hits)))
+    p_bio = max(float(config.bc_pen_floor), float(c_sub * c_evi * c_ann))
+
+    score = float(s_stat * float(topology_multiplier) * p_bio)
+    return {
+        "bc_stat_strength": float(s_stat),
+        "bc_context_penalty": float(p_bio),
+        "bc_topology_multiplier": float(topology_multiplier),
+        "bc_score_v2": float(score),
+    }
+
+
 def compute_bc_relevance_score_and_pass(
     gate: dict[str, Any] | None,
     config: PipelineConfig,
@@ -729,6 +1230,129 @@ def compute_breast_cancer_relevance(
 
     overlap_df = pd.DataFrame(results)
     pathway_df = pathway_df.merge(overlap_df, on="Pathway", how="inner")
+
+    # ── v2 scoring (GSEA + topology + multiplicative penalty) ──
+    engine = (config.bc_score_engine or "v1").strip().lower()
+    if engine not in {"v1", "v2"}:
+        logger.warning("Unknown bc_score_engine=%r; falling back to v1", config.bc_score_engine)
+        engine = "v1"
+
+    # Always preserve v1 score for audit continuity.
+    pathway_df = pathway_df.copy()
+    pathway_df["bc_score_v1"] = pd.to_numeric(pathway_df.get("bc_relevance_score", 0.0), errors="coerce").fillna(0.0)
+    pathway_df["bc_score_engine"] = engine
+
+    # Default empty v2 columns (filled only when we successfully run v2).
+    for col, default in [
+        ("bc_score_v2", 0.0),
+        ("bc_stat_strength", 0.0),
+        ("bc_context_penalty", float(config.bc_pen_floor)),
+        ("bc_topology_multiplier", 1.0),
+        ("bc_es", np.nan),
+        ("bc_nes", np.nan),
+        ("bc_gsea_pval", np.nan),
+        ("bc_gsea_qval", np.nan),
+        ("bc_leading_edge", pd.NA),
+        ("bc_relevance_pass_v2", False),
+    ]:
+        if col not in pathway_df.columns:
+            pathway_df[col] = default
+
+    deltabeta_path = config.deltabeta_path
+    if engine == "v2" and not deltabeta_path:
+        logger.warning("bc_score_engine=v2 requested but no deltabeta_path provided; using v1 scoring only")
+        engine = "v1"
+        pathway_df["bc_score_engine"] = engine
+
+    if engine == "v2" and deltabeta_path:
+        try:
+            deltabeta_df = read_probe_deltabeta(deltabeta_path)
+            probe_tbl = build_probe_level_metric(
+                deltabeta_df,
+                probe_gene_map,
+                config.context_weights,
+                probe_context_path=config.probe_context_path,
+            )
+            gene_rnk = build_gene_ranking(probe_tbl, aggregation=config.probe_aggregation)
+        except Exception as exc:
+            logger.warning("v2 ranking metric build failed (%s); using v1 scoring only", exc)
+            gene_rnk = pd.Series(dtype=float)
+
+        if gene_rnk is not None and not gene_rnk.empty:
+            gene_sets = {
+                str(row.Pathway): [g.strip().upper() for g in str(row.Genes).split(",") if g.strip()]
+                for _, row in pathway_df.iterrows()
+                if isinstance(row.Genes, str) and row.Genes.strip()
+            }
+            try:
+                gsea_df = run_gsea_step1(gene_rnk, gene_sets, config)
+            except Exception as exc:
+                logger.warning("GSEA prerank failed (%s); using v1 scoring only", exc)
+                gsea_df = pd.DataFrame(columns=["Pathway"])
+
+            if not gsea_df.empty and "Pathway" in gsea_df.columns:
+                pathway_df = pathway_df.merge(gsea_df, on="Pathway", how="left", suffixes=("", "_gsea"))
+
+                # Batched topology edge fetch over union of leading-edge genes.
+                edge_pool: list[object] = []
+                if bool(config.topo_enabled):
+                    union_genes: set[str] = set()
+                    for le in pathway_df["bc_leading_edge"].dropna().astype("string"):
+                        # gseapy Lead_genes is ';'-separated
+                        union_genes.update({g.strip().upper() for g in str(le).split(";") if g.strip()})
+                    if union_genes:
+                        try:
+                            edge_pool = _fetch_pathway_edges(sorted(union_genes), config)
+                        except Exception as exc:
+                            logger.warning("Topology edge fetch failed (%s); continuing without topology", exc)
+                            edge_pool = []
+
+                # Compute v2 score per pathway.
+                topo_alpha = float(config.topo_alpha)
+                for idx, row in pathway_df.iterrows():
+                    le = [
+                        g.strip().upper()
+                        for g in str(row.get("bc_leading_edge", "") or "").split(";")
+                        if g.strip()
+                    ]
+                    if bool(config.topo_enabled) and edge_pool and le:
+                        weights = compute_topology_weights(
+                            pathway_genes=le,
+                            edges=edge_pool,
+                            metric=str(config.topo_metric),
+                            use_signed=bool(config.topo_use_signed),
+                        )
+                        t_mult = pathway_topology_multiplier(weights, le, topo_alpha)
+                    else:
+                        t_mult = 1.0
+
+                    gate_summary = {
+                        "subtype_coverage": row.get("subtype_coverage"),
+                        "evidence_types": row.get("evidence_types"),
+                    }
+                    annot_hits = int(row.get("Num_Annotation_Overlaps", 0) or 0)
+                    v2 = compute_bc_relevance_v2(
+                        gsea_row=row,
+                        gate=gate_summary,
+                        annotation_hits=annot_hits,
+                        topology_multiplier=t_mult,
+                        config=config,
+                    )
+                    for k, v in v2.items():
+                        pathway_df.at[idx, k] = v
+                    pathway_df.at[idx, "bc_topology_multiplier"] = float(t_mult)
+                    pathway_df.at[idx, "bc_relevance_pass_v2"] = bool(
+                        (v2["bc_stat_strength"] >= 0.10) and (v2["bc_context_penalty"] >= 0.10)
+                    )
+
+                pathway_df["bc_score_engine"] = "v2"
+                pathway_df["bc_score_v2"] = pd.to_numeric(pathway_df["bc_score_v2"], errors="coerce").fillna(0.0)
+                pathway_df["bc_stat_strength"] = pd.to_numeric(pathway_df["bc_stat_strength"], errors="coerce").fillna(0.0)
+                pathway_df["bc_context_penalty"] = pd.to_numeric(pathway_df["bc_context_penalty"], errors="coerce").fillna(float(config.bc_pen_floor))
+                pathway_df["bc_topology_multiplier"] = pd.to_numeric(pathway_df["bc_topology_multiplier"], errors="coerce").fillna(1.0)
+
+                # Alias the headline score for downstream steps / exports.
+                pathway_df["bc_relevance_score"] = pathway_df["bc_score_v2"]
 
     n_after = len(pathway_df)
     logger.info(
@@ -1083,6 +1707,19 @@ _TAIL_COLUMN_ORDER = [
     "Best_Overlap_Genes",
     "Num_Annotation_Overlaps",
     "Best_Annotation_Set",
+    # v2 (multiplicative) BC scoring — appended (no reordering of legacy columns)
+    "bc_score_v2",
+    "bc_stat_strength",
+    "bc_context_penalty",
+    "bc_topology_multiplier",
+    "bc_nes",
+    "bc_es",
+    "bc_gsea_pval",
+    "bc_gsea_qval",
+    "bc_leading_edge",
+    "bc_score_engine",
+    "bc_score_v1",
+    "bc_relevance_pass_v2",
 ]
 
 
@@ -1361,6 +1998,11 @@ def run_pipeline(
     setup_logging()
     validate_inputs(pathway_df, beta_matrix, probe_gene_map)
 
+    # Retune Step-2 gating default for v2 (bounded [0,1]) while preserving v1 legacy default.
+    engine = (config.bc_score_engine or "v1").strip().lower()
+    if engine == "v2" and float(config.bc_step2_min_score) == 2.5:
+        config.bc_step2_min_score = 0.15
+
     logger.info("=" * 60)
     logger.info("Step 1 — Breast-cancer relevance filter")
     logger.info("=" * 60)
@@ -1436,6 +2078,13 @@ def run_pipeline(
     logger.info(
         "All ORA pathways CSV (unfiltered, %d rows) saved to %s",
         len(all_ranked), all_ora_path,
+    )
+
+    all_gsea_path = out_dir / f"all_gsea_pathways{suffix}.csv"
+    all_ranked.to_csv(all_gsea_path, index=False)
+    logger.info(
+        "All GSEA pathways CSV (unfiltered, %d rows) saved to %s",
+        len(all_ranked), all_gsea_path,
     )
 
     pathway_df = integrate_and_rank(pathway_df, ranking_mode=ranking_mode)

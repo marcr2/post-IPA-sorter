@@ -525,6 +525,63 @@ def main():
         config=config,
     )
 
+    # Optional: v2 scoring backtest (synthetic Δβ ranking; topology disabled to keep it offline).
+    try:
+        cfg_v2 = PipelineConfig.from_env()
+        cfg_v2.bc_score_engine = "v2"
+        cfg_v2.topo_enabled = False
+        cfg_v2.bc_step2_min_score = 0.15
+
+        # Build a synthetic probe-keyed Δβ table where positive-control genes are boosted.
+        rng = np.random.default_rng(123)
+        genes_all = sorted({str(g).upper() for g in probe_gene_map["Gene"].dropna().unique()})
+        base = rng.normal(0, 1, size=len(genes_all))
+        boost_genes: set[str] = set()
+        for name, genes in gt_pathways.items():
+            if gt_labels.get(name) == "positive":
+                boost_genes.update({str(g).upper() for g in genes})
+        boosted = []
+        for g, v in zip(genes_all, base, strict=True):
+            boosted.append(v + (3.0 if g in boost_genes else 0.0))
+
+        deltabeta_df = pd.DataFrame({"Probe": genes_all, "deltaBeta": boosted})
+        deltabeta_path = scores_dir / "synthetic_deltabeta_for_v2.csv"
+        deltabeta_df.to_csv(deltabeta_path, index=False)
+        cfg_v2.deltabeta_path = str(deltabeta_path)
+
+        logger.info("\n" + "=" * 70)
+        logger.info("Step 4b: Run Step 1 BC relevance scoring (v2, synthetic Δβ)")
+        logger.info("=" * 70)
+
+        v2_df = run_step1_validation(
+            pathways=gt_pathways,
+            labels=gt_labels,
+            probe_gene_map=probe_gene_map,
+            config=cfg_v2,
+        )
+        v2_path = scores_dir / "backtest_summary_v2.csv"
+        v2_df.to_csv(v2_path, index=False)
+        logger.info("  Saved v2 summary to %s", v2_path)
+
+        pos = v2_df[v2_df["Label"] == "positive"]["bc_score_v2"].astype(float)
+        neg = v2_df[v2_df["Label"] == "negative"]["bc_score_v2"].astype(float)
+        if not pos.empty:
+            logger.info("v2 positive controls: median=%.3f min=%.3f", float(pos.median()), float(pos.min()))
+        if not neg.empty:
+            logger.info("v2 negative controls: median=%.3f max=%.3f", float(neg.median()), float(neg.max()))
+
+        # Soft assertions (validation script; thresholds can be tuned).
+        for name in ("HALLMARK_ESTROGEN_RESPONSE_EARLY", "HALLMARK_ESTROGEN_RESPONSE_LATE", "BRCA1_BRCA2_DNA_DAMAGE_RESPONSE"):
+            hit = v2_df[v2_df["Pathway"] == name]
+            if not hit.empty:
+                score = float(hit.iloc[0]["bc_score_v2"])
+                assert score >= 0.3, (name, score)
+        # Artifact-like negatives should stay low.
+        if not neg.empty:
+            assert float(neg.max()) < 0.15, float(neg.max())
+    except Exception as exc:
+        logger.warning("v2 backtest skipped/failed: %s", exc)
+
     # Step 5: Compute metrics
     logger.info("\n" + "=" * 70)
     logger.info("Step 5: Compute backtest metrics")

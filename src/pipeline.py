@@ -415,6 +415,8 @@ def run_discovery(
     beta_matrix_path: str | Path | None = None,
     source_label: str = "",
     *,
+    deltabeta_path: str | Path | None = None,
+    probe_context_path: str | Path | None = None,
     ranking_mode: str = "pi",
     output_basename: str = "pathway_discovery_ranking",
 ) -> StepResult:
@@ -429,6 +431,8 @@ def run_discovery(
     started = time.time()
     cfg = pathway_discovery.PipelineConfig.from_env()
     cfg.results_dir = str(results_dir)
+    cfg.deltabeta_path = str(deltabeta_path) if deltabeta_path else None
+    cfg.probe_context_path = str(probe_context_path) if probe_context_path else None
     try:
         pathway_df_path = Path(pathway_df_path)
         probe_gene_map_path = Path(probe_gene_map_path)
@@ -513,6 +517,7 @@ def run_discovery(
         "ranking_csv_activated": out_dir / f"{output_basename}{suffix}_ACTIVATED.csv",
         "ranking_csv_inhibited": out_dir / f"{output_basename}{suffix}_INHIBITED.csv",
         "all_ora_pathways_csv": out_dir / f"all_ora_pathways{suffix}.csv",
+        "all_gsea_pathways_csv": out_dir / f"all_gsea_pathways{suffix}.csv",
         "cache_dir": Path(cfg.cache_dir),
     }
     metrics = {"ranked_pathways": n_out}

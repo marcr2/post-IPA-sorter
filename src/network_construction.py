@@ -1580,16 +1580,24 @@ def read_deltabeta_map(
         reader = csv.DictReader(f, delimiter=sep)
         if not reader.fieldnames:
             return {}
+        # Some TSVs have trailing delimiters, which `csv.DictReader` converts
+        # into empty-string fieldnames. Ignore those for column picking.
+        fieldnames = [c for c in (reader.fieldnames or []) if c and c.strip()]
         gene_col = gene_column or _pick_column(
-            reader.fieldnames, ("Gene", "Symbol", "HGNC", "gene", "symbol"),
+            fieldnames, ("Gene", "Symbol", "HGNC", "gene", "symbol"),
         )
         if gene_col is None:
-            gene_col = reader.fieldnames[0]
+            gene_col = fieldnames[0] if fieldnames else (reader.fieldnames[0] if reader.fieldnames else "")
         if value_column is None:
             numeric = detect_numeric_columns(p)
             value_column = numeric[0] if numeric else None
         if value_column is None:
-            raise ValueError(f"No numeric value column found in {p}")
+            logger.warning(
+                "read_deltabeta_map: no numeric value column found in %s; "
+                "continuing without deltaBeta annotations",
+                p,
+            )
+            return {}
         for raw in reader:
             g = (raw.get(gene_col) or "").strip()
             v = (raw.get(value_column) or "").strip()
