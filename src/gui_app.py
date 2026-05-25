@@ -55,6 +55,7 @@ class GuiApp(tk.Tk):
         self._last_run_name: str | None = None
 
         self._discovery_pathway_df: Path | None = None
+        self._discovery_gene_ref: Path | None = None
         self._discovery_probe_map: Path | None = None
         self._discovery_beta_matrix: Path | None = None
 
@@ -66,7 +67,7 @@ class GuiApp(tk.Tk):
 
         self._build_ui()
         self._install_logging_bridge()
-        self._prefill_discovery_pathway()
+        self._prefill_gene_reference()
         self.after(80, self._drain_events)
 
     # ──────────────────────────────────────────────────────────────────────
@@ -116,35 +117,50 @@ class GuiApp(tk.Tk):
         self._entrez_key = tk.StringVar(value="")
         self._results_dir_var = tk.StringVar(value=str(self._results_dir))
         self._disc_pathway_var = tk.StringVar(value="")
+        self._disc_gene_ref_var = tk.StringVar(value="")
         self._disc_probe_var = tk.StringVar(value="")
         self._disc_beta_var = tk.StringVar(value="")
 
-        ttk.Label(disc, text="Pathway TSV (needs Pathway + Genes columns):").grid(row=0, column=0, sticky="w")
+        ttk.Label(
+            disc,
+            text="Filtered pathways CSV (Step 1; auto-filled on Run All):",
+        ).grid(row=0, column=0, sticky="w")
         ttk.Entry(disc, textvariable=self._disc_pathway_var).grid(row=0, column=1, sticky="ew", padx=(6, 6))
         pw_btns = ttk.Frame(disc)
         pw_btns.grid(row=0, column=2, sticky="e")
         ttk.Button(pw_btns, text="Browse…", command=self._browse_disc_pathway).grid(row=0, column=0)
+
+        ttk.Label(
+            disc,
+            text="Gene reference TSV (Pathway + Genes; merged at Discovery):",
+        ).grid(row=1, column=0, sticky="w", pady=(6, 0))
+        ttk.Entry(disc, textvariable=self._disc_gene_ref_var).grid(
+            row=1, column=1, sticky="ew", padx=(6, 6), pady=(6, 0),
+        )
+        ref_btns = ttk.Frame(disc)
+        ref_btns.grid(row=1, column=2, sticky="e", pady=(6, 0))
+        ttk.Button(ref_btns, text="Browse…", command=self._browse_disc_gene_ref).grid(row=0, column=0)
         self._build_ref_btn = ttk.Button(
-            pw_btns, text="Auto-build…", command=self._build_gene_reference
+            ref_btns, text="Auto-build…", command=self._build_gene_reference,
         )
         self._build_ref_btn.grid(row=0, column=1, padx=(6, 0))
 
-        ttk.Label(disc, text="Probe→gene map CSV/TSV (Probe, Gene):").grid(row=1, column=0, sticky="w", pady=(6, 0))
-        ttk.Entry(disc, textvariable=self._disc_probe_var).grid(row=1, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
-        ttk.Button(disc, text="Browse…", command=self._browse_disc_probe).grid(row=1, column=2, sticky="e", pady=(6, 0))
+        ttk.Label(disc, text="Probe→gene map CSV/TSV (Probe, Gene):").grid(row=2, column=0, sticky="w", pady=(6, 0))
+        ttk.Entry(disc, textvariable=self._disc_probe_var).grid(row=2, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
+        ttk.Button(disc, text="Browse…", command=self._browse_disc_probe).grid(row=2, column=2, sticky="e", pady=(6, 0))
 
-        ttk.Label(disc, text="Beta matrix (optional CSV/TSV):").grid(row=2, column=0, sticky="w", pady=(6, 0))
-        ttk.Entry(disc, textvariable=self._disc_beta_var).grid(row=2, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
-        ttk.Button(disc, text="Browse…", command=self._browse_disc_beta).grid(row=2, column=2, sticky="e", pady=(6, 0))
+        ttk.Label(disc, text="Beta matrix (optional CSV/TSV):").grid(row=3, column=0, sticky="w", pady=(6, 0))
+        ttk.Entry(disc, textvariable=self._disc_beta_var).grid(row=3, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
+        ttk.Button(disc, text="Browse…", command=self._browse_disc_beta).grid(row=3, column=2, sticky="e", pady=(6, 0))
 
-        ttk.Label(disc, text="Entrez email (recommended):").grid(row=3, column=0, sticky="w", pady=(10, 0))
-        ttk.Entry(disc, textvariable=self._entrez_email).grid(row=3, column=1, sticky="ew", padx=(6, 6), pady=(10, 0))
-        ttk.Label(disc, text="Entrez API key (optional):").grid(row=4, column=0, sticky="w", pady=(6, 0))
-        ttk.Entry(disc, textvariable=self._entrez_key).grid(row=4, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
+        ttk.Label(disc, text="Entrez email (recommended):").grid(row=4, column=0, sticky="w", pady=(10, 0))
+        ttk.Entry(disc, textvariable=self._entrez_email).grid(row=4, column=1, sticky="ew", padx=(6, 6), pady=(10, 0))
+        ttk.Label(disc, text="Entrez API key (optional):").grid(row=5, column=0, sticky="w", pady=(6, 0))
+        ttk.Entry(disc, textvariable=self._entrez_key).grid(row=5, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
 
-        ttk.Label(disc, text="Results directory:").grid(row=5, column=0, sticky="w", pady=(6, 0))
-        ttk.Entry(disc, textvariable=self._results_dir_var).grid(row=5, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
-        ttk.Button(disc, text="Browse…", command=self._browse_results_dir).grid(row=5, column=2, sticky="e", pady=(6, 0))
+        ttk.Label(disc, text="Results directory:").grid(row=6, column=0, sticky="w", pady=(6, 0))
+        ttk.Entry(disc, textvariable=self._results_dir_var).grid(row=6, column=1, sticky="ew", padx=(6, 6), pady=(6, 0))
+        ttk.Button(disc, text="Browse…", command=self._browse_results_dir).grid(row=6, column=2, sticky="e", pady=(6, 0))
 
         mid = ttk.PanedWindow(self, orient=tk.HORIZONTAL)
         mid.grid(row=2, column=0, sticky="nsew", padx=10, pady=(0, 10))
@@ -238,21 +254,30 @@ class GuiApp(tk.Tk):
 
     def _browse_disc_pathway(self) -> None:
         p = filedialog.askopenfilename(
-            title="Select pathway TSV",
-            filetypes=[("TSV files", "*.tsv *.tab"), ("All files", "*.*")],
+            title="Select filtered pathways CSV (Step 1 output)",
+            filetypes=[("CSV files", "*.csv"), ("TSV files", "*.tsv *.tab"), ("All files", "*.*")],
         )
         if p:
             self._discovery_pathway_df = Path(p)
             self._disc_pathway_var.set(str(self._discovery_pathway_df))
 
-    def _prefill_discovery_pathway(self) -> None:
-        """If the default gene-reference TSV already exists, prefill the field."""
-        if self._disc_pathway_var.get().strip():
+    def _browse_disc_gene_ref(self) -> None:
+        p = filedialog.askopenfilename(
+            title="Select gene reference TSV (Pathway + Genes)",
+            filetypes=[("TSV files", "*.tsv *.tab"), ("All files", "*.*")],
+        )
+        if p:
+            self._discovery_gene_ref = Path(p)
+            self._disc_gene_ref_var.set(str(self._discovery_gene_ref.resolve()))
+
+    def _prefill_gene_reference(self) -> None:
+        """Prefill the gene-reference field if a default TSV already exists."""
+        if self._disc_gene_ref_var.get().strip():
             return
-        if GENE_REF_DEFAULT_PATH.is_file():
-            resolved = GENE_REF_DEFAULT_PATH.resolve()
-            self._disc_pathway_var.set(str(resolved))
-            self._discovery_pathway_df = resolved
+        resolved = pipeline.resolve_gene_reference_path()
+        if resolved is not None:
+            self._disc_gene_ref_var.set(str(resolved.resolve()))
+            self._discovery_gene_ref = resolved.resolve()
 
     def _build_gene_reference(self) -> None:
         """Run src.build_gene_reference in a worker thread and auto-fill the field."""
@@ -294,7 +319,7 @@ class GuiApp(tk.Tk):
                     ipa_paths=ipa_paths or None,
                 )
                 resolved = Path(out).resolve()
-                self._events.put(("ui", f"disc_pathway|{resolved}"))
+                self._events.put(("ui", f"disc_gene_ref|{resolved}"))
                 self._events.put(("structured", f"[ok] Built gene reference: {resolved}\n"))
             except FileNotFoundError as exc:
                 self._events.put(
@@ -362,18 +387,15 @@ class GuiApp(tk.Tk):
         run_name = self._new_run_name(analysis_tag)
         self._last_run_name = run_name
 
-        # Always keep outputs/results separated, but share the same run folder name.
+        # Step 1/2 and Discovery share one run folder under output/.
         self._out_dir = Path("output") / run_name
-        base_results = Path(self._results_dir_var.get().strip() or "output")
-        self._results_dir = base_results / run_name
+        self._results_dir = self._out_dir
 
         # Ensure folders + per-branch subfolders exist up-front so
         # "Open folder" works immediately and outputs land deterministically.
         self._out_dir.mkdir(parents=True, exist_ok=True)
-        self._results_dir.mkdir(parents=True, exist_ok=True)
         for branch in ("z-scores", "all-pathways"):
             (self._out_dir / branch).mkdir(parents=True, exist_ok=True)
-            (self._results_dir / branch).mkdir(parents=True, exist_ok=True)
         self._results_dir_var.set(str(self._results_dir))
 
     def _start(self, which: str) -> None:
@@ -414,7 +436,8 @@ class GuiApp(tk.Tk):
                 "pathway": self._disc_pathway_var.get().strip(),
                 "probe": pr,
                 "beta": self._disc_beta_var.get().strip() or None,
-                # Use the freshly computed per-run results directory.
+                "gene_reference": self._disc_gene_ref_var.get().strip()
+                or str(pipeline.resolve_gene_reference_path() or ""),
                 "results_dir": str(self._results_dir),
                 "entrez_email": self._entrez_email.get().strip() or None,
                 "entrez_api_key": self._entrez_key.get().strip() or None,
@@ -431,10 +454,11 @@ class GuiApp(tk.Tk):
         self._events.put(("structured", "[cancel] Cancellation requested. Current step will finish, then stop.\n"))
 
     def _push_discovery_input_path_if_present(self) -> None:
-        """After Step 1, point Discovery at the z-scores branch's
-        Step-1 output. Multi-input runs use ``overlapping_Pathways.csv``;
-        single-input runs use the lone ``<file_label>_Pathways.csv``. The GUI
-        runs Discovery for both branches automatically in Run All.
+        """After Step 1, set the filtered-pathways field (not the gene reference).
+
+        Multi-input runs use ``overlapping_Pathways.csv``; single-input runs use
+        the lone ``<file_label>_Pathways.csv``. Run All runs Discovery on both
+        branches using these Step-1 outputs plus the gene reference TSV.
         """
         pin = pipeline.resolve_branch_discovery_input(
             self._out_dir, "z-scores", list(self._csv_paths),
@@ -442,6 +466,12 @@ class GuiApp(tk.Tk):
         if not pin.is_file():
             return
         self._events.put(("ui", f"disc_pathway|{pin}"))
+        self._events.put(
+            (
+                "structured",
+                f"[info] Step 1 pathways for Discovery: {pin}\n",
+            )
+        )
         if self._discovery_snapshot is not None:
             self._discovery_snapshot["pathway"] = str(pin)
 
@@ -471,6 +501,7 @@ class GuiApp(tk.Tk):
                         probe_gene_map_path=self._disc_probe_var.get().strip(),
                         beta_matrix_path=beta,
                         results_dir=results_dir,
+                        gene_reference_path=self._disc_gene_ref_var.get().strip() or None,
                         entrez_email=self._entrez_email.get().strip() or None,
                         entrez_api_key=self._entrez_key.get().strip() or None,
                     ),
@@ -553,6 +584,22 @@ class GuiApp(tk.Tk):
         beta = snap.get("beta")
         beta = beta.strip() if isinstance(beta, str) and beta.strip() else None
         probe = (snap.get("probe") or "").strip()
+        gene_reference = (snap.get("gene_reference") or "").strip() or None
+        if gene_reference:
+            self._events.put(
+                (
+                    "structured",
+                    f"[info] Gene reference for merge: {gene_reference}\n",
+                )
+            )
+        else:
+            self._events.put(
+                (
+                    "structured",
+                    "[warn] No gene reference set — Discovery needs "
+                    f"a TSV under {pipeline.GENE_REFERENCE_DIR} or use Auto-build…\n",
+                )
+            )
 
         branches: tuple[tuple[str, str], ...] = (
             ("z-scores", "pi"),
@@ -585,8 +632,9 @@ class GuiApp(tk.Tk):
             self._events.put(
                 (
                     "structured",
-                    f"[info] Discovery ({branch}, ranking={ranking_mode}) "
-                    f"→ {results_dir}/discovery_pathways.csv\n",
+                    f"[info] Discovery ({branch}, ranking={ranking_mode})\n"
+                    f"       pathways: {disc_input}\n"
+                    f"       → {results_dir}/discovery_pathways.csv\n",
                 )
             )
             self._run_step(
@@ -596,6 +644,7 @@ class GuiApp(tk.Tk):
                     probe_gene_map_path=probe,
                     beta_matrix_path=beta,
                     results_dir=rd,
+                    gene_reference_path=gene_reference,
                     entrez_email=snap.get("entrez_email") or None,
                     entrez_api_key=snap.get("entrez_api_key") or None,
                     ranking_mode=rm,
@@ -633,6 +682,31 @@ class GuiApp(tk.Tk):
                 f"{k}={v}" for k, v in result.metrics.items()
             )
             self._set_step_status(key, "ok", f"{detail}  ({elapsed:.1f}s)".strip())
+            if key == "discovery" and result.metrics:
+                attached = result.metrics.get("genes_attached", 0)
+                with_genes = result.metrics.get("pathways_with_genes", 0)
+                total = result.metrics.get("pathways_total", 0)
+                ranked = result.metrics.get("ranked_pathways", 0)
+                ref = result.metrics.get("gene_reference", "")
+                lines = [
+                    "[discovery] ",
+                    f"{with_genes}/{total} pathways have gene lists",
+                ]
+                if attached:
+                    lines.append(f" ({attached} attached from reference)")
+                lines.append(f"; ranked={ranked}")
+                if ref:
+                    lines.append(f"; ref={ref}")
+                lines.append("\n")
+                self._events.put(("structured", "".join(lines)))
+                if ranked == 0 and with_genes == 0:
+                    self._events.put(
+                        (
+                            "structured",
+                            "[warn] Discovery produced no ranked pathways. "
+                            "Set Gene reference TSV and re-run, or use Auto-build…\n",
+                        )
+                    )
         else:
             self._set_step_status(key, "fail", f"failed  ({elapsed:.1f}s)")
 
@@ -748,6 +822,11 @@ class GuiApp(tk.Tk):
                     if path.strip():
                         self._disc_pathway_var.set(path.strip())
                         self._discovery_pathway_df = Path(path.strip())
+                elif kind == "ui" and payload.startswith("disc_gene_ref|"):
+                    _, path = payload.split("|", 1)
+                    if path.strip():
+                        self._disc_gene_ref_var.set(path.strip())
+                        self._discovery_gene_ref = Path(path.strip())
                 else:
                     # ignore unknown
                     pass

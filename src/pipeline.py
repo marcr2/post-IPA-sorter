@@ -9,6 +9,8 @@ from typing import Callable, Iterable
 
 logger = logging.getLogger(__name__)
 
+GENE_REFERENCE_DIR = Path("input/post-filter-inputs")
+
 
 # Branch directory names mirror dmp_data_matcher.BRANCH_NAMES.
 BRANCH_ZSCORES = "z-scores"
@@ -297,6 +299,125 @@ def _normalize_pathway_df(df: "object") -> "object":
     return df
 
 
+def resolve_gene_reference_path(explicit: str | Path | None = None) -> Path | None:
+    """Return the best available pathway→genes reference TSV, if any."""
+
+    def _is_gene_reference(path: Path) -> bool:
+        if not path.is_file():
+            return False
+        if path.parent == GENE_REFERENCE_DIR or "pathway_df" in path.name:
+            return True
+        try:
+            import pandas as pd
+
+            sep = "\t" if path.suffix.lower() in {".tsv", ".tab"} else ","
+            head = pd.read_csv(path, sep=sep, nrows=1)
+            cols = set(head.columns)
+            return "Pathway" in cols and "Genes" in cols and "Z-score" not in cols
+        except Exception:
+            return False
+
+    if explicit is not None:
+        path = Path(explicit)
+        if _is_gene_reference(path):
+            return path
+
+    candidates = (
+        GENE_REFERENCE_DIR / "pathway_df_with_sources.tsv",
+        GENE_REFERENCE_DIR / "ny_pathway_df_with_sources.tsv",
+    )
+    for path in candidates:
+        if path.is_file():
+            return path
+
+    if GENE_REFERENCE_DIR.is_dir():
+        for path in sorted(GENE_REFERENCE_DIR.glob("*pathway*.tsv")):
+            if _is_gene_reference(path):
+                return path
+    return None
+
+
+def _load_gene_reference_map(ref_path: Path) -> dict[str, str]:
+    """Load pathway → comma-separated gene list mapping from a reference TSV."""
+    import pandas as pd
+
+    if not ref_path.is_file():
+        return {}
+    ref = pd.read_csv(ref_path, sep="\t")
+    lookup: dict[str, str] = {}
+    for _, row in ref.iterrows():
+        genes = row.get("Genes", "")
+        pathway = str(row.get("Pathway", "")).strip()
+        if pathway and isinstance(genes, str) and genes.strip():
+            lookup[pathway] = genes.strip()
+    logger.info(
+        "Loaded gene reference: %d pathways with gene lists from %s",
+        len(lookup),
+        ref_path,
+    )
+    return lookup
+
+
+def _count_pathways_with_genes(df: "object") -> int:
+    """Return how many rows carry a non-empty ``Genes`` value."""
+    import pandas as pd
+
+    if not isinstance(df, pd.DataFrame) or "Genes" not in df.columns:
+        return 0
+    genes = df["Genes"].astype("string").str.strip()
+    genes = genes.replace(
+        {"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA, "<NA>": pd.NA}
+    )
+    return int(genes.dropna().ne("").sum())
+
+
+def _enrich_pathway_df_with_gene_reference(
+    df: "object",
+    ref_path: Path,
+) -> tuple["object", int]:
+    """Fill empty ``Genes`` cells from a pre-built pathway reference TSV.
+
+    Returns
+    -------
+    tuple
+        ``(enriched_df, n_attached)`` where *n_attached* is the number of
+        pathways that received gene lists from the reference.
+    """
+    import pandas as pd
+
+    if not isinstance(df, pd.DataFrame) or "Pathway" not in df.columns:
+        return df, 0
+
+    gene_ref = _load_gene_reference_map(ref_path)
+    if not gene_ref:
+        return df, 0
+
+    out = df.copy()
+    if "Genes" not in out.columns:
+        out["Genes"] = pd.NA
+    out["Genes"] = out["Genes"].astype("object")
+
+    genes = out["Genes"].astype("string").str.strip()
+    genes = genes.replace(
+        {"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA, "<NA>": pd.NA}
+    )
+    missing = genes.isna()
+    filled = 0
+    for idx in out.index[missing]:
+        pathway = str(out.at[idx, "Pathway"]).strip()
+        if pathway in gene_ref:
+            out.at[idx, "Genes"] = gene_ref[pathway]
+            filled += 1
+
+    logger.info(
+        "Gene reference %s: attached gene lists to %d/%d pathways",
+        ref_path,
+        filled,
+        len(out),
+    )
+    return out, filled
+
+
 def _normalize_probe_gene_map(
     df: "object",
     *,
@@ -413,6 +534,7 @@ def run_discovery(
     entrez_email: str | None = None,
     entrez_api_key: str | None = None,
     beta_matrix_path: str | Path | None = None,
+    gene_reference_path: str | Path | None = None,
     source_label: str = "",
     *,
     ranking_mode: str = "pi",
@@ -429,6 +551,10 @@ def run_discovery(
     started = time.time()
     cfg = pathway_discovery.PipelineConfig.from_env()
     cfg.results_dir = str(results_dir)
+    n_pathways = 0
+    genes_attached = 0
+    pathways_with_genes = 0
+    ref_path: Path | None = None
     try:
         pathway_df_path = Path(pathway_df_path)
         probe_gene_map_path = Path(probe_gene_map_path)
@@ -438,6 +564,19 @@ def run_discovery(
             raise FileNotFoundError(f"Missing probe→gene map TSV: {probe_gene_map_path}")
 
         pathway_df = _normalize_pathway_df(_read_table(pathway_df_path))
+        n_pathways = len(pathway_df) if hasattr(pathway_df, "__len__") else 0
+        genes_attached = 0
+        ref_path = resolve_gene_reference_path(gene_reference_path)
+        if ref_path is not None:
+            pathway_df, genes_attached = _enrich_pathway_df_with_gene_reference(
+                pathway_df, ref_path,
+            )
+        else:
+            logger.warning(
+                "No gene reference TSV found under %s; "
+                "Discovery needs pathway gene lists in the input or a reference file.",
+                GENE_REFERENCE_DIR,
+            )
         probe_gene_map = _normalize_probe_gene_map(
             _read_table(probe_gene_map_path),
             entrez_email=entrez_email,
@@ -467,28 +606,33 @@ def run_discovery(
         suffix = f"_{source_label}" if source_label else ""
         ranking_csv = out_dir / f"{output_basename}{suffix}.csv"
 
-        has_gene_lists = False
-        if isinstance(pathway_df, pd.DataFrame) and "Genes" in pathway_df.columns:
-            genes = pathway_df["Genes"]
-            try:
-                s = genes.astype("string").str.strip()
-                s = s.replace(
-                    {"": pd.NA, "nan": pd.NA, "NaN": pd.NA, "None": pd.NA, "<NA>": pd.NA}
-                )
-                has_gene_lists = bool(s.dropna().ne("").any())
-            except Exception:
-                has_gene_lists = False
+        pathways_with_genes = _count_pathways_with_genes(pathway_df)
+        has_gene_lists = pathways_with_genes > 0
 
         if not has_gene_lists:
             logger.warning(
-                "Discovery skipped: %s contains no gene lists (column 'Genes' empty).",
+                "Discovery skipped: %s has no gene lists after reference merge "
+                "(%d pathways, %d genes attached from reference). "
+                "Build a gene reference (GUI: Auto-build…) or place "
+                "pathway_df_with_sources.tsv under %s.",
                 pathway_df_path,
+                n_pathways,
+                genes_attached,
+                GENE_REFERENCE_DIR,
             )
             ranking_csv.parent.mkdir(parents=True, exist_ok=True)
             pd.DataFrame(columns=["Pathway", "Pi_Score", "Genes"]).to_csv(ranking_csv, index=False)
             ok = True
             n_out = 0
         else:
+            if genes_attached:
+                logger.info(
+                    "Discovery input ready: %d/%d pathways have gene lists "
+                    "(%d attached from gene reference).",
+                    pathways_with_genes,
+                    n_pathways,
+                    genes_attached,
+                )
             result_df = pathway_discovery.run_pipeline(
                 pathway_df=pathway_df,
                 probe_gene_map=probe_gene_map,
@@ -515,7 +659,14 @@ def run_discovery(
         "all_ora_pathways_csv": out_dir / f"all_ora_pathways{suffix}.csv",
         "cache_dir": Path(cfg.cache_dir),
     }
-    metrics = {"ranked_pathways": n_out}
+    metrics: dict[str, float | int | str] = {
+        "ranked_pathways": n_out,
+        "pathways_total": n_pathways,
+        "pathways_with_genes": pathways_with_genes,
+        "genes_attached": genes_attached,
+    }
+    if ref_path is not None:
+        metrics["gene_reference"] = str(ref_path)
     return StepResult(
         name="discovery",
         ok=ok,
